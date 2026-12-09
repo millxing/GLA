@@ -1342,6 +1342,22 @@ def _is_made_ft(shot_result: str, desc_upper: str) -> bool:
     return False
 
 
+def _is_buzzer_player_free_throw(row: pd.Series, action_type: str) -> bool:
+    """True for a player's free throw at 0:00 that the feed lists after the period-end row.
+
+    Technical and flagrant free throws shot after the buzzer keep their period
+    and clock 0:00, but come after "End of Period" in the feed. They are real
+    stats (the box score counts them), so they must not be quarantined.
+    Team rows such as "PACERS Free Throw" (personId = team id) stay quarantined.
+    """
+    if action_type != "free throw":
+        return False
+    if _clock_to_seconds_remaining(row.get("clock")) != 0:
+        return False
+    person_id = _to_optional_int(row.get("personId")) or 0
+    return person_id > 0 and not (1610610000 <= person_id < 1610620000)
+
+
 def _free_throw_trip_numbers(desc_lower: str) -> tuple[Optional[int], Optional[int]]:
     m = FREE_THROW_OF_RE.search(desc_lower)
     if not m:
@@ -1927,7 +1943,8 @@ def _build_game_payload(
         quarantine_reason: Optional[str] = None
         if _is_malformed_event_row(action_type, sub_type, desc):
             quarantine_reason = "malformed_blank_event"
-        elif period > 0 and period in period_closed and action_type not in {"period", "game"}:
+        elif (period > 0 and period in period_closed and action_type not in {"period", "game"}
+              and not _is_buzzer_player_free_throw(row, action_type)):
             quarantine_reason = "event_after_period_end"
 
         # Legacy excess-timeout turnovers can omit team fields; infer via paired technical.

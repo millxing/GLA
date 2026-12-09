@@ -1,88 +1,185 @@
 # AGENTS.md
 
-## Project Overview
-NBA Game Log Analytics (GLA) is a full-stack app with a Python API backend and a Vite/React frontend. It ingests NBA game data, serves analytics endpoints, and renders dashboards/visualizations in the web UI.
-All data is accessed from my github repo, https://github.com/millxing/NBA_Data. The seasons covered are 2000-2001 to 2025-26 (current season as of 2/7/2026).
-Data in the repo: team_game_logs_XXXX-XX.csv, linescores_XXXX-XX.csv, box_score_advanced_XXXX-XX.csv (only possessions and minutes), LLM game interpretations, and contribution jsons.
-There are currerntly four modules in the app.
-Game Analysis (GA): analyze idividual games using four-factor contribution models
-League Summary (LS): sortable table showing team performance in various statisical categories. Also identifies largest contributors to net rating. 
-Statistical Trends (ST): graphic view of time series for team statistical categories. 
-Contribution Analysis (CA): Decomposes a team's net rating into the eight factors (four each for team and opponent).
+Shared instructions for all coding agents in this project (Claude Code, Codex, and others).
+`CLAUDE.md` imports this file, so there is only one copy of these instructions. Edit this file, not `CLAUDE.md`.
 
-Notes/assumptions:
-- `README.md` is empty; details below are inferred from `DEPLOYMENT.md`, top-level structure, and filenames.
-- Backend is assumed to be FastAPI because deployment uses `uvicorn main:app`.
+**Rule for agents:** put lasting project facts in this file or in a project doc, not only in private agent memory. Other agents (from other providers) cannot read your private memory.
 
-## High-Level Architecture
-- **Backend (Python)**: API service, data loading, caching, calculations, and schemas. Likely FastAPI with routers/services modules.
-- **Frontend (React + Vite)**: SPA consuming `/api` endpoints; Vite dev server proxies API.
-- **Data/Admin tooling**: `backend/admin` appears to contain CLI/scripts for data updates and interpretation generation.
-- **Deployment**: `render.yaml` suggests Render deployment for both backend and frontend.
+## Project overview
 
-## Key Directories and Entry Points
-- `backend/main.py`: Backend entry point (served with `uvicorn main:app`).
-- `backend/routers/`: API routes (see `backend/routers/api.py` per `DEPLOYMENT.md`).
-- `backend/services/`: Core logic (cache, calculations, data loading).
-- `backend/schemas/`: Data models/schemas.
-- `backend/admin/`: Admin CLI and scripts for data updates.
-- `frontend/src/main.jsx`: Frontend entry point.
-- `frontend/src/App.jsx`: App root component.
-- `frontend/src/pages/`: Page-level views (Home, FourFactor, LeagueSummary, Trends).
-- `frontend/src/components/`: Shared UI components.
-- `render.yaml`: Render blueprint for deployment.
+NBA Game Log Analytics (GLA), published as **Extra Pass Analytics** (https://www.nbaextrapass.xyz/). It is a web app for analyzing NBA games with "Four Factors" and "Eight Factors" decomposition models. It shows how much each factor (shooting, ball handling, rebounding, free throws) contributed to a game's outcome. It covers 2000-01 through the current season.
 
-## How To Run (from `DEPLOYMENT.md`)
-Backend:
-1. `cd backend`
-2. `python -m venv venv && source venv/bin/activate`
-3. `pip install -r requirements.txt`
-4. `cp .env.example .env` (optional)
-5. `python main.py` (API on `http://localhost:8000`)
+Pages and abbreviations:
+- **GA** – Game Analysis: factor contributions for one game, timelines, clutch/garbage time, AI post-game analysis
+- **LS** – League Summary: sortable team rankings over any date range
+- **ST** – Statistical Trends: time series of team stats
+- **CA** – Contribution Analysis: a team's net rating split into the eight factors over a date range
+- **FF** – Four-Factor decomposition; **EF** – Eight-Factor decomposition
+- **BH** – Ball Handling = 100 − TOV%
 
-Frontend:
-1. `cd frontend`
-2. `npm install`
-3. `npm run dev` (UI on `http://localhost:5173`)
+## Repositories and paths
 
-Build/preview:
-- `npm run build`
-- `npm run preview`
+- This repo (app code): `/Users/robschoen/Dropbox/CC/GLA`
+- Data repo: `/Users/robschoen/Dropbox/CC/NBA_Data` (GitHub: `millxing/NBA_Data`). It is a sibling folder. `backend/config.py` finds it by default; set `NBA_DATA_REPO_DIR` to override.
+- Admin Python environment: `/opt/miniconda3/envs/gla_admin/bin/python` (has `nba_api==1.11.4`, `scikit-learn==1.8.0`)
+- `NBA_Data/PBPdata/` must stay git-ignored. Raw PBP files are large and can exceed GitHub file-size limits, which blocks `commit-and-push`.
 
-## Update Troubleshooting
-- If `backend/admin/cli.py update-data` starts failing (timeouts/errors despite valid commands), check and update `nba_api` first. Current known-good version: `1.11.4`.
-- Keep `NBA_Data/PBPdata/` git-ignored. Raw PBP CSV files can exceed GitHub size limits and can break the daily `commit-and-push` step if staged.
-- If the scheduled overnight update is missed (for example after a reboot), manually run the full scheduler pipeline from the GLA repo root:
-  - `cd /Users/robschoen/Dropbox/CC/GLA`
-  - `SEASON=2025-26 bash backend/admin/scripts/update_and_push.sh`
-- The canonical admin interpreter for that workflow is `/opt/miniconda3/envs/gla_admin/bin/python`. The script checks `nba_api==1.11.4`, `scikit-learn==1.8.0`, and writes a report to `reports/updateYYYYMMDD.txt`.
-- After each successful `NBA_Data` push, the scheduler now waits for the updated files to become visible on GitHub raw and then clears the Render API cache automatically. This avoids the old 30-minute stale-data window after updates.
-- Automatic cache clearing uses `POST https://extrapass-api.onrender.com/api/admin/clear-cache` and requires a matching secret via `CACHE_CLEAR_KEY` or `ADMIN_SECRET_KEY` in the updater environment.
-- Useful variants:
-  - Preview only: `DRY_RUN=1 SEASON=2025-26 bash backend/admin/scripts/update_and_push.sh`
-  - Skip LLM interpretations: `ENABLE_INTERPRETATIONS=0 SEASON=2025-26 bash backend/admin/scripts/update_and_push.sh`
-- If only the narrow season CSV refresh is needed instead of the full nightly workflow:
-  - `cd /Users/robschoen/Dropbox/CC/GLA`
-  - `/opt/miniconda3/envs/gla_admin/bin/python -m backend.admin.cli --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data update-data --season 2025-26`
+## Run the app
 
-Notes/assumptions:
-- No explicit test or lint commands are documented in the repo root or `DEPLOYMENT.md`.
+Backend (FastAPI):
+```bash
+cd backend
+python -m venv venv && source venv/bin/activate   # setup only
+pip install -r requirements.txt                    # setup only
+python main.py                                     # http://localhost:8000, docs at /docs
+```
 
-## Coding Conventions / Patterns (Inferred)
-- Backend is structured by **routers/services/schemas**, implying a layered FastAPI-style architecture.
-- Data/cache logic sits in `backend/services`, with models in `backend/schemas`.
-- Frontend is a Vite React SPA with `pages/` and `components/` separation and CSS modules per page/component.
+Frontend (React + Vite):
+```bash
+cd frontend
+npm install        # setup only
+npm run dev        # http://localhost:5173
+npm run build      # production build
+npm run preview    # preview production build
+```
 
-## Contribution/Model Process (Current)
-- Per-game contribution JSONs are generated by `backend/admin/generate_contributions.py` and written to `NBA_Data/contributions/contributions_XXXX-XX.json`.
-- Default training window for contributions:
-  - `2001-02` onward: current-season games before game date + up to 7 prior seasons.
-  - `2000-01` only: in-sample exception using full-season training (ensures no missing game contribution entries).
-- Possession policy for turnover/ball-handling logic: use actual possessions from `box_score_advanced_XXXX-XX.csv`; do not use the 0.44 possession approximation.
-- Game Analysis decomposition endpoint (`/api/decomposition`) reads pre-generated contribution JSONs rather than retraining models on request.
-- Regeneration scope guidance:
-  - If a change only affects one season (or a single-season exception), regenerate only that season's contribution JSON.
-  - If a change affects model windows or shared factor math, regenerate all seasons' contribution JSONs.
+Deployment: Render (`render.yaml`, `DEPLOYMENT.md`). The API is `https://extrapass-api.onrender.com`.
 
-Notes/assumptions:
-- Naming and structure are inferred from directory layout and `DEPLOYMENT.md`, not from deep file inspection.
+## Tests
+
+Backend tests use `unittest` (pytest is not installed). Run them from `backend/`:
+```bash
+cd backend
+/opt/miniconda3/envs/gla_admin/bin/python -m unittest test_data_paths    # one file
+/opt/miniconda3/envs/gla_admin/bin/python -m unittest discover -p "test_*.py"   # all
+```
+`test_nba_endpoints.py` is not a unit test. It is a script that calls the live NBA stats API for a fixed date, so it always shows as 1 error in `discover`. On 2026-12-07: 106 tests ran, 105 passed, and that 1 error was the only failure.
+
+There are no frontend tests or lint scripts.
+
+## Architecture
+
+Backend (`backend/`):
+- `main.py` – FastAPI app entry point, CORS
+- `routers/api.py` – all API endpoints, under `/api`
+- `services/data_loader.py` – loads CSV data from GitHub (`millxing/NBA_Data`)
+- `services/calculations.py` – four/eight factor math, league aggregates, trend series
+- `services/cache.py` – in-memory TTL cache (`CACHE_TTL_SECONDS` in `config.py`, 30 minutes)
+- `services/pbp_boxscore.py`, `services/game_runs.py`, `services/player_*.py`, `services/llm.py` – PBP box scores, game runs, player data, LLM interpretations
+- `schemas/models.py` – Pydantic response models
+- `config.py` – data paths and URLs, LLM config, season helpers (`get_current_season()`)
+- `admin/` – data pipeline: `cli.py` (updates, PBP, commit-and-push), `generate_contributions.py`, `pbp_game_states.py`, `xrapm/`, `scripts/`
+
+Frontend (`frontend/src/`):
+- `App.jsx` – React Router routes: `/`, `four-factor` (GA), `league-summary`, `trends`, `contribution-analysis`, `blog`, `blog/:slug`
+- `api.js` – API client functions
+- `pages/` – page components; `components/` – shared UI (`Layout.jsx`, `GameTimeline.jsx`, ...)
+- `hooks/usePersistedState.js` – state saved in localStorage
+- Charts use Recharts.
+
+Data flow:
+1. The backend loads CSVs from GitHub (team_game_logs, box_score_advanced, linescores, ...) and caches them in memory.
+2. GA decomposition comes from pre-generated contribution JSONs in `NBA_Data/contributions/`. The API does not retrain models on request.
+3. LS, ST, and CA values are calculated on request.
+
+## Data rules (important)
+
+**Possessions**
+- Every season (2000-01 onward) has actual possessions in `box_score_advanced_XXXX-XX.csv` (`possessions_home`, `possessions_road`, `minutes_home`, `minutes_road`).
+- Always use actual possessions. Do not use possession estimate formulas (0.44*FTA or 0.32*FTA). They are obsolete.
+- TOV% = TOV / actual possessions. Ball Handling = 100 − TOV%.
+
+**Scales**
+- `admin/cli.py` pipeline and model coefficients: 0–1 proportions (eFG% = 0.545).
+- `services/calculations.py` and the GA page: 0–100 percentages (eFG% = 54.5).
+- Model coefficients are trained on 0–1 differentials. Multiply by 100 for display.
+
+**Game IDs**
+- Game IDs are 10-digit zero-padded strings, for example `"0022400062"`.
+- The raw CSVs store them as integers, which removes the leading zeros. Always use `str(game_id).zfill(10)`.
+- PBP parquet files are not consistent: 2000–2022 files store `gameId` as int64, and 2023 and later files store it as a string. Use `zfill(10)` before every join.
+- All APIs, contribution JSONs, and interpretation lookups expect the 10-digit string.
+
+**Contributions**
+- Files: `NBA_Data/contributions/contributions_XXXX-XX.json` and `contributions_garbage_filtered_XXXX-XX.json`.
+- All contributions use the home team's net-rating view. Road contributions are negated for display.
+
+## Known data problems
+
+- **2025-26 regular-season PBP had two formats. The file is fixed (2026-12-07).** In `NBA_Data/PBPdata/nbastatsv3/regular/nbastatsv3_2025.parquet`, 818 of 1,231 games were stored in the NBA CDN liveData format (`actionType` values like `2pt`, `foul`, `turnover`; `shotValue` 0; no `location`). They were refetched from PlayByPlayV3, and now all 1,231 games use the standard format. Backup of the old file: `nbastatsv3_2025_pre_cdn_refetch_20261207_114701.parquet` (same folder). Details: `reports/PBP_2025-26_MIXED_FORMAT_20261207.md`.
+  - **Downstream rebuild (2026-12-08):** 2025-26 regular game states (pack, index, timeline metrics), all situational game logs (garbage_filtered, clutch, q1–q4, ot, h1, h2) and the garbage_filtered and clutch contributions were rebuilt locally in `NBA_Data`. All 1,231 game states match the box score. Pushed to `NBA_Data` on 2026-12-08 (commit `9130c97`), and the site cache was cleared. LLM interpretations for 2025-26 were not regenerated.
+  - **Note:** the nightly `commit-and-push` runs `git add .`. It pushes every changed file in `NBA_Data`, so do not leave work-in-progress files there.
+  - **All game states rebuilt with the current code (2026-12-09):** the state builder fix of 2026-11-08 (commit `ac985c78`) puts late-numbered events back in their correct period (example: a Q3 turnover had been moved into the Q4 clutch window). A second fix, `_is_buzzer_player_free_throw()` in `admin/pbp_game_states.py`, stops the "event after period end" rule from removing a player's free throw at 0:00. All game states (2000-01 to 2026-27, regular and playoffs), all situational logs, and the garbage/clutch contributions were rebuilt with both fixes and pushed to `NBA_Data` (commit `961932b`). Matches 2000-01 to 2025-26: 31,996 → 32,002 of 32,219 games. The rebuild script is `/Users/robschoen/gla_rebuild/run_rebuild.py` (builds into a staging folder; `compare.py` writes `REPORT.md`). Details: `reports/PBP_GAME_STATES_REBUILD_20261209.md`. Open problems (for example, made shots at the buzzer are still quarantined in 4 games): `reports/OUTSTANDING_ISSUES_20261209.md`.
+  - **`PBPdata` is tracked in git, contrary to the rule above:** `NBA_Data` git tracks the game states and the raw `nbastatsv3` files. Each full game-state rebuild adds about 1.3 GB to the repo history (`.git` was 3.8 GB before the 2026-12-09 push). See `OUTSTANDING_ISSUES_20261209.md`, item B1.
+  - **Prevention:** the nightly PBP update still uses the CDN feed as a fallback when PlayByPlayV3 fails. Now each run also finds stored CDN-format games and refetches them from PlayByPlayV3 (up to 100 games per run). It replaces their rows only when the highest score matches the game log (`_cdn_format_game_ids`, `_pbp_max_score_mismatch` in `admin/cli.py`; tests in `test_pbp_cdn_repair.py`).
+  - **Small difference left:** in 53 older standard-format 2025-26 games, steal and block rows have `actionType` = null instead of `''`. Filter with `actionType.isna() | (actionType == '')`.
+  - **Score check note:** the last scored row of a PBP game can show an old score, because corrected events are sometimes appended with stale scores. To check a completed game, compare the highest scores (`_pbp_max_score_mismatch`), not the last row.
+  - `PBPdata/api_pbpv3/regular/api_pbpv3_2025.csv` still has 796 CDN-format games. It is only a fallback source.
+- **xRAPM (player ratings; not on the website or in the nightly update).** Status on 2026-12-07:
+  - The scoring bugs (threes counted as 2, possessions given to the fouling team, half-scale units) and the lineup bugs were fixed in code on 2026-11-08. See `XRAPM_SCORING_REPAIR_REPORT.md` and `reports/XRAPM_LINEUP_REPAIR_20261108.md`.
+  - `backend/admin/xrapm/` is **not committed to git**.
+  - **No valid outputs exist.** Outputs made before 2026-11-08 are invalid. A full 26-season rebuild on 2026-11-10 went to a temporary folder that is now deleted. The models and rolling snapshots were not retrained.
+  - The improved v2 model in `research/xrapm_v2/` (see its `README.md`) is not in the pipeline. Its scripts point to the deleted temporary folder (`S` in `xr_lib.py`).
+  - Open: ratings are spread about 18% too wide (cause unknown). 8 games do not match official scores and are excluded from training (`XRAPM_SCORING_MISMATCH_GAMES.md`).
+
+## Nightly data update
+
+The full pipeline is `backend/admin/scripts/update_and_push.sh`. It updates season CSVs, raw PBP, game-state/timeline files, situational game logs, contributions, and LLM interpretations, and it runs `commit-and-push` to `NBA_Data` between steps. It uses the admin Python environment and checks the `nba_api` and `scikit-learn` versions first. It writes a report to `reports/updateYYYYMMDD.txt`.
+
+If the scheduled run was missed, run it from the GLA repo root:
+```bash
+cd /Users/robschoen/Dropbox/CC/GLA
+bash backend/admin/scripts/update_and_push.sh                  # season = get_current_season()
+SEASON=2026-27 bash backend/admin/scripts/update_and_push.sh   # or set the season
+```
+
+Variants:
+```bash
+# Early update (for example 10pm, while games are in progress). Uses the
+# scheduler wrapper so it cannot overlap the 6am run.
+FORCE_RUN=1 bash backend/admin/scripts/run_daily_update_if_due.sh
+
+# Preview only, no writes or commits
+DRY_RUN=1 bash backend/admin/scripts/update_and_push.sh
+
+# Skip LLM interpretations
+ENABLE_INTERPRETATIONS=0 bash backend/admin/scripts/update_and_push.sh
+
+# Season CSV refresh only (not the full pipeline)
+/opt/miniconda3/envs/gla_admin/bin/python -m backend.admin.cli update-data --season 2026-27
+```
+
+Behavior:
+- It is safe to run at any time, also while games are in progress. `update-data` adds a game to `team_game_logs` only after the NBA scoreboard marks it Final and the game-log score matches the final score. Unfinished games are logged as `Game held back until final` and a later run adds them. Everything downstream uses `team_game_logs`, so unfinished games never reach box scores, PBP, contributions, or interpretations. Raw PBP for a recent game is saved only when its last score matches the game log.
+- A run that starts between midnight and 6am writes `Early update finished successfully` instead of the daily success marker, so the scheduled 6am run still happens.
+- After each successful `NBA_Data` push, the script waits until the new files appear on GitHub raw, then clears the Render API cache (`POST https://extrapass-api.onrender.com/api/admin/clear-cache`). This needs `CACHE_CLEAR_KEY` or `ADMIN_SECRET_KEY` in the updater environment.
+- Troubleshooting: if `update-data` starts to fail without a clear reason, check the `nba_api` version first. The known-good version is `1.11.4`.
+
+## Contribution JSON generation
+
+```bash
+cd backend
+/opt/miniconda3/envs/gla_admin/bin/python admin/generate_contributions.py --season 2026-27   # one season
+/opt/miniconda3/envs/gla_admin/bin/python admin/generate_contributions.py                    # all seasons
+```
+(`--repo-dir` is optional. The default is the sibling `NBA_Data` folder.)
+
+Training window:
+- 2001-02 onward: current-season games before the game date, plus up to 7 prior seasons.
+- 2000-01 only: in-sample exception (train on the full 2000-01 season), so that no game is missing.
+- Possessions: actual possessions only (see Data rules).
+
+When to regenerate:
+- A fix that affects one season only: regenerate that season with `--season`.
+- A change to the training window or to factor math used by all seasons: regenerate all seasons.
+
+## Environment variables
+
+Backend (`backend/.env`):
+- `ALLOWED_ORIGINS` – CORS origins (default: localhost:5173, localhost:3000)
+- `PORT` – server port (default: 8000)
+- `NBA_DATA_REPO_DIR` – path to the data repo (default: sibling `NBA_Data`)
+- `GITHUB_TOKEN`, `ADMIN_SECRET_KEY` – see `config.py`
+
+Frontend (`frontend/.env`):
+- `VITE_API_URL` – backend API URL (empty = relative URLs through the Vite proxy)

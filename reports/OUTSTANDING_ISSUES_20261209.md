@@ -1,0 +1,70 @@
+# Open problems after the game-state rebuild (2026-12-09)
+
+This list is from 2026-12-09, after the rebuilt game states, situational logs and contributions for 2000-01 to 2026-27 were pushed to `NBA_Data` (commit `961932b`). The background is in `reports/PBP_GAME_STATES_REBUILD_20261209.md`.
+
+Labels: **[verified]** = checked in the data or code. **[assumption]** = not checked yet.
+
+## A. Data quality (game states and contributions)
+
+### A1. Made shots at the buzzer can be removed (4 games)
+- **[verified]** Same cause as the buzzer free throws: a play at 0:00 that the feed lists after the "End of Period" row is quarantined. The free-throw fix does not cover made shots.
+- Games: `0021001101` (2010-11), `0021600871` (2016-17), `0022100707` (2021-22), `0022600131` (2026-27, POR @ LAL, dunk by Williams III at the end of Q3). None of these games match the box score.
+- `0022600131` matched in the old file. After the 2026-27 rebuild, the road FGM is 1 too low. The points are correct.
+- **Be careful:** in `0021001101` and `0021600871` the shot comes with an "Overturn Ruling" replay row, so the basket was possibly cancelled. A fix must not count overturned shots. A possible check: count the shot only when the score on the "End of Period" row includes its points.
+- Do not use actionId order to keep plays before the end row. That would also keep about 7,300 junk team rebounds and 2,200 replay rows, and many games that match now would break **[verified]**.
+- After a fix, only these 4 seasons need new game states. Situational logs and contributions are small, so all seasons can be rebuilt.
+
+### A2. Very large changes in some clutch contributions
+- **[verified]** Compared with the old files, one 2016-17 clutch game changed by 109.4 points. Other large changes: 77.3 (2014-15), 71.0 (2018-19), 55.0 (2019-20), 44.6 (2001-02). In total, 13,798 of 15,620 clutch games changed.
+- **[assumption]** Clutch periods have only a few possessions, so a small change in the events can give a large change in the per-100 values, and each season's model is trained on the seasons before it. Not checked. Find the games with the largest changes and check that the new values are correct.
+
+### A3. Quarter totals do not always add up to the full game
+- **[verified]** In 356 games (2000-01 to 2025-26), Q1+Q2+Q3+Q4+OT does not equal the full-game box score for points, FGA, TOV, FTA or OREB. Before the rebuild: 354.
+- More than before in 2017-18 (3 → 4), 2019-20 (6 → 9), 2020-21 (2 → 3), 2021-22 (6 → 7) and 2026-27 (3 → 4). Fewer than before in 2000-01, 2002-03 and 2023-24.
+- Most failures are in 2000-01 (58), 2002-03 (65) and 2003-04 (135). The cause is not known.
+
+### A4. Game states that do not match the box score
+- **[verified]** 217 of 32,219 games (2000-01 to 2025-26) and 4 of 342 games in 2026-27 do not match the box score. 23 season sets report mismatches. The old files had the same problem.
+- Two 2026-27 games have very large gaps, possibly missing PBP rows: `0022600265` (ATL @ OKC, about 40 rebounds and 30 assists missing for each team) and `0022601206` (MIL @ UTA, road team about 37 rebounds and 25 assists missing). **[assumption]** A new PBP fetch can repair them.
+
+### A5. Contribution baseline drift (offense/defense split)
+- See `reports/CONTRIBUTION_BASELINE_DRIFT_20261209.md`. The league average used to split each factor into offense and defense comes from the 7-season training window, not from the current season. In 2026-27 this makes, for example, Boston's Ball Handling look worse than its rank.
+- Recommended first step in that report: re-center the CA and League Top Contributors values on the current season's league averages (`services/calculations.py`, no data rebuild). Not started.
+
+### A6. LLM interpretations not regenerated
+- **[verified]** The garbage-filtered and clutch contributions changed for all seasons (and the 2025-26 game states on 2026-12-08), but the LLM post-game interpretations were not regenerated.
+- **[assumption]** The interpretations use the standard contributions, which did not change, so the effect is probably small. Check which data the interpretations use before you regenerate.
+
+## B. Data repo and pipeline
+
+### B1. Size of the NBA_Data git repo
+- **[verified]** `NBA_Data/.git` was 3.8 GB before this push. This push adds about 1.3 GB, because 52 game-state parquet files (up to 53 MB each) changed and git stores each one again.
+- **[verified]** `AGENTS.md` says that `NBA_Data/PBPdata/` must stay git-ignored. This is not true: git tracks the game states and the raw `nbastatsv3` files. Correct the text, or change the setup.
+- GitHub recommends repos smaller than about 5 GB, and each full rebuild adds about 1.3 GB more. Before the next full rebuild, decide if the game states must stay in git (for example: Git LFS, a separate storage location, or no full rebuilds).
+
+### B2. The nightly push includes every changed file
+- **[verified]** The nightly `commit-and-push` runs `git add .`. Do not leave unfinished files in `NBA_Data`.
+
+### B3. Smaller 2025-26 PBP problems (from 2026-12-07)
+- 53 standard-format 2025-26 games have `actionType` = null (not `''`) on steal and block rows.
+- `PBPdata/api_pbpv3/regular/api_pbpv3_2025.csv` still has 796 CDN-format games (fallback source only).
+- `gameId` is int64 in the 2000-2022 PBP files and a string in 2023 and later.
+
+### B4. 2012-13 date format
+- See `Issues.md`: `team_game_logs_2012-13.csv` uses `MM/DD/YY` dates. Other files use ISO dates. The site works now, but strict date parsing would break.
+
+## C. Code and other work
+
+### C1. GLA changes that are not committed
+- **[verified]** These GLA files have changes that are not committed: `backend/admin/cli.py` (includes the CDN-format repair of 2026-12-07 that the nightly update uses), `backend/config.py`, `backend/services/llm.py`, `backend/test_data_paths.py`, `README.md` and `GLA Data Inventory.md`. Many new files are also not committed: xRAPM, player bios, their tests, `test_pbp_cdn_repair.py`, research scripts and reports.
+- The nightly update runs from the working folder, so it uses these changes now. They are not on GitHub, so they are not backed up there.
+
+### C2. xRAPM
+- No valid outputs exist. The ratings are spread about 18% too wide (cause unknown). 8 games are excluded from training. `backend/admin/xrapm/` is not committed. See `AGENTS.md`.
+
+### C3. Celtics turnovers report
+- On 2026-12-07, the fact-check found 3 number errors in `reports/celtics_defensive_turnovers_2026-12-05.html`. A newer file `reports/celtics_defensive_turnovers_2026-12-08.html` exists. **[assumption]** It possibly contains the corrections. Not checked.
+
+## D. Cleanup
+
+- `/Users/robschoen/gla_rebuild/` contains the staging folders (`NBA_Data_stage`, `run_2026-27/NBA_Data_stage`), the run 1 report (`run1_20261208/`) and a backup of the old game states (`backup_game_states_pre_install_20261209/`). The old game states are also in the `NBA_Data` git history, so the backup is not necessary. The folders are APFS clones, so they use less disk space than `du` shows. Delete them when you no longer need them.
