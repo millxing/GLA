@@ -29,8 +29,8 @@ from admin.pbp_game_states import (  # type: ignore
 )
 from config import (
     PBP_GAME_STATES_ROOT,
-    PBP_GITHUB_RAW_BASE_URL,
     PBP_REMOTE_CACHE_DIR,
+    build_pbp_remote_url,
     build_box_score_traditional_filename,
     build_data_file_url,
     build_data_filename,
@@ -126,7 +126,7 @@ def _download_remote_pbpdata_file(relative_path: str) -> Optional[Path]:
             return cache_path
 
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    remote_url = f"{PBP_GITHUB_RAW_BASE_URL.rstrip('/')}/{rel}"
+    remote_url = build_pbp_remote_url(rel)
     request = Request(remote_url, headers={"User-Agent": "GLA-pbp-boxscore-fallback"})
     tmp_path: Optional[Path] = None
     try:

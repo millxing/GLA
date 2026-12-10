@@ -24,9 +24,9 @@ from config import (
     ADMIN_SECRET_KEY,
     PBP_ENABLE_LEGACY_GLA_FALLBACK,
     PBP_GAME_STATES_ROOT,
-    PBP_GITHUB_RAW_BASE_URL,
     PBP_LEGACY_GLA_ROOT,
     PBP_REMOTE_CACHE_DIR,
+    build_pbp_remote_url,
     get_available_seasons,
 )
 from services.cache import clear_cache
@@ -329,7 +329,7 @@ def _download_remote_pbpdata_file(relative_path: str) -> Optional[Path]:
             return cache_path
 
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    remote_url = f"{PBP_GITHUB_RAW_BASE_URL}/{rel}"
+    remote_url = build_pbp_remote_url(rel)
     req = Request(remote_url, headers={"User-Agent": "GLA-timeline-fallback"})
     tmp_path: Optional[Path] = None
     try:

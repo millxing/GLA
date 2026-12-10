@@ -440,57 +440,6 @@ PY
     report_line "SUCCESS" "Verified timeline metrics JSON generated (season=$SEASON phase=$phase)"
 }
 
-verify_timeline_artifacts_synced() {
-    local phase="$1"
-    local season="$2"
-    local states_rel="PBPdata/game_states/$phase/$season/_states_${season}_${phase}.parquet"
-    local metrics_rel="PBPdata/game_states/$phase/$season/_timeline_metrics_${season}_${phase}.json"
-    local index_rel="PBPdata/game_states/$phase/$season/_index_${season}_${phase}.json"
-    local rel
-
-    for rel in "$states_rel" "$metrics_rel" "$index_rel"; do
-        if [ ! -f "$REPO_DIR/$rel" ]; then
-            echo "[error] Expected timeline artifact missing: $REPO_DIR/$rel"
-            return 1
-        fi
-    done
-
-    local dirty
-    dirty="$(git -C "$REPO_DIR" status --short -- "$states_rel" "$metrics_rel" "$index_rel")"
-    if [ -n "$dirty" ]; then
-        echo "[error] Timeline artifacts still have uncommitted changes after data commit:"
-        echo "$dirty"
-        return 1
-    fi
-
-    local upstream
-    set +e
-    upstream="$(git -C "$REPO_DIR" rev-parse --abbrev-ref --symbolic-full-name "@{upstream}" 2>/dev/null)"
-    local upstream_rc=$?
-    set -e
-
-    if [ "$upstream_rc" -eq 0 ] && [ -n "$upstream" ]; then
-        local ahead
-        local behind
-        ahead="$(git -C "$REPO_DIR" rev-list --count "${upstream}..HEAD")"
-        behind="$(git -C "$REPO_DIR" rev-list --count "HEAD..${upstream}")"
-        if [ "$ahead" -ne 0 ] || [ "$behind" -ne 0 ]; then
-            echo "[error] NBA_Data is not synced with $upstream (ahead=$ahead behind=$behind)"
-            return 1
-        fi
-    fi
-
-    local last_touch
-    set +e
-    last_touch="$(git -C "$REPO_DIR" log -n 1 --pretty=format:'%h %ad %s' --date=iso -- "$states_rel" "$metrics_rel" "$index_rel")"
-    set -e
-    if [ -n "$last_touch" ]; then
-        report_line "INFO" "Timeline artifacts verified clean/synced (season=$season phase=$phase last_touch=$last_touch)"
-    else
-        report_line "INFO" "Timeline artifacts verified clean/synced (season=$season phase=$phase)"
-    fi
-}
-
 # Load API keys from .env (for LLM interpretation generation)
 if [ -f "$PROJECT_DIR/backend/.env" ]; then
     set -a
@@ -638,8 +587,21 @@ else
     report_line "SKIPPED" "Build PBP timeline metrics (playoffs) skipped; no playoff/play-in games for $SEASON"
 fi
 
-if [ "$PBP_EXIT" -ne 0 ]; then
-    report_line "SKIPPED" "PBP timeline commit via NBA_Data skipped because raw PBP update failed"
+# Game-state files are GitHub Release files, not git files (since 2026-12-10).
+# Upload the changed ones before the data commit, so that the Render cache clear
+# after the commit also makes the website load the new game states.
+if [ "$PBP_EXIT" -eq 0 ]; then
+    run_step \
+        "Publish game states to GitHub release (regular) for $SEASON" \
+        "$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" publish-game-states --season "$SEASON" --phase regular $([ "$DRY_RUN" = "1" ] && echo "--dry-run")
+
+    if [ "$HAS_POSTSEASON" = "1" ]; then
+        run_step \
+            "Publish game states to GitHub release (playoffs) for $SEASON" \
+            "$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" publish-game-states --season "$SEASON" --phase playoffs $([ "$DRY_RUN" = "1" ] && echo "--dry-run")
+    fi
+else
+    report_line "SKIPPED" "Publish game states to GitHub release skipped because raw PBP update failed"
 fi
 
 echo "[run] Building situational game logs for $SEASON"
@@ -670,18 +632,6 @@ if [ "$DRY_RUN" != "1" ]; then
         "team_game_logs/team_game_logs_clutch_${SEASON}.csv" \
         "box_score_advanced/box_score_advanced_garbage_filtered_${SEASON}.csv" \
         "box_score_advanced/box_score_advanced_clutch_${SEASON}.csv"
-fi
-
-if [ "$DRY_RUN" != "1" ] && [ "$PBP_EXIT" -eq 0 ]; then
-    run_step \
-        "Verify timeline artifacts are committed and pushed (regular) for $SEASON" \
-        verify_timeline_artifacts_synced regular "$SEASON"
-
-    if [ "$HAS_POSTSEASON" = "1" ]; then
-        run_step \
-            "Verify timeline artifacts are committed and pushed (playoffs) for $SEASON" \
-            verify_timeline_artifacts_synced playoffs "$SEASON"
-    fi
 fi
 
 echo "[run] Regenerating contributions for $SEASON (all scopes)"

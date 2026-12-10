@@ -2921,26 +2921,62 @@ def git_status(repo_dir: Path) -> int:
         return 1
 
 
+# The folders and files in NBA_Data that the pipeline writes and git tracks.
+# commit-and-push adds only these, so backup copies and work-in-progress files
+# elsewhere in NBA_Data are never pushed by accident. Game-state files are not
+# here: they are GitHub Release files (see admin/game_state_release.py).
+NBA_DATA_COMMIT_PATHS = (
+    ".gitignore",
+    "team_game_logs",
+    "box_score_advanced",
+    "box_score_traditional",
+    "linescores",
+    "contributions",
+    "interpretations",
+    "models",
+    "player_bios",
+    "PBPdata/manifest.csv",
+    "PBPdata/nbastatsv3",
+    "PBPdata/api_pbpv3",
+    "PBPdata/winprob_models",
+)
+
+
+def _status_lines(repo_dir: Path, paths: list[str]) -> list[str]:
+    res = _run_git(["status", "--porcelain", "--", *paths], cwd=repo_dir, check=True)
+    return [line for line in res.stdout.splitlines() if line.strip()]
+
+
 def commit_and_push(message: str, repo_dir: Path, dry_run: bool = False) -> int:
     try:
         repo_dir = ensure_data_repo(repo_dir)
 
-        # Limit status to entire repo (season CSVs, contributions, interpretations, etc.)
-        res = _run_git(["status", "--short", "."], cwd=repo_dir, check=True)
-        status_out = res.stdout.strip()
+        commit_paths = [p for p in NBA_DATA_COMMIT_PATHS if (repo_dir / p).exists()]
+        to_commit = _status_lines(repo_dir, commit_paths) if commit_paths else []
+        everything = _status_lines(repo_dir, ["."])
+        to_commit_set = set(to_commit)
+        other = [line for line in everything if line not in to_commit_set]
 
-        print("[git] Changes in NBA_Data repo:")
-        print(status_out if status_out else "(no changes)")
+        print("[git] Changes in NBA_Data repo (pipeline folders):")
+        print("\n".join(to_commit) if to_commit else "(no changes)")
+        if other:
+            print("[warn] Changes outside the pipeline folders are NOT committed:")
+            print("\n".join(other))
 
-        if not status_out:
+        if not to_commit:
             return 0
 
         if dry_run:
             print("[git] DRY RUN: not committing/pushing")
             return 0
 
-        print("[git] Adding all changes")
-        _run_git(["add", "."], cwd=repo_dir, check=True)
+        print("[git] Adding changes in pipeline folders")
+        _run_git(["add", "-A", "--", *commit_paths], cwd=repo_dir, check=True)
+
+        staged = _run_git(["diff", "--cached", "--name-only"], cwd=repo_dir, check=True).stdout.strip()
+        if not staged:
+            print("[git] Nothing staged after add; nothing to commit")
+            return 0
 
         print(f"[git] Committing: {message}")
         _run_git(["commit", "-m", message], cwd=repo_dir, check=True)
@@ -4102,12 +4138,34 @@ Examples:
   python admin/cli.py commit-and-push --message "Update 2025-26 data"
   python admin/cli.py commit-and-push --message "Regenerate contributions" --dry-run
 
-Commits all changes in the NBA_Data repo and pushes to GitHub.
+Commits changes in the pipeline folders of the NBA_Data repo (NBA_DATA_COMMIT_PATHS)
+and pushes to GitHub. Changes in other places are listed but not committed.
 Use --dry-run to preview changes without committing.
 """,
     )
     p_cap.add_argument("--message", required=True, help="Commit message")
     p_cap.add_argument("--dry-run", action="store_true", help="Print what would happen without committing")
+
+    p_pgs = sub.add_parser(
+        "publish-game-states",
+        help="Upload changed game-state files to the GitHub release (tag game-states)",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  python admin/cli.py publish-game-states --season 2026-27 --phase regular
+  python admin/cli.py publish-game-states --all-seasons --dry-run
+
+Uploads _states_<season>_<phase>.parquet and _timeline_metrics_<season>_<phase>.json
+from <repo-dir>/PBPdata/game_states to the release. The website downloads them from
+there. Only files whose SHA-256 differs from the release file are uploaded. Needs
+the GitHub CLI (gh), logged in. Run it after every game-state build or rebuild.
+""",
+    )
+    pgs_target = p_pgs.add_mutually_exclusive_group(required=True)
+    pgs_target.add_argument("--season", action="append", help="Season like 2026-27 (repeat for more seasons)")
+    pgs_target.add_argument("--all-seasons", action="store_true", help="Every season folder that exists")
+    p_pgs.add_argument("--phase", choices=["regular", "playoffs", "all"], default="all")
+    p_pgs.add_argument("--dry-run", action="store_true", help="Show what would be uploaded")
 
     return parser
 
@@ -4385,6 +4443,20 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     if args.command == "commit-and-push":
         return commit_and_push(args.message, repo_dir, dry_run=args.dry_run)
+
+    if args.command == "publish-game-states":
+        from admin.game_state_release import PHASES, publish_game_states
+
+        try:
+            return publish_game_states(
+                ensure_data_repo(repo_dir),
+                seasons=None if args.all_seasons else args.season,
+                phases=PHASES if args.phase == "all" else (args.phase,),
+                dry_run=args.dry_run,
+            )
+        except Exception as e:
+            print(f"[error] publish-game-states failed: {e}")
+            return 1
 
     parser.print_help()
     return 2

@@ -7,4 +7,13 @@ Used for the full PBP game-state rebuild of 2026-12-08/09 (see `reports/PBP_GAME
 
 `NBA_Data` location: `NBA_DATA_REPO_DIR`, default `/Users/robschoen/Data/NBA_Data`.
 
-**Warning:** a full rebuild rewrites every season's game-state file. While game states are tracked in `NBA_Data` git, each full rebuild adds about 1.3 GB to the repo history. Rebuild only the seasons that a fix affects (`--regular`, `--playoffs`, `--downstream`).
+**After you copy rebuilt files into `NBA_Data`:** the game-state parquet and timeline-metrics files are GitHub Release files (tag `game-states`), not git files (since 2026-12-10). Upload them, or the website keeps the old versions:
+
+```bash
+cd /Users/robschoen/Dropbox/CC/GLA
+/opt/miniconda3/envs/gla_admin/bin/python -m backend.admin.cli publish-game-states --all-seasons
+```
+
+It uploads only the files that changed. Then clear the Render cache (see `AGENTS.md`, "Nightly data update"). Situational logs and contributions are still git files: commit them with `commit-and-push`.
+
+Rebuild only the seasons that a fix affects (`--regular`, `--playoffs`, `--downstream`). A full rebuild takes many hours.

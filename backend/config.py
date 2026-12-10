@@ -51,6 +51,32 @@ PBP_WINPROB_MODELS_ROOT = Path(
 PBP_GITHUB_RAW_BASE_URL = os.getenv(
     "PBP_GITHUB_RAW_BASE_URL", f"{DATA_BASE_URL}/PBPdata"
 ).rstrip("/")
+# Game-state parquet and timeline-metrics files are GitHub Release files in the
+# data repo (tag "game-states"), not git files (since 2026-12-10). The release
+# keeps one copy of each file, so the git history does not grow. Upload with
+# `admin/cli.py publish-game-states`.
+PBP_GAME_STATES_RELEASE_REPO = os.getenv(
+    "PBP_GAME_STATES_RELEASE_REPO", f"{GITHUB_USER}/{DATA_REPO}"
+)
+PBP_GAME_STATES_RELEASE_TAG = os.getenv("PBP_GAME_STATES_RELEASE_TAG", "game-states")
+PBP_GAME_STATES_RELEASE_BASE_URL = os.getenv(
+    "PBP_GAME_STATES_RELEASE_BASE_URL",
+    f"https://github.com/{PBP_GAME_STATES_RELEASE_REPO}/releases/download/{PBP_GAME_STATES_RELEASE_TAG}",
+).rstrip("/")
+
+
+def build_pbp_remote_url(relative_path: str) -> str:
+    """Download URL for a file under PBPdata/ (path relative to PBPdata).
+
+    Files under game_states/ come from the release (by file name only, because
+    release files have no folders). All other files come from GitHub raw.
+    """
+    rel = relative_path.lstrip("/")
+    if rel.startswith("game_states/"):
+        return f"{PBP_GAME_STATES_RELEASE_BASE_URL}/{rel.rsplit('/', 1)[-1]}"
+    return f"{PBP_GITHUB_RAW_BASE_URL}/{rel}"
+
+
 PBP_ENABLE_LEGACY_GLA_FALLBACK = os.getenv(
     "PBP_ENABLE_LEGACY_GLA_FALLBACK", "1"
 ).strip().lower() in {"1", "true", "yes", "on"}
