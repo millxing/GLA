@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1230,
+  "valid_time": 0.9970758759768087,
+  "valid_segments": 0.9970962698235426,
+  "invalid_games": 25,
+  "errors": {
+    "1610612746:ambiguous_period": 11,
+    "1610612751:ambiguous_period": 9,
+    "1610612755:inconsistent_period:event=505:SUB: Young FOR Battie": 7,
+    "1610612745:ambiguous_period": 7,
+    "1610612738:inconsistent_period:event=432:SUB: Pierce FOR Davis": 6,
+    "1610612764:inconsistent_period:event=173:SUB: Crawford FOR Wall": 6,
+    "1610612738:inconsistent_period:event=116:MISS Harangody 20' Jump Shot": 5,
+    "1610612744:ambiguous_period": 5,
+    "1610612764:ambiguous_period": 5,
+    "1610612740:ambiguous_period": 5,
+    "1610612765:ambiguous_period": 5,
+    "1610612762:ambiguous_period": 5,
+    "1610612763:ambiguous_period": 4,
+    "1610612763:inconsistent_period:event=463:SUB: Carroll FOR Henry": 4,
+    "1610612758:inconsistent_period:event=547:SUB: Jeter FOR Cousins": 4
+  },
+  "seconds": 18.2
+}

@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "possessions": 16131,
+    "invalid_identity_count": 1794,
+    "invalid_identity_share": 0.1112144318393156
+  },
+  "candidate": {
+    "possessions": 16131,
+    "invalid_identity_count": 157,
+    "invalid_identity_share": 0.009732812596863183
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1230,
+  "valid_time": 0.9909831248425824,
+  "valid_segments": 0.9934865694137912,
+  "invalid_games": 43,
+  "errors": {
+    "1610612748:ambiguous_period": 11,
+    "1610612763:ambiguous_period": 11,
+    "1610612750:ambiguous_period": 9,
+    "1610612746:inconsistent_period:event=249:SUB: N'Dong FOR Brand": 9,
+    "1610612755:ambiguous_period": 8,
+    "1610612746:inconsistent_period:event=147:SUB: N'Dong FOR Baker": 8,
+    "1610612746:inconsistent_period:event=476:SUB: N'Dong FOR Ross": 8,
+    "1610612758:ambiguous_period": 7,
+    "1610612752:inconsistent_period:event=450:J. Rose STEAL (1 STL)": 7,
+    "1610612747:ambiguous_period": 7,
+    "1610612746:inconsistent_period:event=161:SUB: N'Dong FOR Ewing": 7,
+    "1610612746:inconsistent_period:event=134:SUB: N'Dong FOR Brand": 6,
+    "1610612743:ambiguous_period": 6,
+    "1610612752:ambiguous_period": 6,
+    "1610612746:inconsistent_period:event=375:SUB: N'Dong FOR Kaman": 6
+  },
+  "seconds": 17.5
+}

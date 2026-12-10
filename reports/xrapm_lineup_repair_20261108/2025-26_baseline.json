@@ -1,0 +1,9 @@
+{
+  "games": 1231,
+  "valid_time": 0.9876176246113786,
+  "valid_segments": 0.9858521550199586,
+  "invalid_games": 57,
+  "errors": {},
+  "seconds": 49.4,
+  "baseline_lineups_sha256": "056063e4feb48de13a0667cacfc17fbb610dcc00a374f4ce5a3b4381f4654253"
+}

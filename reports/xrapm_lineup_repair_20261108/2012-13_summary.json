@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1229,
+  "valid_time": 0.9960477119675228,
+  "valid_segments": 0.9961680426023499,
+  "invalid_games": 30,
+  "errors": {
+    "1610612752:ambiguous_period": 10,
+    "1610612765:inconsistent_period:event=574:SUB: Drummond FOR Singler": 10,
+    "1610612764:inconsistent_period:event=558:Wall BLOCK (2 BLK)": 10,
+    "1610612765:inconsistent_period:event=494:SUB: Villanueva FOR Monroe": 10,
+    "1610612751:ambiguous_period": 9,
+    "1610612759:inconsistent_period:event=225:Ginobili REBOUND (Off:0 Def:1)": 9,
+    "1610612756:ambiguous_period": 9,
+    "1610612739:ambiguous_period": 8,
+    "1610612748:ambiguous_period": 8,
+    "1610612766:ambiguous_period": 6,
+    "1610612743:inconsistent_period:event=58:MISS Brewer 3PT Jump Shot": 6,
+    "1610612741:ambiguous_period": 5,
+    "1610612761:ambiguous_period": 5,
+    "1610612738:ambiguous_period": 5,
+    "1610612763:ambiguous_period": 4
+  },
+  "seconds": 20.6
+}

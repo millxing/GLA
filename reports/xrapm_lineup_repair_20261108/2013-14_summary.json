@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1230,
+  "valid_time": 0.9975096886200716,
+  "valid_segments": 0.9968939793116837,
+  "invalid_games": 33,
+  "errors": {
+    "1610612766:ambiguous_period": 17,
+    "1610612750:ambiguous_period": 14,
+    "1610612755:ambiguous_period": 13,
+    "1610612741:ambiguous_period": 10,
+    "1610612749:ambiguous_period": 9,
+    "1610612763:ambiguous_period": 6,
+    "1610612761:ambiguous_period": 6,
+    "1610612744:ambiguous_period": 6,
+    "1610612744:inconsistent_period:event=160:Bogut REBOUND (Off:0 Def:3)": 6,
+    "1610612753:ambiguous_period": 4,
+    "1610612751:ambiguous_period": 4,
+    "1610612739:inconsistent_period:event=506:Jack Free Throw Flagrant 1 of 1 (5 PTS)": 4,
+    "1610612747:inconsistent_period:event=198:W. Johnson Free Throw Flagrant 1 of 2 (8 PTS)": 3,
+    "1610612746:ambiguous_period": 3,
+    "1610612740:ambiguous_period": 3
+  },
+  "seconds": 20.1
+}

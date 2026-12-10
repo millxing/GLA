@@ -1,0 +1,202 @@
+{
+  "baseline": {
+    "games": 1231,
+    "segments": 37196,
+    "valid_segments": 0.9846220023658457,
+    "valid_time": 0.9863995309273724,
+    "invalid_games": 112,
+    "unresolved_events": 78,
+    "unresolved": [
+      [
+        "SUB: Butler FOR Jaquez Jr.",
+        13
+      ],
+      [
+        "SUB: Jemison FOR Missi",
+        10
+      ],
+      [
+        "SUB: Butler FOR Rozier",
+        6
+      ],
+      [
+        "SUB: Butler FOR Herro",
+        6
+      ],
+      [
+        "SUB: Butler FOR Burks",
+        5
+      ],
+      [
+        "SUB: Butler FOR Adebayo",
+        5
+      ],
+      [
+        "SUB: Butler FOR Highsmith",
+        4
+      ],
+      [
+        "SUB: Butler FOR Jovi\u0107",
+        3
+      ],
+      [
+        "SUB: Jemison FOR Murphy III",
+        3
+      ],
+      [
+        "SUB: Jemison FOR Ingram",
+        2
+      ],
+      [
+        "SUB: Jemison FOR Robinson-Earl",
+        2
+      ],
+      [
+        "SUB: Jemison FOR Green",
+        2
+      ],
+      [
+        "SUB: Jemison FOR Theis",
+        2
+      ],
+      [
+        "SUB: Butler FOR Larsson",
+        2
+      ],
+      [
+        "SUB: Butler FOR Robinson",
+        2
+      ],
+      [
+        "SUB: Butler FOR Post",
+        2
+      ],
+      [
+        "SUB: Butler FOR Payton II",
+        2
+      ],
+      [
+        "SUB: Jemison FOR Williamson",
+        1
+      ],
+      [
+        "SUB: Jemison FOR Nowell",
+        1
+      ],
+      [
+        "SUB: Butler FOR Richardson",
+        1
+      ],
+      [
+        "SUB: Jemison FOR Payton",
+        1
+      ],
+      [
+        "SUB: Butler FOR Curry",
+        1
+      ],
+      [
+        "SUB: Butler FOR Santos",
+        1
+      ],
+      [
+        "SUB: Butler FOR Looney",
+        1
+      ]
+    ]
+  },
+  "candidate": {
+    "games": 1231,
+    "segments": 37196,
+    "valid_segments": 0.9835735025271535,
+    "valid_time": 0.986030416778885,
+    "invalid_games": 118,
+    "unresolved_events": 99,
+    "unresolved": [
+      [
+        "SUB: Jones FOR Zubac",
+        17
+      ],
+      [
+        "SUB: Jackson FOR Bane",
+        14
+      ],
+      [
+        "SUB: Jackson FOR Jackson Jr.",
+        13
+      ],
+      [
+        "SUB: Jackson FOR Edey",
+        7
+      ],
+      [
+        "SUB: Jackson FOR Kennard",
+        6
+      ],
+      [
+        "SUB: Jones FOR Powell",
+        5
+      ],
+      [
+        "SUB: Jackson FOR Aldama",
+        5
+      ],
+      [
+        "SUB: Jackson FOR Wells",
+        4
+      ],
+      [
+        "SUB: Jackson FOR Pippen Jr.",
+        4
+      ],
+      [
+        "SUB: Jones FOR Harden",
+        3
+      ],
+      [
+        "SUB: Jones FOR Porter Jr.",
+        3
+      ],
+      [
+        "SUB: Jones FOR Jones Jr.",
+        3
+      ],
+      [
+        "SUB: Jackson FOR Morant",
+        3
+      ],
+      [
+        "SUB: Jackson FOR Konchar",
+        3
+      ],
+      [
+        "SUB: Jones FOR Bamba",
+        2
+      ],
+      [
+        "SUB: Jackson FOR Williams Jr.",
+        2
+      ],
+      [
+        "SUB: Jones FOR Leonard",
+        1
+      ],
+      [
+        "SUB: Jackson FOR LaRavia",
+        1
+      ],
+      [
+        "SUB: Jackson FOR Clarke",
+        1
+      ],
+      [
+        "SUB: Jackson FOR Smart",
+        1
+      ],
+      [
+        "SUB: Jackson FOR Stevens",
+        1
+      ]
+    ]
+  }
+}

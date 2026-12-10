@@ -1,0 +1,222 @@
+{
+  "baseline": {
+    "games": 1230,
+    "segments": 37372,
+    "valid_segments": 0.8804452531306861,
+    "valid_time": 0.9030026881720431,
+    "invalid_games": 437,
+    "unresolved_events": 1215,
+    "unresolved": [
+      [
+        "SUB: Porter FOR Pierce",
+        54
+      ],
+      [
+        "SUB: Kanter FOR Booker",
+        48
+      ],
+      [
+        "SUB: Nene FOR Humphries",
+        47
+      ],
+      [
+        "SUB: Porter FOR Beal",
+        39
+      ],
+      [
+        "SUB: Butler FOR Snell",
+        36
+      ],
+      [
+        "SUB: Marc Morris FOR Tucker",
+        33
+      ],
+      [
+        "SUB: Mbah a Moute FOR Grant",
+        31
+      ],
+      [
+        "SUB: Marc Morris FOR Mark Morris",
+        30
+      ],
+      [
+        "SUB: Nene FOR Seraphin",
+        27
+      ],
+      [
+        "SUB: Ennis FOR Deng",
+        25
+      ],
+      [
+        "SUB: Kanter FOR Gobert",
+        24
+      ],
+      [
+        "SUB: Drew FOR Carter-Williams",
+        21
+      ],
+      [
+        "SUB: Shaw. Williams FOR Bosh",
+        19
+      ],
+      [
+        "SUB: Ennis FOR Chalmers",
+        19
+      ],
+      [
+        "SUB: Nene FOR Gooden",
+        17
+      ],
+      [
+        "SUB: Butler FOR Brooks",
+        16
+      ],
+      [
+        "SUB: Mbah a Moute FOR Thompson",
+        16
+      ],
+      [
+        "SUB: Jones FOR Ibaka",
+        16
+      ],
+      [
+        "SUB: Mbah a Moute FOR Sims",
+        15
+      ],
+      [
+        "SUB: Mbah a Moute FOR McDaniels",
+        15
+      ],
+      [
+        "SUB: Bullock FOR Barnes",
+        15
+      ],
+      [
+        "SUB: Kanter FOR Favors",
+        15
+      ],
+      [
+        "SUB: Butler FOR Hinrich",
+        15
+      ],
+      [
+        "SUB: Mark Morris FOR Len",
+        15
+      ],
+      [
+        "SUB: Shaw. Williams FOR Haslem",
+        15
+      ],
+      [
+        "SUB: Bullock FOR Redick",
+        14
+      ],
+      [
+        "SUB: Kanter FOR Collison",
+        14
+      ],
+      [
+        "SUB: Mbah a Moute FOR Robinson",
+        13
+      ],
+      [
+        "SUB: Ennis FOR Wade",
+        12
+      ],
+      [
+        "SUB: Mark Morris FOR Marc Morris",
+        12
+      ]
+    ]
+  },
+  "candidate": {
+    "games": 1230,
+    "segments": 37372,
+    "valid_segments": 0.985925291662207,
+    "valid_time": 0.9885094086021505,
+    "invalid_games": 69,
+    "unresolved_events": 107,
+    "unresolved": [
+      [
+        "SUB: Morris FOR Morris Sr.",
+        12
+      ],
+      [
+        "SUB: Robinson FOR Mbah a Moute",
+        10
+      ],
+      [
+        "SUB: Robinson FOR Thompson",
+        9
+      ],
+      [
+        "SUB: Robinson FOR Richardson",
+        8
+      ],
+      [
+        "SUB: Morris FOR Len",
+        7
+      ],
+      [
+        "SUB: Robinson FOR Grant",
+        7
+      ],
+      [
+        "SUB: Robinson FOR Smith",
+        6
+      ],
+      [
+        "SUB: Robinson FOR Noel",
+        6
+      ],
+      [
+        "SUB: Morris FOR Green",
+        5
+      ],
+      [
+        "SUB: Morris FOR Plumlee",
+        5
+      ],
+      [
+        "SUB: Morris FOR Tolliver",
+        4
+      ],
+      [
+        "SUB: Morris FOR Tucker",
+        4
+      ],
+      [
+        "SUB: Morris FOR Wright",
+        4
+      ],
+      [
+        "SUB: Robinson FOR Sims",
+        4
+      ],
+      [
+        "SUB: Robinson FOR Sampson",
+        4
+      ],
+      [
+        "SUB: Robinson FOR Covington",
+        4
+      ],
+      [
+        "SUB: Morris FOR Thomas",
+        3
+      ],
+      [
+        "SUB: Morris FOR Randolph",
+        2
+      ],
+      [
+        "SUB: Robinson FOR Aldemir",
+        2
+      ],
+      [
+        "SUB: Morris FOR Knight",
+        1
+      ]
+    ]
+  }
+}

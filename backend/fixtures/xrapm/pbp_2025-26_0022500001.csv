@@ -1,0 +1,708 @@
+actionNumber,clock,period,teamId,teamTricode,personId,playerName,playerNameI,xLegacy,yLegacy,shotDistance,shotResult,isFieldGoal,scoreHome,scoreAway,pointsTotal,location,description,actionType,subType,videoAvailable,shotValue,actionId,gameId,_game_id_norm,action_type_norm,sub_type_norm,game_id
+2,PT12M00.00S,1,0,,0,,,0,0,0,,0,0.0,0.0,0,,Period Start,period,start,0,0,2,22500001,0022500001,period,start,0022500001
+4,PT11M56.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,0.0,0.0,0,,Jump Ball S. Adams vs. C. Holmgren: Tip to A. Thompson,jumpball,recovered,0,0,4,22500001,0022500001,jumpball,recovered,0022500001
+8,PT11M36.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,-179,179,25,Missed,1,0.0,0.0,0,,MISS A. Sengun 25' 3PT,3pt,Jump Shot,0,0,8,22500001,0022500001,3pt,jump shot,0022500001
+9,PT11M31.00S,1,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,0.0,0.0,0,,C. Wallace REBOUND (Off:0 Def:1),rebound,defensive,0,0,9,22500001,0022500001,rebound,defensive,0022500001
+10,PT11M26.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,13,1,Made,1,2.0,0.0,2,,C. Holmgren cutting Layup (2 PTS) (L. Dort 1 AST),2pt,Layup,0,0,10,22500001,0022500001,2pt,layup,0022500001
+12,PT11M26.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,2.0,0.0,0,,J. Smith Jr. shooting personal FOUL (1 PF) (Holmgren 1 FT),foul,personal,0,0,12,22500001,0022500001,foul,personal,0022500001
+14,PT11M26.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,Made,0,3.0,0.0,3,,C. Holmgren Free Throw 1 of 1 (3 PTS),freethrow,1 of 1,0,0,14,22500001,0022500001,freethrow,1 of 1,0022500001
+15,PT11M08.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,233,0,23,Missed,1,3.0,0.0,0,,MISS A. Thompson 3PT,3pt,Jump Shot,0,0,15,22500001,0022500001,3pt,jump shot,0022500001
+16,PT11M04.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,3.0,0.0,0,,J. Smith Jr. REBOUND (Off:1 Def:0),rebound,offensive,0,0,16,22500001,0022500001,rebound,offensive,0022500001
+17,PT11M02.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-7,-5,0,Made,1,3.0,2.0,2,,J. Smith Jr. putback Layup (2 PTS),2pt,Layup,0,0,17,22500001,0022500001,2pt,layup,0022500001
+18,PT10M50.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,64,39,7,Made,1,5.0,2.0,5,,C. Holmgren 7' floating Jump Shot (5 PTS) (C. Wallace 1 AST),2pt,Jump Shot,0,0,18,22500001,0022500001,2pt,jump shot,0022500001
+20,PT10M40.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,5.0,2.0,0,,C. Holmgren kicked ball VIOLATION,violation,kicked ball,0,0,20,22500001,0022500001,violation,kicked ball,0022500001
+21,PT10M24.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,72,126,14,Missed,1,5.0,2.0,0,,MISS A. Sengun 14' pullup Shot,2pt,Jump Shot,0,0,21,22500001,0022500001,2pt,jump shot,0022500001
+23,PT10M24.00S,1,1610612745,HOU,0,,,0,0,0,,0,5.0,2.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,23,22500001,0022500001,rebound,offensive,0022500001
+24,PT10M24.00S,1,1610612745,HOU,0,,,0,0,0,,0,5.0,2.0,0,,HOU shot clock Team TURNOVER,turnover,shot clock,0,0,24,22500001,0022500001,turnover,shot clock,0022500001
+25,PT10M11.00S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,5.0,2.0,0,,S. Gilgeous-Alexander bad pass TURNOVER (1 TO),turnover,bad pass,0,0,25,22500001,0022500001,turnover,bad pass,0022500001
+26,PT10M11.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,5.0,2.0,0,,A. Sengun STEAL (1 STL),steal,,0,0,26,22500001,0022500001,steal,,0022500001
+27,PT10M07.00S,1,1610612745,HOU,201142,Durant,K. Durant,0,-1,0,Made,1,5.0,4.0,2,,K. Durant running DUNK (2 PTS) (A. Thompson 1 AST),2pt,DUNK,0,0,27,22500001,0022500001,2pt,dunk,0022500001
+29,PT09M52.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,59,116,13,Made,1,7.0,4.0,7,,C. Holmgren 13' turnaround fadeaway Jump Shot (7 PTS),2pt,Jump Shot,0,0,29,22500001,0022500001,2pt,jump shot,0022500001
+30,PT09M35.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,164,201,25,Made,1,7.0,7.0,5,,J. Smith Jr. 25' 3PT  (5 PTS) (A. Thompson 2 AST),3pt,Jump Shot,0,0,30,22500001,0022500001,3pt,jump shot,0022500001
+32,PT09M21.00S,1,1610612760,OKC,1641717,Wallace,C. Wallace,74,251,26,Missed,1,7.0,7.0,0,,MISS C. Wallace 26' 3PT,3pt,Jump Shot,0,0,32,22500001,0022500001,3pt,jump shot,0022500001
+33,PT09M17.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,7.0,7.0,0,,A. Sengun REBOUND (Off:0 Def:1),rebound,defensive,0,0,33,22500001,0022500001,rebound,defensive,0022500001
+34,PT09M06.00S,1,1610612745,HOU,201142,Durant,K. Durant,85,37,9,Missed,1,7.0,7.0,0,,MISS K. Durant 9' pullup Shot,2pt,Jump Shot,0,0,34,22500001,0022500001,2pt,jump shot,0022500001
+35,PT09M04.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,7.0,7.0,0,,C. Holmgren REBOUND (Off:0 Def:1),rebound,defensive,0,0,35,22500001,0022500001,rebound,defensive,0022500001
+36,PT08M57.00S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-217,132,25,Missed,1,7.0,7.0,0,,MISS S. Gilgeous-Alexander 25' step back 3PT,3pt,Jump Shot,0,0,36,22500001,0022500001,3pt,jump shot,0022500001
+37,PT08M54.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,7.0,7.0,0,,I. Hartenstein REBOUND (Off:1 Def:0),rebound,offensive,0,0,37,22500001,0022500001,rebound,offensive,0022500001
+38,PT08M49.00S,1,1610612760,OKC,1629652,Dort,L. Dort,-10,11,1,Made,1,9.0,7.0,2,,L. Dort driving DUNK (2 PTS),2pt,DUNK,0,0,38,22500001,0022500001,2pt,dunk,0022500001
+39,PT08M20.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,227,38,22,Missed,1,9.0,7.0,0,,MISS A. Thompson 3PT,3pt,Jump Shot,0,0,39,22500001,0022500001,3pt,jump shot,0022500001
+40,PT08M18.00S,1,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,9.0,7.0,0,,S. Adams REBOUND (Off:1 Def:0),rebound,offensive,0,0,40,22500001,0022500001,rebound,offensive,0022500001
+41,PT08M17.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,5,35,3,Made,1,9.0,9.0,2,,A. Thompson pullup Jump Shot (2 PTS) (S. Adams 1 AST),2pt,Jump Shot,0,0,41,22500001,0022500001,2pt,jump shot,0022500001
+43,PT08M17.00S,1,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,9.0,9.0,0,,C. Wallace shooting personal FOUL (1 PF) (Thompson 1 FT),foul,personal,0,0,43,22500001,0022500001,foul,personal,0022500001
+45,PT08M17.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,Made,0,9.0,10.0,3,,A. Thompson Free Throw 1 of 1 (3 PTS),freethrow,1 of 1,0,0,45,22500001,0022500001,freethrow,1 of 1,0022500001
+46,PT08M07.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,9.0,10.0,0,,C. Holmgren lost ball TURNOVER (1 TO),turnover,lost ball,0,0,46,22500001,0022500001,turnover,lost ball,0022500001
+47,PT08M07.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,9.0,10.0,0,,A. Sengun STEAL (2 STL),steal,,0,0,47,22500001,0022500001,steal,,0022500001
+48,PT08M03.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,168,203,26,Missed,1,9.0,10.0,0,,MISS J. Smith Jr. 26' running pullup 3PT,3pt,Jump Shot,0,0,48,22500001,0022500001,3pt,jump shot,0022500001
+49,PT08M00.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,9.0,10.0,0,,I. Hartenstein REBOUND (Off:1 Def:1),rebound,defensive,0,0,49,22500001,0022500001,rebound,defensive,0022500001
+50,PT07M49.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,9,115,11,Missed,1,9.0,10.0,0,,MISS I. Hartenstein 11' driving floating Shot,2pt,Jump Shot,0,0,50,22500001,0022500001,2pt,jump shot,0022500001
+51,PT07M47.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,9.0,10.0,0,,I. Hartenstein REBOUND (Off:2 Def:1),rebound,offensive,0,0,51,22500001,0022500001,rebound,offensive,0022500001
+52,PT07M45.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,-76,33,8,Missed,1,9.0,10.0,0,,MISS I. Hartenstein 8' Jump Shot,2pt,Jump Shot,0,0,52,22500001,0022500001,2pt,jump shot,0022500001
+53,PT07M44.00S,1,1610612760,OKC,0,,,0,0,0,,0,9.0,10.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,53,22500001,0022500001,rebound,offensive,0022500001
+55,PT07M42.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,211,97,23,Made,1,11.0,10.0,9,,C. Holmgren 23' Jump Shot (9 PTS) (L. Dort 2 AST),2pt,Jump Shot,0,0,55,22500001,0022500001,2pt,jump shot,0022500001
+57,PT07M26.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,-1,231,23,Made,1,11.0,12.0,5,,A. Thompson 23' pullup Jump Shot (5 PTS),2pt,Jump Shot,0,0,57,22500001,0022500001,2pt,jump shot,0022500001
+58,PT07M10.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,-4,139,13,Made,1,13.0,12.0,11,,C. Holmgren 13' Jump Shot (11 PTS) (S. Gilgeous-Alexander 1 AST),2pt,Jump Shot,0,0,58,22500001,0022500001,2pt,jump shot,0022500001
+60,PT07M10.00S,1,1610612745,HOU,0,,,0,0,0,,0,13.0,12.0,0,,HOU Timeout,timeout,full,0,0,60,22500001,0022500001,timeout,full,0022500001
+62,PT06M52.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,-4,-10,1,Made,1,13.0,14.0,2,,A. Sengun driving Layup (2 PTS),2pt,Layup,0,0,62,22500001,0022500001,2pt,layup,0022500001
+64,PT06M40.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,13.0,14.0,0,,J. Smith Jr. shooting personal FOUL (2 PF) (Holmgren 2 FT),foul,personal,0,0,64,22500001,0022500001,foul,personal,0022500001
+66,PT06M40.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,Made,0,14.0,14.0,12,,C. Holmgren Free Throw 1 of 2 (12 PTS),freethrow,1 of 2,0,0,66,22500001,0022500001,freethrow,1 of 2,0022500001
+67,PT06M40.00S,1,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,14.0,14.0,0,,SUB out: J. Smith Jr.,substitution,out,0,0,67,22500001,0022500001,substitution,out,0022500001
+68,PT06M40.00S,1,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,14.0,14.0,0,,SUB in: T. Eason,substitution,in,0,0,68,22500001,0022500001,substitution,in,0022500001
+69,PT06M40.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,Made,0,15.0,14.0,13,,C. Holmgren Free Throw 2 of 2 (13 PTS),freethrow,2 of 2,0,0,69,22500001,0022500001,freethrow,2 of 2,0022500001
+70,PT06M29.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,21,130,13,Made,1,15.0,16.0,7,,A. Thompson 13' driving floating Jump Shot (7 PTS),2pt,Jump Shot,0,0,70,22500001,0022500001,2pt,jump shot,0022500001
+71,PT06M29.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,15.0,16.0,0,,I. Hartenstein shooting personal FOUL (1 PF) (Thompson 1 FT),foul,personal,0,0,71,22500001,0022500001,foul,personal,0022500001
+73,PT06M29.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,Made,0,15.0,17.0,8,,A. Thompson Free Throw 1 of 1 (8 PTS),freethrow,1 of 1,0,0,73,22500001,0022500001,freethrow,1 of 1,0022500001
+74,PT06M16.00S,1,1610612760,OKC,1629652,Dort,L. Dort,99,248,26,Missed,1,15.0,17.0,0,,MISS L. Dort 26' 3PT,3pt,Jump Shot,0,0,74,22500001,0022500001,3pt,jump shot,0022500001
+75,PT06M15.00S,1,1610612745,HOU,0,,,0,0,0,,0,15.0,17.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,75,22500001,0022500001,rebound,defensive,0022500001
+76,PT06M15.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,15.0,17.0,0,,I. Hartenstein loose ball personal FOUL (2 PF),foul,personal,0,0,76,22500001,0022500001,foul,personal,0022500001
+79,PT06M15.00S,1,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,15.0,17.0,0,,SUB out: I. Hartenstein,substitution,out,0,0,79,22500001,0022500001,substitution,out,0022500001
+80,PT06M15.00S,1,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,15.0,17.0,0,,SUB in: J. Williams,substitution,in,0,0,80,22500001,0022500001,substitution,in,0022500001
+81,PT05M56.00S,1,1610612745,HOU,201142,Durant,K. Durant,7,53,5,Made,1,15.0,19.0,4,,K. Durant driving floating Jump Shot (4 PTS),2pt,Jump Shot,0,0,81,22500001,0022500001,2pt,jump shot,0022500001
+82,PT05M43.00S,1,1610612760,OKC,1631119,Williams,J. Williams,-168,8,16,Made,1,17.0,19.0,2,,J. Williams 16' pullup Jump Shot (2 PTS) (C. Wallace 2 AST),2pt,Jump Shot,0,0,82,22500001,0022500001,2pt,jump shot,0022500001
+84,PT05M31.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,11,-6,1,Made,1,17.0,21.0,10,,A. Thompson cutting Layup (10 PTS) (A. Sengun 1 AST),2pt,Layup,0,0,84,22500001,0022500001,2pt,layup,0022500001
+86,PT05M31.00S,1,1610612760,OKC,0,,,0,0,0,,0,17.0,21.0,0,,OKC Timeout,timeout,full,0,0,86,22500001,0022500001,timeout,full,0022500001
+87,PT05M31.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,17.0,21.0,0,,SUB out: A. Sengun,substitution,out,0,0,87,22500001,0022500001,substitution,out,0022500001
+88,PT05M31.00S,1,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,17.0,21.0,0,,SUB in: R. Sheppard,substitution,in,0,0,88,22500001,0022500001,substitution,in,0022500001
+89,PT05M15.00S,1,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,17.0,21.0,0,,K. Durant shooting personal FOUL (1 PF) (Dort 2 FT),foul,personal,0,0,89,22500001,0022500001,foul,personal,0022500001
+91,PT05M15.00S,1,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,Made,0,18.0,21.0,3,,L. Dort Free Throw 1 of 2 (3 PTS),freethrow,1 of 2,0,0,91,22500001,0022500001,freethrow,1 of 2,0022500001
+92,PT05M15.00S,1,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,Made,0,19.0,21.0,4,,L. Dort Free Throw 2 of 2 (4 PTS),freethrow,2 of 2,0,0,92,22500001,0022500001,freethrow,2 of 2,0022500001
+93,PT04M53.00S,1,1610612745,HOU,201142,Durant,K. Durant,-195,157,25,Missed,1,19.0,21.0,0,,MISS K. Durant 25' 3PT,3pt,Jump Shot,0,0,93,22500001,0022500001,3pt,jump shot,0022500001
+94,PT04M47.00S,1,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,19.0,21.0,0,,C. Wallace REBOUND (Off:0 Def:2),rebound,defensive,0,0,94,22500001,0022500001,rebound,defensive,0022500001
+95,PT04M39.00S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,16,13,2,Made,1,21.0,21.0,2,,S. Gilgeous-Alexander driving finger roll Layup (2 PTS) (J. Williams 1 AST),2pt,Layup,0,0,95,22500001,0022500001,2pt,layup,0022500001
+97,PT04M25.00S,1,1610612745,HOU,201142,Durant,K. Durant,82,78,11,Missed,1,21.0,21.0,0,,MISS K. Durant 11' fadeaway Shot,2pt,Jump Shot,0,0,97,22500001,0022500001,2pt,jump shot,0022500001
+98,PT04M23.00S,1,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,21.0,21.0,0,,L. Dort REBOUND (Off:0 Def:1),rebound,defensive,0,0,98,22500001,0022500001,rebound,defensive,0022500001
+99,PT04M17.00S,1,1610612760,OKC,1629652,Dort,L. Dort,11,8,1,Made,1,23.0,21.0,6,,L. Dort driving Layup (6 PTS),2pt,Layup,0,0,99,22500001,0022500001,2pt,layup,0022500001
+100,PT04M08.00S,1,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,23.0,21.0,0,,J. Williams personal FOUL (1 PF),foul,personal,0,0,100,22500001,0022500001,foul,personal,0022500001
+102,PT04M08.00S,1,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,23.0,21.0,0,,SUB out: S. Adams,substitution,out,0,0,102,22500001,0022500001,substitution,out,0022500001
+103,PT04M08.00S,1,1610612745,HOU,203991,Capela,C. Capela,0,0,0,,0,23.0,21.0,0,,SUB in: C. Capela,substitution,in,0,0,103,22500001,0022500001,substitution,in,0022500001
+104,PT04M03.00S,1,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,23.0,21.0,0,,L. Dort personal FOUL (1 PF) (Durant 2 FT),foul,personal,0,0,104,22500001,0022500001,foul,personal,0022500001
+106,PT04M03.00S,1,1610612745,HOU,201142,Durant,K. Durant,0,0,0,Made,0,23.0,22.0,5,,K. Durant Free Throw 1 of 2 (5 PTS),freethrow,1 of 2,0,0,106,22500001,0022500001,freethrow,1 of 2,0022500001
+107,PT04M03.00S,1,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,23.0,22.0,0,,SUB out: C. Wallace,substitution,out,0,0,107,22500001,0022500001,substitution,out,0022500001
+108,PT04M03.00S,1,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,23.0,22.0,0,,SUB in: A. Wiggins,substitution,in,0,0,108,22500001,0022500001,substitution,in,0022500001
+109,PT04M03.00S,1,1610612745,HOU,201142,Durant,K. Durant,0,0,0,Made,0,23.0,23.0,6,,K. Durant Free Throw 2 of 2 (6 PTS),freethrow,2 of 2,0,0,109,22500001,0022500001,freethrow,2 of 2,0022500001
+110,PT03M43.00S,1,1610612760,OKC,1630598,Wiggins,A. Wiggins,219,-17,22,Missed,1,23.0,23.0,0,,MISS A. Wiggins 3PT,3pt,Jump Shot,0,0,110,22500001,0022500001,3pt,jump shot,0022500001
+111,PT03M39.00S,1,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,23.0,23.0,0,,K. Durant REBOUND (Off:0 Def:1),rebound,defensive,0,0,111,22500001,0022500001,rebound,defensive,0022500001
+112,PT03M33.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,23.0,23.0,0,,A. Thompson bad pass out-of-bounds TURNOVER (1 TO),turnover,out-of-bounds,0,0,112,22500001,0022500001,turnover,out-of-bounds,0022500001
+121,PT03M26.00S,1,1610612760,OKC,0,,,0,0,0,,0,23.0,23.0,0,,OKC Timeout,timeout,challenge,0,0,121,22500001,0022500001,timeout,challenge,0022500001
+123,PT03M26.00S,1,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,23.0,23.0,0,,R. Sheppard shooting personal FOUL (1 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,123,22500001,0022500001,foul,personal,0022500001
+125,PT03M26.00S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,24.0,23.0,3,,S. Gilgeous-Alexander Free Throw 1 of 2 (3 PTS),freethrow,1 of 2,0,0,125,22500001,0022500001,freethrow,1 of 2,0022500001
+126,PT03M26.00S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Missed,0,24.0,23.0,0,,MISS S. Gilgeous-Alexander Free Throw 2 of 2,freethrow,2 of 2,0,0,126,22500001,0022500001,freethrow,2 of 2,0022500001
+127,PT03M24.00S,1,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,24.0,23.0,0,,T. Eason REBOUND (Off:0 Def:1),rebound,defensive,0,0,127,22500001,0022500001,rebound,defensive,0022500001
+128,PT03M00.00S,1,1610612745,HOU,201142,Durant,K. Durant,-49,155,16,Made,1,24.0,25.0,8,,K. Durant 16' pullup Jump Shot (8 PTS) (A. Sengun 2 AST),2pt,Jump Shot,0,0,128,22500001,0022500001,2pt,jump shot,0022500001
+130,PT02M47.00S,1,1610612760,OKC,1631119,Williams,J. Williams,116,237,26,Missed,1,24.0,25.0,0,,MISS J. Williams 26' 3PT,3pt,Jump Shot,0,0,130,22500001,0022500001,3pt,jump shot,0022500001
+131,PT02M43.00S,1,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,24.0,25.0,0,,T. Eason REBOUND (Off:0 Def:2),rebound,defensive,0,0,131,22500001,0022500001,rebound,defensive,0022500001
+133,PT02M21.00S,1,1610612745,HOU,0,,,0,0,0,,0,24.0,25.0,0,,HOU shot clock Team TURNOVER,turnover,shot clock,0,0,133,22500001,0022500001,turnover,shot clock,0022500001
+134,PT02M21.00S,1,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,24.0,25.0,0,,SUB out: L. Dort,substitution,out,0,0,134,22500001,0022500001,substitution,out,0022500001
+135,PT02M21.00S,1,1610612760,OKC,1642964,Barnhizer,B. Barnhizer,0,0,0,,0,24.0,25.0,0,,SUB in: B. Barnhizer,substitution,in,0,0,135,22500001,0022500001,substitution,in,0022500001
+136,PT02M10.00S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-26,148,15,Missed,1,24.0,25.0,0,,MISS S. Gilgeous-Alexander 15' step back Shot,2pt,Jump Shot,0,0,136,22500001,0022500001,2pt,jump shot,0022500001
+137,PT02M07.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,24.0,25.0,0,,A. Sengun REBOUND (Off:0 Def:2),rebound,defensive,0,0,137,22500001,0022500001,rebound,defensive,0022500001
+141,PT01M54.00S,1,1610612760,OKC,1630598,Wiggins,A. Wiggins,-230,116,25,Made,1,27.0,25.0,3,,A. Wiggins 25' 3PT running (3 PTS) (A. Caruso 1 AST),3pt,Jump Shot,0,0,141,22500001,0022500001,3pt,jump shot,0022500001
+143,PT01M37.00S,1,1610612745,HOU,1642263,Sheppard,R. Sheppard,135,255,28,Made,1,27.0,28.0,3,,R. Sheppard 28' 3PT  (3 PTS) (A. Sengun 3 AST),3pt,Jump Shot,0,0,143,22500001,0022500001,3pt,jump shot,0022500001
+145,PT01M23.00S,1,1610612760,OKC,1627936,Caruso,A. Caruso,183,172,25,Missed,1,27.0,28.0,0,,MISS A. Caruso 25' 3PT,3pt,Jump Shot,0,0,145,22500001,0022500001,3pt,jump shot,0022500001
+146,PT01M21.00S,1,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,27.0,28.0,0,,T. Eason REBOUND (Off:0 Def:3),rebound,defensive,0,0,146,22500001,0022500001,rebound,defensive,0022500001
+148,PT01M02.00S,1,1610612745,HOU,203991,Capela,C. Capela,-4,25,2,Made,1,27.0,30.0,2,,C. Capela Hook (2 PTS) (A. Sengun 4 AST),2pt,Hook,0,0,148,22500001,0022500001,2pt,hook,0022500001
+150,PT00M49.80S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,27.0,30.0,0,,S. Gilgeous-Alexander lost ball TURNOVER (2 TO),turnover,lost ball,0,0,150,22500001,0022500001,turnover,lost ball,0022500001
+151,PT00M49.80S,1,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,27.0,30.0,0,,R. Sheppard STEAL (1 STL),steal,,0,0,151,22500001,0022500001,steal,,0022500001
+152,PT00M46.90S,1,1610612745,HOU,1631106,Eason,T. Eason,-11,-12,1,Missed,1,27.0,30.0,0,,MISS T. Eason running Layup - blocked,2pt,Layup,0,0,152,22500001,0022500001,2pt,layup,0022500001
+153,PT00M46.90S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,27.0,30.0,0,,S. Gilgeous-Alexander BLOCK (1 BLK),block,,0,0,153,22500001,0022500001,block,,0022500001
+154,PT00M45.70S,1,1610612745,HOU,0,,,0,0,0,,0,27.0,30.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,154,22500001,0022500001,rebound,offensive,0022500001
+156,PT03M26.00S,1,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,24.0,23.0,0,,SUB out: C. Holmgren,substitution,out,0,0,156,22500001,0022500001,substitution,out,0022500001
+157,PT03M26.00S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,24.0,23.0,0,,SUB out: A. Thompson,substitution,out,0,0,157,22500001,0022500001,substitution,out,0022500001
+158,PT03M26.00S,1,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,24.0,23.0,0,,SUB in: A. Caruso,substitution,in,0,0,158,22500001,0022500001,substitution,in,0022500001
+159,PT03M26.00S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,24.0,23.0,0,,SUB in: A. Sengun,substitution,in,0,0,159,22500001,0022500001,substitution,in,0022500001
+160,PT00M37.00S,1,1610612745,HOU,201142,Durant,K. Durant,120,226,25,Missed,1,27.0,30.0,0,,MISS K. Durant 25' 3PT,3pt,Jump Shot,0,0,160,22500001,0022500001,3pt,jump shot,0022500001
+161,PT00M34.10S,1,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,27.0,30.0,0,,A. Sengun REBOUND (Off:1 Def:2),rebound,offensive,0,0,161,22500001,0022500001,rebound,offensive,0022500001
+162,PT00M19.90S,1,1610612745,HOU,1630578,Sengun,A. Sengun,-196,50,20,Missed,1,27.0,30.0,0,,MISS A. Sengun 20' pullup Shot,2pt,Jump Shot,0,0,162,22500001,0022500001,2pt,jump shot,0022500001
+163,PT00M17.70S,1,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,27.0,30.0,0,,A. Caruso REBOUND (Off:0 Def:1),rebound,defensive,0,0,163,22500001,0022500001,rebound,defensive,0022500001
+164,PT00M09.20S,1,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,27.0,30.0,0,,S. Gilgeous-Alexander bad pass TURNOVER (3 TO),turnover,bad pass,0,0,164,22500001,0022500001,turnover,bad pass,0022500001
+165,PT00M09.20S,1,1610612745,HOU,203991,Capela,C. Capela,0,0,0,,0,27.0,30.0,0,,C. Capela STEAL (1 STL),steal,,0,0,165,22500001,0022500001,steal,,0022500001
+166,PT00M05.60S,1,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,27.0,30.0,0,,T. Eason charge offensive FOUL (1 PF),foul,offensive,0,0,166,22500001,0022500001,foul,offensive,0022500001
+168,PT00M05.60S,1,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,27.0,30.0,0,,T. Eason offensive foul TURNOVER (1 TO),turnover,offensive foul,0,0,168,22500001,0022500001,turnover,offensive foul,0022500001
+169,PT00M05.60S,1,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,27.0,30.0,0,,SUB out: A. Caruso,substitution,out,0,0,169,22500001,0022500001,substitution,out,0022500001
+170,PT00M05.60S,1,1610612760,OKC,1642964,Barnhizer,B. Barnhizer,0,0,0,,0,27.0,30.0,0,,SUB out: B. Barnhizer,substitution,out,0,0,170,22500001,0022500001,substitution,out,0022500001
+171,PT00M05.60S,1,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,27.0,30.0,0,,SUB out: R. Sheppard,substitution,out,0,0,171,22500001,0022500001,substitution,out,0022500001
+172,PT00M05.60S,1,1610612745,HOU,203991,Capela,C. Capela,0,0,0,,0,27.0,30.0,0,,SUB out: C. Capela,substitution,out,0,0,172,22500001,0022500001,substitution,out,0022500001
+173,PT00M05.60S,1,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,27.0,30.0,0,,SUB in: A. Mitchell,substitution,in,0,0,173,22500001,0022500001,substitution,in,0022500001
+174,PT00M05.60S,1,1610612760,OKC,1642959,Youngblood,C. Youngblood,0,0,0,,0,27.0,30.0,0,,SUB in: C. Youngblood,substitution,in,0,0,174,22500001,0022500001,substitution,in,0022500001
+175,PT00M05.60S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,27.0,30.0,0,,SUB in: A. Thompson,substitution,in,0,0,175,22500001,0022500001,substitution,in,0022500001
+176,PT00M05.60S,1,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,27.0,30.0,0,,SUB in: J. Okogie,substitution,in,0,0,176,22500001,0022500001,substitution,in,0022500001
+177,PT00M00.10S,1,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,27.0,30.0,0,,A. Wiggins lost ball TURNOVER (1 TO),turnover,lost ball,0,0,177,22500001,0022500001,turnover,lost ball,0022500001
+178,PT00M00.10S,1,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,27.0,30.0,0,,A. Thompson STEAL (1 STL),steal,,0,0,178,22500001,0022500001,steal,,0022500001
+179,PT00M00.00S,1,0,,0,,,0,0,0,,0,27.0,30.0,0,,Period End,period,end,0,0,179,22500001,0022500001,period,end,0022500001
+180,PT02M00.00S,1,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,24.0,25.0,0,,K. Durant lost ball TURNOVER (1 TO),turnover,lost ball,0,0,180,22500001,0022500001,turnover,lost ball,0022500001
+181,PT02M00.00S,1,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,24.0,25.0,0,,J. Williams STEAL (1 STL),steal,,0,0,181,22500001,0022500001,steal,,0022500001
+182,PT12M00.00S,2,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,27.0,30.0,0,,SUB out: S. Gilgeous-Alexander,substitution,out,0,0,182,22500001,0022500001,substitution,out,0022500001
+183,PT12M00.00S,2,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,27.0,30.0,0,,SUB out: J. Williams,substitution,out,0,0,183,22500001,0022500001,substitution,out,0022500001
+184,PT12M00.00S,2,1610612760,OKC,1642959,Youngblood,C. Youngblood,0,0,0,,0,27.0,30.0,0,,SUB out: C. Youngblood,substitution,out,0,0,184,22500001,0022500001,substitution,out,0022500001
+185,PT12M00.00S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,27.0,30.0,0,,SUB out: K. Durant,substitution,out,0,0,185,22500001,0022500001,substitution,out,0022500001
+186,PT12M00.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,27.0,30.0,0,,SUB in: C. Holmgren,substitution,in,0,0,186,22500001,0022500001,substitution,in,0022500001
+187,PT12M00.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,27.0,30.0,0,,SUB in: I. Hartenstein,substitution,in,0,0,187,22500001,0022500001,substitution,in,0022500001
+188,PT12M00.00S,2,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,27.0,30.0,0,,SUB in: A. Caruso,substitution,in,0,0,188,22500001,0022500001,substitution,in,0022500001
+189,PT12M00.00S,2,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,27.0,30.0,0,,SUB in: J. Smith Jr.,substitution,in,0,0,189,22500001,0022500001,substitution,in,0022500001
+190,PT12M00.00S,2,0,,0,,,0,0,0,,0,27.0,30.0,0,,Period Start,period,start,0,0,190,22500001,0022500001,period,start,0022500001
+191,PT11M40.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,27.0,30.0,0,,C. Holmgren traveling TURNOVER (2 TO),turnover,traveling,0,0,191,22500001,0022500001,turnover,traveling,0022500001
+192,PT11M16.00S,2,1610612745,HOU,1641708,Thompson,A. Thompson,-233,87,24,Missed,1,27.0,30.0,0,,MISS A. Thompson 24' 3PT,3pt,Jump Shot,0,0,192,22500001,0022500001,3pt,jump shot,0022500001
+193,PT11M13.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,27.0,30.0,0,,I. Hartenstein REBOUND (Off:2 Def:2),rebound,defensive,0,0,193,22500001,0022500001,rebound,defensive,0022500001
+194,PT11M09.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,-7,15,1,Made,1,29.0,30.0,15,,C. Holmgren running Layup (15 PTS) (A. Mitchell 1 AST),2pt,Layup,0,0,194,22500001,0022500001,2pt,layup,0022500001
+196,PT11M09.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,29.0,30.0,0,,A. Sengun shooting personal FOUL (1 PF) (Holmgren 1 FT),foul,personal,0,0,196,22500001,0022500001,foul,personal,0022500001
+198,PT11M09.00S,2,1610612745,HOU,0,,,0,0,0,,0,29.0,30.0,0,,HOU Timeout,timeout,full,0,0,198,22500001,0022500001,timeout,full,0022500001
+199,PT11M09.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,Made,0,30.0,30.0,16,,C. Holmgren Free Throw 1 of 1 (16 PTS),freethrow,1 of 1,0,0,199,22500001,0022500001,freethrow,1 of 1,0022500001
+200,PT10M48.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,30.0,30.0,0,,A. Sengun lost ball TURNOVER (1 TO),turnover,lost ball,0,0,200,22500001,0022500001,turnover,lost ball,0022500001
+201,PT10M48.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,30.0,30.0,0,,I. Hartenstein STEAL (1 STL),steal,,0,0,201,22500001,0022500001,steal,,0022500001
+202,PT10M38.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,30.0,30.0,0,,I. Hartenstein bad pass out-of-bounds TURNOVER (1 TO),turnover,out-of-bounds,0,0,202,22500001,0022500001,turnover,out-of-bounds,0022500001
+203,PT10M21.00S,2,1610612745,HOU,1629006,Okogie,J. Okogie,-179,159,23,Made,1,30.0,33.0,3,,J. Okogie 3PT  (3 PTS) (A. Sengun 5 AST),3pt,Jump Shot,0,0,203,22500001,0022500001,3pt,jump shot,0022500001
+205,PT10M01.00S,2,1610612760,OKC,1630598,Wiggins,A. Wiggins,-7,25,2,Made,1,32.0,33.0,5,,A. Wiggins driving reverse Layup (5 PTS) (I. Hartenstein 1 AST),2pt,Layup,0,0,205,22500001,0022500001,2pt,layup,0022500001
+207,PT09M52.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,-11,246,24,Made,1,32.0,36.0,5,,A. Sengun 24' 3PT  (5 PTS) (A. Thompson 3 AST),3pt,Jump Shot,0,0,207,22500001,0022500001,3pt,jump shot,0022500001
+209,PT09M36.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,40,54,6,Missed,1,32.0,36.0,0,,MISS A. Mitchell 6' driving Layup,2pt,Layup,0,0,209,22500001,0022500001,2pt,layup,0022500001
+210,PT09M33.00S,2,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,32.0,36.0,0,,T. Eason REBOUND (Off:0 Def:4),rebound,defensive,0,0,210,22500001,0022500001,rebound,defensive,0022500001
+211,PT09M32.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,-20,12,2,Made,1,34.0,36.0,2,,A. Mitchell Layup (2 PTS) (I. Hartenstein 2 AST),2pt,Layup,0,0,211,22500001,0022500001,2pt,layup,0022500001
+213,PT09M14.00S,2,1610612745,HOU,1631106,Eason,T. Eason,169,199,26,Made,1,34.0,39.0,3,,T. Eason 26' 3PT  (3 PTS) (A. Thompson 4 AST),3pt,Jump Shot,0,0,213,22500001,0022500001,3pt,jump shot,0022500001
+215,PT08M59.00S,2,1610612760,OKC,1627936,Caruso,A. Caruso,156,191,24,Made,1,37.0,39.0,3,,A. Caruso 24' 3PT pullup (3 PTS) (I. Hartenstein 3 AST),3pt,Jump Shot,0,0,215,22500001,0022500001,3pt,jump shot,0022500001
+217,PT08M43.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,37.0,39.0,0,,A. Sengun offensive FOUL (2 PF),foul,offensive,0,0,217,22500001,0022500001,foul,offensive,0022500001
+219,PT08M43.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,37.0,39.0,0,,A. Sengun offensive foul TURNOVER (2 TO),turnover,offensive foul,0,0,219,22500001,0022500001,turnover,offensive foul,0022500001
+220,PT08M29.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,181,139,22,Made,1,39.0,39.0,18,,C. Holmgren 22' step back Jump Shot (18 PTS) (A. Mitchell 2 AST),2pt,Jump Shot,0,0,220,22500001,0022500001,2pt,jump shot,0022500001
+222,PT08M19.00S,2,1610612745,HOU,1641708,Thompson,A. Thompson,11,-4,1,Missed,1,39.0,39.0,0,,MISS A. Thompson driving Layup - blocked,2pt,Layup,0,0,222,22500001,0022500001,2pt,layup,0022500001
+223,PT08M19.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,39.0,39.0,0,,A. Mitchell BLOCK (1 BLK),block,,0,0,223,22500001,0022500001,block,,0022500001
+224,PT08M18.00S,2,1610612745,HOU,0,,,0,0,0,,0,39.0,39.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,224,22500001,0022500001,rebound,offensive,0022500001
+226,PT08M11.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,39.0,39.0,0,,A. Mitchell shooting personal FOUL (1 PF) (Okogie 2 FT),foul,personal,0,0,226,22500001,0022500001,foul,personal,0022500001
+228,PT08M11.00S,2,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,Made,0,39.0,40.0,4,,J. Okogie Free Throw 1 of 2 (4 PTS),freethrow,1 of 2,0,0,228,22500001,0022500001,freethrow,1 of 2,0022500001
+229,PT08M11.00S,2,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,39.0,40.0,0,,SUB out: A. Wiggins,substitution,out,0,0,229,22500001,0022500001,substitution,out,0022500001
+230,PT08M11.00S,2,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,39.0,40.0,0,,SUB out: A. Thompson,substitution,out,0,0,230,22500001,0022500001,substitution,out,0022500001
+231,PT08M11.00S,2,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,39.0,40.0,0,,SUB out: T. Eason,substitution,out,0,0,231,22500001,0022500001,substitution,out,0022500001
+232,PT08M11.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,39.0,40.0,0,,SUB out: A. Sengun,substitution,out,0,0,232,22500001,0022500001,substitution,out,0022500001
+233,PT08M11.00S,2,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,39.0,40.0,0,,SUB in: L. Dort,substitution,in,0,0,233,22500001,0022500001,substitution,in,0022500001
+234,PT08M11.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,39.0,40.0,0,,SUB in: S. Adams,substitution,in,0,0,234,22500001,0022500001,substitution,in,0022500001
+235,PT08M11.00S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,39.0,40.0,0,,SUB in: K. Durant,substitution,in,0,0,235,22500001,0022500001,substitution,in,0022500001
+236,PT08M11.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,39.0,40.0,0,,SUB in: R. Sheppard,substitution,in,0,0,236,22500001,0022500001,substitution,in,0022500001
+237,PT08M11.00S,2,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,Made,0,39.0,41.0,5,,J. Okogie Free Throw 2 of 2 (5 PTS),freethrow,2 of 2,0,0,237,22500001,0022500001,freethrow,2 of 2,0022500001
+238,PT07M59.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,-102,80,12,Missed,1,39.0,41.0,0,,MISS A. Mitchell 12' driving floating Shot,2pt,Jump Shot,0,0,238,22500001,0022500001,2pt,jump shot,0022500001
+239,PT07M55.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,39.0,41.0,0,,S. Adams REBOUND (Off:1 Def:1),rebound,defensive,0,0,239,22500001,0022500001,rebound,defensive,0022500001
+240,PT07M42.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,-131,209,24,Missed,1,39.0,41.0,0,,MISS R. Sheppard 24' 3PT,3pt,Jump Shot,0,0,240,22500001,0022500001,3pt,jump shot,0022500001
+241,PT07M40.00S,2,1610612760,OKC,0,,,0,0,0,,0,39.0,41.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,241,22500001,0022500001,rebound,defensive,0022500001
+243,PT07M25.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,194,164,25,Made,1,42.0,41.0,5,,A. Mitchell 25' 3PT  (5 PTS) (I. Hartenstein 4 AST),3pt,Jump Shot,0,0,243,22500001,0022500001,3pt,jump shot,0022500001
+245,PT06M59.00S,2,1610612745,HOU,201142,Durant,K. Durant,74,126,14,Missed,1,42.0,41.0,0,,MISS K. Durant 14' turnaround fadeaway Shot,2pt,Jump Shot,0,0,245,22500001,0022500001,2pt,jump shot,0022500001
+246,PT06M56.00S,2,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,42.0,41.0,0,,J. Okogie REBOUND (Off:1 Def:0),rebound,offensive,0,0,246,22500001,0022500001,rebound,offensive,0022500001
+247,PT06M54.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,-18,263,26,Made,1,42.0,44.0,6,,R. Sheppard 26' 3PT bank (6 PTS) (J. Okogie 1 AST),3pt,Jump Shot,0,0,247,22500001,0022500001,3pt,jump shot,0022500001
+249,PT06M40.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,-229,-14,22,Missed,1,42.0,44.0,0,,MISS I. Hartenstein 3PT,3pt,Jump Shot,0,0,249,22500001,0022500001,3pt,jump shot,0022500001
+250,PT06M38.00S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,42.0,44.0,0,,K. Durant REBOUND (Off:0 Def:2),rebound,defensive,0,0,250,22500001,0022500001,rebound,defensive,0022500001
+251,PT06M35.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,42.0,44.0,0,,A. Mitchell shooting personal FOUL (2 PF) (Adams 2 FT),foul,personal,0,0,251,22500001,0022500001,foul,personal,0022500001
+253,PT06M35.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,Made,0,42.0,45.0,1,,S. Adams Free Throw 1 of 2 (1 PTS),freethrow,1 of 2,0,0,253,22500001,0022500001,freethrow,1 of 2,0022500001
+254,PT06M35.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,Made,0,42.0,46.0,2,,S. Adams Free Throw 2 of 2 (2 PTS),freethrow,2 of 2,0,0,254,22500001,0022500001,freethrow,2 of 2,0022500001
+255,PT06M20.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,-37,75,8,Missed,1,42.0,46.0,0,,MISS A. Mitchell 8' driving floating Shot - blocked,2pt,Jump Shot,0,0,255,22500001,0022500001,2pt,jump shot,0022500001
+256,PT06M20.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,42.0,46.0,0,,R. Sheppard BLOCK (1 BLK),block,,0,0,256,22500001,0022500001,block,,0022500001
+257,PT06M17.00S,2,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,42.0,46.0,0,,L. Dort REBOUND (Off:1 Def:1),rebound,offensive,0,0,257,22500001,0022500001,rebound,offensive,0022500001
+258,PT06M15.00S,2,1610612760,OKC,1629652,Dort,L. Dort,142,212,25,Missed,1,42.0,46.0,0,,MISS L. Dort 25' 3PT,3pt,Jump Shot,0,0,258,22500001,0022500001,3pt,jump shot,0022500001
+259,PT06M12.00S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,42.0,46.0,0,,K. Durant REBOUND (Off:0 Def:3),rebound,defensive,0,0,259,22500001,0022500001,rebound,defensive,0022500001
+260,PT06M07.00S,2,1610612745,HOU,203500,Adams,S. Adams,11,4,1,Missed,1,42.0,46.0,0,,MISS S. Adams running Layup,2pt,Layup,0,0,260,22500001,0022500001,2pt,layup,0022500001
+262,PT06M04.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,42.0,46.0,0,,S. Adams REBOUND (Off:2 Def:1),rebound,offensive,0,0,262,22500001,0022500001,rebound,offensive,0022500001
+263,PT06M03.00S,2,1610612745,HOU,203500,Adams,S. Adams,13,17,2,Missed,1,42.0,46.0,0,,MISS S. Adams tip Layup,2pt,Layup,0,0,263,22500001,0022500001,2pt,layup,0022500001
+264,PT06M01.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,42.0,46.0,0,,C. Holmgren REBOUND (Off:0 Def:2),rebound,defensive,0,0,264,22500001,0022500001,rebound,defensive,0022500001
+265,PT05M51.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,49,70,8,Missed,1,42.0,46.0,0,,MISS C. Holmgren 8' turnaround fadeaway Shot,2pt,Jump Shot,0,0,265,22500001,0022500001,2pt,jump shot,0022500001
+266,PT05M50.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,42.0,46.0,0,,R. Sheppard REBOUND (Off:0 Def:1),rebound,defensive,0,0,266,22500001,0022500001,rebound,defensive,0022500001
+267,PT05M44.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,42.0,46.0,0,,S. Adams offensive FOUL (1 PF),foul,offensive,0,0,267,22500001,0022500001,foul,offensive,0022500001
+269,PT05M44.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,42.0,46.0,0,,S. Adams offensive foul TURNOVER (1 TO),turnover,offensive foul,0,0,269,22500001,0022500001,turnover,offensive foul,0022500001
+270,PT05M44.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,42.0,46.0,0,,SUB out: C. Holmgren,substitution,out,0,0,270,22500001,0022500001,substitution,out,0022500001
+271,PT05M44.00S,2,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,42.0,46.0,0,,SUB out: A. Caruso,substitution,out,0,0,271,22500001,0022500001,substitution,out,0022500001
+272,PT05M44.00S,2,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,42.0,46.0,0,,SUB in: C. Wallace,substitution,in,0,0,272,22500001,0022500001,substitution,in,0022500001
+273,PT05M44.00S,2,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,42.0,46.0,0,,SUB in: S. Gilgeous-Alexander,substitution,in,0,0,273,22500001,0022500001,substitution,in,0022500001
+274,PT05M44.00S,2,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,42.0,46.0,0,,SUB out: J. Okogie,substitution,out,0,0,274,22500001,0022500001,substitution,out,0022500001
+275,PT05M44.00S,2,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,42.0,46.0,0,,SUB in: A. Thompson,substitution,in,0,0,275,22500001,0022500001,substitution,in,0022500001
+276,PT05M31.00S,2,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,9,162,16,Missed,1,42.0,46.0,0,,MISS S. Gilgeous-Alexander 16' turnaround fadeaway Shot,2pt,Jump Shot,0,0,276,22500001,0022500001,2pt,jump shot,0022500001
+277,PT05M28.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,42.0,46.0,0,,A. Mitchell REBOUND (Off:1 Def:0),rebound,offensive,0,0,277,22500001,0022500001,rebound,offensive,0022500001
+278,PT05M16.00S,2,1610612760,OKC,1629652,Dort,L. Dort,-210,60,21,Missed,1,42.0,46.0,0,,MISS L. Dort 21' fadeaway Shot,2pt,Jump Shot,0,0,278,22500001,0022500001,2pt,jump shot,0022500001
+279,PT05M15.00S,2,1610612760,OKC,0,,,0,0,0,,0,42.0,46.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,279,22500001,0022500001,rebound,offensive,0022500001
+280,PT05M15.00S,2,1610612760,OKC,0,,,0,0,0,,0,42.0,46.0,0,,OKC shot clock Team TURNOVER,turnover,shot clock,0,0,280,22500001,0022500001,turnover,shot clock,0022500001
+281,PT05M02.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,42.0,46.0,0,,R. Sheppard bad pass out-of-bounds TURNOVER (1 TO),turnover,out-of-bounds,0,0,281,22500001,0022500001,turnover,out-of-bounds,0022500001
+282,PT05M02.00S,2,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,42.0,46.0,0,,SUB out: J. Smith Jr.,substitution,out,0,0,282,22500001,0022500001,substitution,out,0022500001
+283,PT05M02.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,42.0,46.0,0,,SUB in: A. Sengun,substitution,in,0,0,283,22500001,0022500001,substitution,in,0022500001
+284,PT04M51.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,-207,168,26,Missed,1,42.0,46.0,0,,MISS A. Mitchell 26' 3PT,3pt,Jump Shot,0,0,284,22500001,0022500001,3pt,jump shot,0022500001
+285,PT04M47.00S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,42.0,46.0,0,,S. Adams REBOUND (Off:2 Def:2),rebound,defensive,0,0,285,22500001,0022500001,rebound,defensive,0022500001
+286,PT04M35.00S,2,1610612745,HOU,1641708,Thompson,A. Thompson,-228,67,23,Missed,1,42.0,46.0,0,,MISS A. Thompson 3PT,3pt,Jump Shot,0,0,286,22500001,0022500001,3pt,jump shot,0022500001
+287,PT04M33.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,42.0,46.0,0,,I. Hartenstein REBOUND (Off:2 Def:3),rebound,defensive,0,0,287,22500001,0022500001,rebound,defensive,0022500001
+288,PT04M27.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,-229,-3,22,Made,1,45.0,46.0,8,,A. Mitchell 3PT running (8 PTS) (C. Wallace 3 AST),3pt,Jump Shot,0,0,288,22500001,0022500001,3pt,jump shot,0022500001
+290,PT04M06.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,-146,203,24,Missed,1,45.0,46.0,0,,MISS R. Sheppard 24' 3PT,3pt,Jump Shot,0,0,290,22500001,0022500001,3pt,jump shot,0022500001
+291,PT04M05.00S,2,1610612745,HOU,0,,,0,0,0,,0,45.0,46.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,291,22500001,0022500001,rebound,offensive,0022500001
+292,PT04M05.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,45.0,46.0,0,,I. Hartenstein loose ball personal FOUL (3 PF),foul,personal,0,0,292,22500001,0022500001,foul,personal,0022500001
+294,PT04M05.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,45.0,46.0,0,,SUB out: I. Hartenstein,substitution,out,0,0,294,22500001,0022500001,substitution,out,0022500001
+295,PT04M05.00S,2,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,45.0,46.0,0,,SUB in: J. Williams,substitution,in,0,0,295,22500001,0022500001,substitution,in,0022500001
+296,PT03M52.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,147,46,15,Missed,1,45.0,46.0,0,,MISS A. Sengun 15' turnaround fadeaway Shot,2pt,Jump Shot,0,0,296,22500001,0022500001,2pt,jump shot,0022500001
+297,PT03M48.00S,2,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,45.0,46.0,0,,C. Wallace REBOUND (Off:0 Def:3),rebound,defensive,0,0,297,22500001,0022500001,rebound,defensive,0022500001
+298,PT03M31.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,-132,225,26,Missed,1,45.0,46.0,0,,MISS A. Mitchell 26' 3PT,3pt,Jump Shot,0,0,298,22500001,0022500001,3pt,jump shot,0022500001
+299,PT03M27.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,45.0,46.0,0,,A. Sengun REBOUND (Off:1 Def:3),rebound,defensive,0,0,299,22500001,0022500001,rebound,defensive,0022500001
+300,PT03M11.00S,2,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,45.0,46.0,0,,L. Dort personal FOUL (2 PF),foul,personal,0,0,300,22500001,0022500001,foul,personal,0022500001
+302,PT03M11.00S,2,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,45.0,46.0,0,,SUB out: R. Sheppard,substitution,out,0,0,302,22500001,0022500001,substitution,out,0022500001
+303,PT03M11.00S,2,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,45.0,46.0,0,,SUB in: J. Smith Jr.,substitution,in,0,0,303,22500001,0022500001,substitution,in,0022500001
+304,PT03M04.00S,2,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-224,-21,22,Missed,1,45.0,46.0,0,,MISS J. Smith Jr. 3PT,3pt,Jump Shot,0,0,304,22500001,0022500001,3pt,jump shot,0022500001
+305,PT03M02.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,45.0,46.0,0,,A. Sengun REBOUND (Off:2 Def:3),rebound,offensive,0,0,305,22500001,0022500001,rebound,offensive,0022500001
+306,PT03M02.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Missed,1,45.0,46.0,0,,MISS A. Sengun tip Layup,2pt,Layup,0,0,306,22500001,0022500001,2pt,layup,0022500001
+307,PT03M00.00S,2,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,45.0,46.0,0,,J. Smith Jr. REBOUND (Off:2 Def:0),rebound,offensive,0,0,307,22500001,0022500001,rebound,offensive,0022500001
+308,PT02M46.00S,2,1610612745,HOU,201142,Durant,K. Durant,81,106,13,Made,1,45.0,48.0,10,,K. Durant 13' pullup Jump Shot (10 PTS),2pt,Jump Shot,0,0,308,22500001,0022500001,2pt,jump shot,0022500001
+310,PT02M46.00S,2,1610612760,OKC,0,,,0,0,0,,0,45.0,48.0,0,,OKC Timeout,timeout,full,0,0,310,22500001,0022500001,timeout,full,0022500001
+311,PT02M46.00S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,45.0,48.0,0,,SUB out: A. Mitchell,substitution,out,0,0,311,22500001,0022500001,substitution,out,0022500001
+312,PT02M46.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,45.0,48.0,0,,SUB in: C. Holmgren,substitution,in,0,0,312,22500001,0022500001,substitution,in,0022500001
+313,PT02M35.00S,2,1610612760,OKC,1631119,Williams,J. Williams,-185,180,25,Missed,1,45.0,48.0,0,,MISS J. Williams 25' 3PT,3pt,Jump Shot,0,0,313,22500001,0022500001,3pt,jump shot,0022500001
+314,PT02M33.00S,2,1610612745,HOU,0,,,0,0,0,,0,45.0,48.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,314,22500001,0022500001,rebound,defensive,0022500001
+316,PT02M15.00S,2,1610612745,HOU,201142,Durant,K. Durant,-45,192,19,Made,1,45.0,50.0,12,,K. Durant 19' pullup Jump Shot (12 PTS),2pt,Jump Shot,0,0,316,22500001,0022500001,2pt,jump shot,0022500001
+317,PT02M03.00S,2,1610612760,OKC,1629652,Dort,L. Dort,167,216,27,Missed,1,45.0,50.0,0,,MISS L. Dort 27' 3PT,3pt,Jump Shot,0,0,317,22500001,0022500001,3pt,jump shot,0022500001
+318,PT02M01.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,45.0,50.0,0,,C. Holmgren REBOUND (Off:1 Def:2),rebound,offensive,0,0,318,22500001,0022500001,rebound,offensive,0022500001
+319,PT01M58.00S,2,1610612760,OKC,1631119,Williams,J. Williams,-151,228,27,Missed,1,45.0,50.0,0,,MISS J. Williams 27' 3PT,3pt,Jump Shot,0,0,319,22500001,0022500001,3pt,jump shot,0022500001
+320,PT01M54.00S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,45.0,50.0,0,,K. Durant REBOUND (Off:0 Def:4),rebound,defensive,0,0,320,22500001,0022500001,rebound,defensive,0022500001
+321,PT01M44.00S,2,1610612745,HOU,1630578,Sengun,A. Sengun,158,193,24,Made,1,45.0,53.0,8,,A. Sengun 24' 3PT  (8 PTS) (K. Durant 1 AST),3pt,Jump Shot,0,0,321,22500001,0022500001,3pt,jump shot,0022500001
+323,PT01M32.00S,2,1610612760,OKC,1631119,Williams,J. Williams,-191,185,26,Missed,1,45.0,53.0,0,,MISS J. Williams 26' 3PT,3pt,Jump Shot,0,0,323,22500001,0022500001,3pt,jump shot,0022500001
+324,PT01M31.00S,2,1610612745,HOU,0,,,0,0,0,,0,45.0,53.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,324,22500001,0022500001,rebound,defensive,0022500001
+326,PT01M31.00S,2,1610612745,HOU,0,,,0,0,0,,0,45.0,53.0,0,,HOU Timeout,timeout,challenge,0,0,326,22500001,0022500001,timeout,challenge,0022500001
+328,PT01M31.00S,2,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,45.0,53.0,0,,SUB out: J. Smith Jr.,substitution,out,0,0,328,22500001,0022500001,substitution,out,0022500001
+329,PT01M31.00S,2,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,45.0,53.0,0,,SUB in: T. Eason,substitution,in,0,0,329,22500001,0022500001,substitution,in,0022500001
+330,PT01M09.00S,2,1610612745,HOU,1641708,Thompson,A. Thompson,-202,148,25,Missed,1,45.0,53.0,0,,MISS A. Thompson 25' 3PT,3pt,Jump Shot,0,0,330,22500001,0022500001,3pt,jump shot,0022500001
+331,PT01M05.00S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,45.0,53.0,0,,C. Holmgren REBOUND (Off:1 Def:3),rebound,defensive,0,0,331,22500001,0022500001,rebound,defensive,0022500001
+332,PT00M56.60S,2,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,16,16,2,Made,1,47.0,53.0,5,,S. Gilgeous-Alexander driving finger roll Layup (5 PTS),2pt,Layup,0,0,332,22500001,0022500001,2pt,layup,0022500001
+333,PT00M38.00S,2,1610612745,HOU,201142,Durant,K. Durant,-93,77,12,Made,1,47.0,55.0,14,,K. Durant 12' Jump Shot (14 PTS) (S. Adams 2 AST),2pt,Jump Shot,0,0,333,22500001,0022500001,2pt,jump shot,0022500001
+335,PT00M22.80S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,-225,143,26,Missed,1,47.0,55.0,0,,MISS C. Holmgren 26' 3PT,3pt,Jump Shot,0,0,335,22500001,0022500001,3pt,jump shot,0022500001
+336,PT00M19.30S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,47.0,55.0,0,,K. Durant REBOUND (Off:0 Def:5),rebound,defensive,0,0,336,22500001,0022500001,rebound,defensive,0022500001
+337,PT00M05.90S,2,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,47.0,55.0,0,,C. Wallace kicked ball VIOLATION,violation,kicked ball,0,0,337,22500001,0022500001,violation,kicked ball,0022500001
+338,PT00M05.90S,2,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,47.0,55.0,0,,SUB out: L. Dort,substitution,out,0,0,338,22500001,0022500001,substitution,out,0022500001
+339,PT00M05.90S,2,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,47.0,55.0,0,,SUB in: A. Caruso,substitution,in,0,0,339,22500001,0022500001,substitution,in,0022500001
+340,PT00M05.10S,2,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,47.0,55.0,0,,C. Holmgren personal FOUL (1 PF) (Sengun 2 FT),foul,personal,0,0,340,22500001,0022500001,foul,personal,0022500001
+342,PT00M05.10S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,47.0,56.0,9,,A. Sengun Free Throw 1 of 2 (9 PTS),freethrow,1 of 2,0,0,342,22500001,0022500001,freethrow,1 of 2,0022500001
+343,PT00M05.10S,2,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,47.0,56.0,0,,SUB out: A. Caruso,substitution,out,0,0,343,22500001,0022500001,substitution,out,0022500001
+344,PT00M05.10S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,47.0,56.0,0,,SUB out: S. Adams,substitution,out,0,0,344,22500001,0022500001,substitution,out,0022500001
+345,PT00M05.10S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,47.0,56.0,0,,SUB in: A. Mitchell,substitution,in,0,0,345,22500001,0022500001,substitution,in,0022500001
+346,PT00M05.10S,2,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,47.0,56.0,0,,SUB in: J. Okogie,substitution,in,0,0,346,22500001,0022500001,substitution,in,0022500001
+347,PT00M05.10S,2,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,47.0,57.0,10,,A. Sengun Free Throw 2 of 2 (10 PTS),freethrow,2 of 2,0,0,347,22500001,0022500001,freethrow,2 of 2,0022500001
+348,PT00M03.80S,2,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,47.0,57.0,0,,A. Thompson personal FOUL (1 PF),foul,personal,0,0,348,22500001,0022500001,foul,personal,0022500001
+350,PT00M00.70S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,219,126,25,Made,1,50.0,57.0,11,,A. Mitchell 25' 3PT pullup (11 PTS),3pt,Jump Shot,0,0,350,22500001,0022500001,3pt,jump shot,0022500001
+351,PT00M00.70S,2,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,50.0,57.0,0,,J. Okogie shooting personal FOUL (1 PF) (Mitchell 1 FT),foul,personal,0,0,351,22500001,0022500001,foul,personal,0022500001
+354,PT00M00.70S,2,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,50.0,57.0,0,,SUB out: K. Durant,substitution,out,0,0,354,22500001,0022500001,substitution,out,0022500001
+355,PT00M00.70S,2,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,50.0,57.0,0,,SUB in: S. Adams,substitution,in,0,0,355,22500001,0022500001,substitution,in,0022500001
+356,PT00M00.70S,2,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,Made,0,51.0,57.0,12,,A. Mitchell Free Throw 1 of 1 (12 PTS),freethrow,1 of 1,0,0,356,22500001,0022500001,freethrow,1 of 1,0022500001
+357,PT00M00.20S,2,1610612745,HOU,0,,,0,0,83,,0,51.0,57.0,0,,HOU Heave,heave,,0,0,357,22500001,0022500001,heave,,0022500001
+358,PT00M00.10S,2,1610612745,HOU,0,,,0,0,0,,0,51.0,57.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,358,22500001,0022500001,rebound,offensive,0022500001
+359,PT00M00.00S,2,0,,0,,,0,0,0,,0,51.0,57.0,0,,Period End,period,end,0,0,359,22500001,0022500001,period,end,0022500001
+360,PT12M00.00S,3,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,51.0,57.0,0,,SUB out: J. Williams,substitution,out,0,0,360,22500001,0022500001,substitution,out,0022500001
+361,PT12M00.00S,3,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,51.0,57.0,0,,SUB out: A. Mitchell,substitution,out,0,0,361,22500001,0022500001,substitution,out,0022500001
+362,PT12M00.00S,3,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,51.0,57.0,0,,SUB out: T. Eason,substitution,out,0,0,362,22500001,0022500001,substitution,out,0022500001
+363,PT12M00.00S,3,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,51.0,57.0,0,,SUB out: J. Okogie,substitution,out,0,0,363,22500001,0022500001,substitution,out,0022500001
+364,PT12M00.00S,3,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,51.0,57.0,0,,SUB in: L. Dort,substitution,in,0,0,364,22500001,0022500001,substitution,in,0022500001
+365,PT12M00.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,51.0,57.0,0,,SUB in: A. Caruso,substitution,in,0,0,365,22500001,0022500001,substitution,in,0022500001
+366,PT12M00.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,51.0,57.0,0,,SUB in: J. Smith Jr.,substitution,in,0,0,366,22500001,0022500001,substitution,in,0022500001
+367,PT12M00.00S,3,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,51.0,57.0,0,,SUB in: K. Durant,substitution,in,0,0,367,22500001,0022500001,substitution,in,0022500001
+368,PT12M00.00S,3,0,,0,,,0,0,0,,0,51.0,57.0,0,,Period Start,period,start,0,0,368,22500001,0022500001,period,start,0022500001
+369,PT11M47.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,169,192,25,Missed,1,51.0,57.0,0,,MISS C. Holmgren 25' 3PT,3pt,Jump Shot,0,0,369,22500001,0022500001,3pt,jump shot,0022500001
+370,PT11M43.00S,3,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,51.0,57.0,0,,K. Durant REBOUND (Off:0 Def:6),rebound,defensive,0,0,370,22500001,0022500001,rebound,defensive,0022500001
+371,PT11M31.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-11,13,1,Made,1,51.0,59.0,7,,J. Smith Jr. finger roll Layup (7 PTS),2pt,Layup,0,0,371,22500001,0022500001,2pt,layup,0022500001
+372,PT11M16.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,-99,227,24,Missed,1,51.0,59.0,0,,MISS C. Wallace 24' 3PT,3pt,Jump Shot,0,0,372,22500001,0022500001,3pt,jump shot,0022500001
+373,PT11M13.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,51.0,59.0,0,,S. Adams REBOUND (Off:2 Def:3),rebound,defensive,0,0,373,22500001,0022500001,rebound,defensive,0022500001
+374,PT11M02.00S,3,1610612745,HOU,201142,Durant,K. Durant,82,5,8,Made,1,51.0,61.0,16,,K. Durant 8' turnaround fadeaway Jump Shot (16 PTS),2pt,Jump Shot,0,0,374,22500001,0022500001,2pt,jump shot,0022500001
+375,PT10M47.00S,3,1610612760,OKC,1629652,Dort,L. Dort,-77,58,9,Missed,1,51.0,61.0,0,,MISS L. Dort 9' Jump Shot,2pt,Jump Shot,0,0,375,22500001,0022500001,2pt,jump shot,0022500001
+376,PT10M44.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,51.0,61.0,0,,S. Adams REBOUND (Off:2 Def:4),rebound,defensive,0,0,376,22500001,0022500001,rebound,defensive,0022500001
+377,PT10M37.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,51.0,61.0,0,,S. Adams bad pass out-of-bounds TURNOVER (2 TO),turnover,out-of-bounds,0,0,377,22500001,0022500001,turnover,out-of-bounds,0022500001
+379,PT10M21.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,51.0,61.0,0,,C. Holmgren bad pass out-of-bounds TURNOVER (3 TO),turnover,out-of-bounds,0,0,379,22500001,0022500001,turnover,out-of-bounds,0022500001
+381,PT10M13.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,2,13,1,Made,1,51.0,63.0,12,,A. Thompson driving Layup (12 PTS),2pt,Layup,0,0,381,22500001,0022500001,2pt,layup,0022500001
+382,PT10M11.00S,3,1610612760,OKC,0,,,0,0,0,,0,51.0,63.0,0,,OKC Timeout,timeout,full,0,0,382,22500001,0022500001,timeout,full,0022500001
+383,PT09M59.00S,3,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,51.0,63.0,0,,L. Dort bad pass TURNOVER (1 TO),turnover,bad pass,0,0,383,22500001,0022500001,turnover,bad pass,0022500001
+384,PT09M59.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,51.0,63.0,0,,J. Smith Jr. STEAL (1 STL),steal,,0,0,384,22500001,0022500001,steal,,0022500001
+385,PT09M46.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-228,-35,23,Missed,1,51.0,63.0,0,,MISS J. Smith Jr. 3PT,3pt,Jump Shot,0,0,385,22500001,0022500001,3pt,jump shot,0022500001
+386,PT09M43.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,51.0,63.0,0,,C. Wallace REBOUND (Off:0 Def:4),rebound,defensive,0,0,386,22500001,0022500001,rebound,defensive,0022500001
+387,PT09M39.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,15,248,24,Missed,1,51.0,63.0,0,,MISS S. Gilgeous-Alexander 24' running 3PT,3pt,Jump Shot,0,0,387,22500001,0022500001,3pt,jump shot,0022500001
+388,PT09M34.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,51.0,63.0,0,,S. Adams REBOUND (Off:2 Def:5),rebound,defensive,0,0,388,22500001,0022500001,rebound,defensive,0022500001
+389,PT09M24.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,51.0,63.0,0,,A. Thompson offensive FOUL (2 PF),foul,offensive,0,0,389,22500001,0022500001,foul,offensive,0022500001
+391,PT09M24.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,51.0,63.0,0,,A. Thompson offensive foul TURNOVER (2 TO),turnover,offensive foul,0,0,391,22500001,0022500001,turnover,offensive foul,0022500001
+392,PT09M12.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-75,95,12,Made,1,53.0,63.0,7,,S. Gilgeous-Alexander 12' Jump Shot (7 PTS) (L. Dort 3 AST),2pt,Jump Shot,0,0,392,22500001,0022500001,2pt,jump shot,0022500001
+394,PT08M58.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,53.0,63.0,0,,A. Thompson bad pass TURNOVER (3 TO),turnover,bad pass,0,0,394,22500001,0022500001,turnover,bad pass,0022500001
+395,PT08M58.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,53.0,63.0,0,,A. Caruso STEAL (1 STL),steal,,0,0,395,22500001,0022500001,steal,,0022500001
+396,PT08M55.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,-2,1,0,Made,1,55.0,63.0,5,,A. Caruso running DUNK (5 PTS),2pt,DUNK,0,0,396,22500001,0022500001,2pt,dunk,0022500001
+397,PT08M28.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,50,111,12,Missed,1,55.0,63.0,0,,MISS J. Smith Jr. 12' fadeaway Shot,2pt,Jump Shot,0,0,397,22500001,0022500001,2pt,jump shot,0022500001
+398,PT08M26.00S,3,1610612760,OKC,0,,,0,0,0,,0,55.0,63.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,398,22500001,0022500001,rebound,defensive,0022500001
+400,PT08M17.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,56,113,12,Made,1,57.0,63.0,9,,S. Gilgeous-Alexander 12' pullup Jump Shot (9 PTS),2pt,Jump Shot,0,0,400,22500001,0022500001,2pt,jump shot,0022500001
+401,PT07M57.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,57.0,63.0,0,,A. Caruso shooting personal FOUL (1 PF) (Sengun 2 FT),foul,personal,0,0,401,22500001,0022500001,foul,personal,0022500001
+403,PT07M57.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,57.0,64.0,11,,A. Sengun Free Throw 1 of 2 (11 PTS),freethrow,1 of 2,0,0,403,22500001,0022500001,freethrow,1 of 2,0022500001
+404,PT07M57.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,57.0,64.0,0,,SUB out: A. Caruso,substitution,out,0,0,404,22500001,0022500001,substitution,out,0022500001
+405,PT07M57.00S,3,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,57.0,64.0,0,,SUB in: I. Hartenstein,substitution,in,0,0,405,22500001,0022500001,substitution,in,0022500001
+406,PT07M57.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,57.0,65.0,12,,A. Sengun Free Throw 2 of 2 (12 PTS),freethrow,2 of 2,0,0,406,22500001,0022500001,freethrow,2 of 2,0022500001
+407,PT07M43.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,174,190,25,Made,1,60.0,65.0,3,,C. Wallace 25' 3PT  (3 PTS) (S. Gilgeous-Alexander 2 AST),3pt,Jump Shot,0,0,407,22500001,0022500001,3pt,jump shot,0022500001
+409,PT07M25.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,64,55,8,Missed,1,60.0,65.0,0,,MISS A. Sengun 8' driving floating Shot,2pt,Jump Shot,0,0,409,22500001,0022500001,2pt,jump shot,0022500001
+410,PT07M25.00S,3,1610612745,HOU,0,,,0,0,0,,0,60.0,65.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,410,22500001,0022500001,rebound,offensive,0022500001
+411,PT07M25.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,60.0,65.0,0,,C. Wallace loose ball personal FOUL (2 PF),foul,personal,0,0,411,22500001,0022500001,foul,personal,0022500001
+414,PT07M21.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,60.0,65.0,0,,Jump Ball K. Durant vs. L. Dort: Tip to S. Adams,jumpball,recovered,0,0,414,22500001,0022500001,jumpball,recovered,0022500001
+417,PT07M13.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,-16,17,2,Made,1,60.0,67.0,14,,A. Sengun driving Layup (14 PTS),2pt,Layup,0,0,417,22500001,0022500001,2pt,layup,0022500001
+418,PT07M02.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,59,237,24,Missed,1,60.0,67.0,0,,MISS S. Gilgeous-Alexander 24' pullup 3PT,3pt,Jump Shot,0,0,418,22500001,0022500001,3pt,jump shot,0022500001
+419,PT07M00.00S,3,1610612760,OKC,0,,,0,0,0,,0,60.0,67.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,419,22500001,0022500001,rebound,offensive,0022500001
+420,PT07M00.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,60.0,67.0,0,,J. Smith Jr. loose ball personal FOUL (3 PF),foul,personal,0,0,420,22500001,0022500001,foul,personal,0022500001
+422,PT06M52.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,-61,103,11,Missed,1,60.0,67.0,0,,MISS C. Holmgren 11' Jump Shot,2pt,Jump Shot,0,0,422,22500001,0022500001,2pt,jump shot,0022500001
+423,PT06M50.00S,3,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,60.0,67.0,0,,I. Hartenstein REBOUND (Off:3 Def:3),rebound,offensive,0,0,423,22500001,0022500001,rebound,offensive,0022500001
+424,PT06M50.00S,3,1610612760,OKC,0,,,0,0,0,,0,60.0,67.0,0,,Jump Ball I. Hartenstein vs. S. Adams: Tip to Team (OKC),jumpball,recovered,0,0,424,22500001,0022500001,jumpball,recovered,0022500001
+428,PT06M37.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,229,-33,23,Missed,1,60.0,67.0,0,,MISS C. Wallace 3PT,3pt,Jump Shot,0,0,428,22500001,0022500001,3pt,jump shot,0022500001
+429,PT06M33.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,60.0,67.0,0,,S. Adams REBOUND (Off:2 Def:6),rebound,defensive,0,0,429,22500001,0022500001,rebound,defensive,0022500001
+430,PT06M24.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,-227,36,22,Missed,1,60.0,67.0,0,,MISS A. Sengun 3PT,3pt,Jump Shot,0,0,430,22500001,0022500001,3pt,jump shot,0022500001
+431,PT06M20.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,60.0,67.0,0,,S. Adams REBOUND (Off:3 Def:6),rebound,offensive,0,0,431,22500001,0022500001,rebound,offensive,0022500001
+432,PT06M16.00S,3,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,60.0,67.0,0,,K. Durant lost ball TURNOVER (2 TO),turnover,lost ball,0,0,432,22500001,0022500001,turnover,lost ball,0022500001
+433,PT06M16.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,60.0,67.0,0,,C. Wallace STEAL (1 STL),steal,,0,0,433,22500001,0022500001,steal,,0022500001
+434,PT06M13.00S,3,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,60.0,67.0,0,,K. Durant shooting personal FOUL (2 PF) (Wallace 2 FT),foul,personal,0,0,434,22500001,0022500001,foul,personal,0022500001
+436,PT06M13.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,Missed,0,60.0,67.0,0,,MISS C. Wallace Free Throw 1 of 2,freethrow,1 of 2,0,0,436,22500001,0022500001,freethrow,1 of 2,0022500001
+437,PT06M13.00S,3,1610612760,OKC,0,,,0,0,0,,0,60.0,67.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,437,22500001,0022500001,rebound,offensive,0022500001
+438,PT06M13.00S,3,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,60.0,67.0,0,,SUB out: J. Smith Jr.,substitution,out,0,0,438,22500001,0022500001,substitution,out,0022500001
+439,PT06M13.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,60.0,67.0,0,,SUB out: A. Sengun,substitution,out,0,0,439,22500001,0022500001,substitution,out,0022500001
+440,PT06M13.00S,3,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,60.0,67.0,0,,SUB in: R. Sheppard,substitution,in,0,0,440,22500001,0022500001,substitution,in,0022500001
+441,PT06M13.00S,3,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,60.0,67.0,0,,SUB in: T. Eason,substitution,in,0,0,441,22500001,0022500001,substitution,in,0022500001
+442,PT06M13.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,60.0,67.0,0,,SUB out: C. Holmgren,substitution,out,0,0,442,22500001,0022500001,substitution,out,0022500001
+443,PT06M13.00S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,60.0,67.0,0,,SUB in: A. Wiggins,substitution,in,0,0,443,22500001,0022500001,substitution,in,0022500001
+444,PT06M13.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,Made,0,61.0,67.0,4,,C. Wallace Free Throw 2 of 2 (4 PTS),freethrow,2 of 2,0,0,444,22500001,0022500001,freethrow,2 of 2,0022500001
+445,PT05M55.00S,3,1610612745,HOU,1631106,Eason,T. Eason,227,4,22,Missed,1,61.0,67.0,0,,MISS T. Eason 3PT,3pt,Jump Shot,0,0,445,22500001,0022500001,3pt,jump shot,0022500001
+446,PT05M52.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,61.0,67.0,0,,A. Thompson REBOUND (Off:1 Def:0),rebound,offensive,0,0,446,22500001,0022500001,rebound,offensive,0022500001
+447,PT05M45.00S,3,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,61.0,67.0,0,,T. Eason bad pass TURNOVER (3 TO),turnover,bad pass,0,0,447,22500001,0022500001,turnover,bad pass,0022500001
+448,PT05M45.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,61.0,67.0,0,,C. Wallace STEAL (2 STL),steal,,0,0,448,22500001,0022500001,steal,,0022500001
+449,PT05M38.00S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,-225,-32,22,Missed,1,61.0,67.0,0,,MISS A. Wiggins running 3PT,3pt,Jump Shot,0,0,449,22500001,0022500001,3pt,jump shot,0022500001
+450,PT05M35.00S,3,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,61.0,67.0,0,,L. Dort REBOUND (Off:2 Def:1),rebound,offensive,0,0,450,22500001,0022500001,rebound,offensive,0022500001
+451,PT05M33.00S,3,1610612760,OKC,1629652,Dort,L. Dort,135,230,26,Missed,1,61.0,67.0,0,,MISS L. Dort 26' 3PT,3pt,Jump Shot,0,0,451,22500001,0022500001,3pt,jump shot,0022500001
+452,PT05M28.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,61.0,67.0,0,,S. Adams REBOUND (Off:3 Def:7),rebound,defensive,0,0,452,22500001,0022500001,rebound,defensive,0022500001
+453,PT05M13.00S,3,1610612745,HOU,1631106,Eason,T. Eason,-53,262,26,Missed,1,61.0,67.0,0,,MISS T. Eason 26' 3PT,3pt,Jump Shot,0,0,453,22500001,0022500001,3pt,jump shot,0022500001
+454,PT05M10.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,61.0,67.0,0,,S. Gilgeous-Alexander REBOUND (Off:0 Def:1),rebound,defensive,0,0,454,22500001,0022500001,rebound,defensive,0022500001
+455,PT05M03.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,13,-15,2,Made,1,63.0,67.0,11,,S. Gilgeous-Alexander driving finger roll Layup (11 PTS),2pt,Layup,0,0,455,22500001,0022500001,2pt,layup,0022500001
+456,PT04M47.00S,3,1610612745,HOU,1642263,Sheppard,R. Sheppard,-78,144,16,Missed,1,63.0,67.0,0,,MISS R. Sheppard 16' pullup Shot,2pt,Jump Shot,0,0,456,22500001,0022500001,2pt,jump shot,0022500001
+457,PT04M43.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,63.0,67.0,0,,S. Adams REBOUND (Off:4 Def:7),rebound,offensive,0,0,457,22500001,0022500001,rebound,offensive,0022500001
+458,PT04M43.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,Missed,1,63.0,67.0,0,,MISS S. Adams tip Layup,2pt,Layup,0,0,458,22500001,0022500001,2pt,layup,0022500001
+459,PT04M41.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,63.0,67.0,0,,S. Adams REBOUND (Off:5 Def:7),rebound,offensive,0,0,459,22500001,0022500001,rebound,offensive,0022500001
+460,PT04M41.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,Made,1,63.0,69.0,4,,S. Adams tip Layup (4 PTS),2pt,Layup,0,0,460,22500001,0022500001,2pt,layup,0022500001
+461,PT04M33.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,10,-2,1,Made,1,65.0,69.0,6,,C. Wallace driving Layup (6 PTS),2pt,Layup,0,0,461,22500001,0022500001,2pt,layup,0022500001
+462,PT04M33.00S,3,1610612745,HOU,0,,,0,0,0,,0,65.0,69.0,0,,HOU Timeout,timeout,full,0,0,462,22500001,0022500001,timeout,full,0022500001
+463,PT04M33.00S,3,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,65.0,69.0,0,,SUB out: S. Adams,substitution,out,0,0,463,22500001,0022500001,substitution,out,0022500001
+464,PT04M33.00S,3,1610612745,HOU,203991,Capela,C. Capela,0,0,0,,0,65.0,69.0,0,,SUB in: C. Capela,substitution,in,0,0,464,22500001,0022500001,substitution,in,0022500001
+465,PT04M19.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,65.0,69.0,0,,S. Gilgeous-Alexander shooting personal FOUL (1 PF) (Capela 2 FT),foul,personal,0,0,465,22500001,0022500001,foul,personal,0022500001
+467,PT04M19.00S,3,1610612745,HOU,203991,Capela,C. Capela,0,0,0,Made,0,65.0,70.0,3,,C. Capela Free Throw 1 of 2 (3 PTS),freethrow,1 of 2,0,0,467,22500001,0022500001,freethrow,1 of 2,0022500001
+468,PT04M19.00S,3,1610612745,HOU,203991,Capela,C. Capela,0,0,0,Made,0,65.0,71.0,4,,C. Capela Free Throw 2 of 2 (4 PTS),freethrow,2 of 2,0,0,468,22500001,0022500001,freethrow,2 of 2,0022500001
+469,PT04M05.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,230,-15,23,Missed,1,65.0,71.0,0,,MISS C. Wallace 3PT,3pt,Jump Shot,0,0,469,22500001,0022500001,3pt,jump shot,0022500001
+470,PT04M01.00S,3,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,65.0,71.0,0,,T. Eason REBOUND (Off:0 Def:5),rebound,defensive,0,0,470,22500001,0022500001,rebound,defensive,0022500001
+471,PT03M55.00S,3,1610612745,HOU,203991,Capela,C. Capela,0,0,0,,0,65.0,71.0,0,,C. Capela bad pass TURNOVER (1 TO),turnover,bad pass,0,0,471,22500001,0022500001,turnover,bad pass,0022500001
+472,PT03M55.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,65.0,71.0,0,,C. Wallace STEAL (3 STL),steal,,0,0,472,22500001,0022500001,steal,,0022500001
+473,PT03M52.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,9,1,0,Made,1,67.0,71.0,8,,C. Wallace running DUNK (8 PTS),2pt,DUNK,0,0,473,22500001,0022500001,2pt,dunk,0022500001
+474,PT03M36.00S,3,1610612745,HOU,1642263,Sheppard,R. Sheppard,-184,248,30,Missed,1,67.0,71.0,0,,MISS R. Sheppard 30' pullup 3PT,3pt,Jump Shot,0,0,474,22500001,0022500001,3pt,jump shot,0022500001
+475,PT03M34.00S,3,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,67.0,71.0,0,,L. Dort REBOUND (Off:2 Def:2),rebound,defensive,0,0,475,22500001,0022500001,rebound,defensive,0022500001
+476,PT03M26.00S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,105,239,26,Made,1,70.0,71.0,8,,A. Wiggins 26' 3PT  (8 PTS) (C. Wallace 4 AST),3pt,Jump Shot,0,0,476,22500001,0022500001,3pt,jump shot,0022500001
+478,PT03M08.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,-132,230,26,Missed,1,70.0,71.0,0,,MISS A. Thompson 26' 3PT,3pt,Jump Shot,0,0,478,22500001,0022500001,3pt,jump shot,0022500001
+479,PT03M06.00S,3,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,70.0,71.0,0,,R. Sheppard REBOUND (Off:1 Def:1),rebound,offensive,0,0,479,22500001,0022500001,rebound,offensive,0022500001
+480,PT02M57.00S,3,1610612745,HOU,201142,Durant,K. Durant,-135,233,26,Missed,1,70.0,71.0,0,,MISS K. Durant 26' 3PT,3pt,Jump Shot,0,0,480,22500001,0022500001,3pt,jump shot,0022500001
+481,PT02M51.00S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,70.0,71.0,0,,A. Wiggins REBOUND (Off:0 Def:1),rebound,defensive,0,0,481,22500001,0022500001,rebound,defensive,0022500001
+482,PT02M41.00S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,15,-15,2,Missed,1,70.0,71.0,0,,MISS A. Wiggins driving Layup,2pt,Layup,0,0,482,22500001,0022500001,2pt,layup,0022500001
+483,PT02M34.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,70.0,71.0,0,,A. Thompson REBOUND (Off:1 Def:1),rebound,defensive,0,0,483,22500001,0022500001,rebound,defensive,0022500001
+484,PT02M32.00S,3,1610612745,HOU,0,,,0,0,0,,0,70.0,71.0,0,,HOU Timeout,timeout,full,0,0,484,22500001,0022500001,timeout,full,0022500001
+485,PT02M32.00S,3,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,70.0,71.0,0,,SUB out: C. Wallace,substitution,out,0,0,485,22500001,0022500001,substitution,out,0022500001
+486,PT02M32.00S,3,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,70.0,71.0,0,,SUB out: I. Hartenstein,substitution,out,0,0,486,22500001,0022500001,substitution,out,0022500001
+487,PT02M32.00S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,70.0,71.0,0,,SUB out: A. Thompson,substitution,out,0,0,487,22500001,0022500001,substitution,out,0022500001
+488,PT02M32.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,70.0,71.0,0,,SUB in: A. Caruso,substitution,in,0,0,488,22500001,0022500001,substitution,in,0022500001
+489,PT02M32.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,70.0,71.0,0,,SUB in: C. Holmgren,substitution,in,0,0,489,22500001,0022500001,substitution,in,0022500001
+490,PT02M32.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,70.0,71.0,0,,SUB in: A. Sengun,substitution,in,0,0,490,22500001,0022500001,substitution,in,0022500001
+491,PT02M22.00S,3,1610612745,HOU,1631106,Eason,T. Eason,-174,202,26,Missed,1,70.0,71.0,0,,MISS T. Eason 26' 3PT,3pt,Jump Shot,0,0,491,22500001,0022500001,3pt,jump shot,0022500001
+492,PT02M18.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,70.0,71.0,0,,A. Sengun REBOUND (Off:3 Def:3),rebound,offensive,0,0,492,22500001,0022500001,rebound,offensive,0022500001
+493,PT02M15.00S,3,1610612745,HOU,1642263,Sheppard,R. Sheppard,143,20,14,Made,1,70.0,73.0,8,,R. Sheppard 14' pullup Jump Shot (8 PTS) (A. Sengun 6 AST),2pt,Jump Shot,0,0,493,22500001,0022500001,2pt,jump shot,0022500001
+495,PT02M04.00S,3,1610612760,OKC,1627936,Caruso,A. Caruso,-195,147,24,Made,1,73.0,73.0,8,,A. Caruso 24' 3PT  (8 PTS) (S. Gilgeous-Alexander 3 AST),3pt,Jump Shot,0,0,495,22500001,0022500001,3pt,jump shot,0022500001
+497,PT01M48.00S,3,1610612745,HOU,1630578,Sengun,A. Sengun,-206,168,26,Made,1,73.0,76.0,17,,A. Sengun 26' 3PT  (17 PTS) (R. Sheppard 1 AST),3pt,Jump Shot,0,0,497,22500001,0022500001,3pt,jump shot,0022500001
+499,PT01M38.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,137,208,24,Missed,1,73.0,76.0,0,,MISS C. Holmgren 24' 3PT,3pt,Jump Shot,0,0,499,22500001,0022500001,3pt,jump shot,0022500001
+500,PT01M36.00S,3,1610612745,HOU,0,,,0,0,0,,0,73.0,76.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,500,22500001,0022500001,rebound,defensive,0022500001
+502,PT01M18.00S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,73.0,76.0,0,,A. Wiggins personal FOUL (1 PF),foul,personal,0,0,502,22500001,0022500001,foul,personal,0022500001
+504,PT01M18.00S,3,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,73.0,76.0,0,,L. Dort away-from-play personal FOUL (3 PF) (Durant 1 FT),foul,personal,0,0,504,22500001,0022500001,foul,personal,0022500001
+506,PT01M18.00S,3,1610612745,HOU,201142,Durant,K. Durant,0,0,0,Made,0,73.0,77.0,17,,K. Durant away-from-play Free Throw 1 of 1 (17 PTS),freethrow,1 of 1,0,0,506,22500001,0022500001,freethrow,1 of 1,0022500001
+507,PT01M18.00S,3,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,73.0,77.0,0,,SUB out: L. Dort,substitution,out,0,0,507,22500001,0022500001,substitution,out,0022500001
+508,PT01M18.00S,3,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,73.0,77.0,0,,SUB in: J. Williams,substitution,in,0,0,508,22500001,0022500001,substitution,in,0022500001
+509,PT01M05.00S,3,1610612745,HOU,1631106,Eason,T. Eason,21,20,2,Missed,1,73.0,77.0,0,,MISS T. Eason driving Layup,2pt,Layup,0,0,509,22500001,0022500001,2pt,layup,0022500001
+510,PT01M04.00S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,73.0,77.0,0,,C. Holmgren REBOUND (Off:1 Def:4),rebound,defensive,0,0,510,22500001,0022500001,rebound,defensive,0022500001
+511,PT00M53.60S,3,1610612760,OKC,1630598,Wiggins,A. Wiggins,9,0,0,Made,1,75.0,77.0,10,,A. Wiggins driving DUNK (10 PTS) (C. Holmgren 1 AST),2pt,DUNK,0,0,511,22500001,0022500001,2pt,dunk,0022500001
+513,PT00M43.80S,3,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,75.0,77.0,0,,C. Holmgren shooting personal FOUL (2 PF) (Sengun 2 FT),foul,personal,0,0,513,22500001,0022500001,foul,personal,0022500001
+515,PT00M43.80S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,75.0,78.0,18,,A. Sengun Free Throw 1 of 2 (18 PTS),freethrow,1 of 2,0,0,515,22500001,0022500001,freethrow,1 of 2,0022500001
+516,PT00M43.80S,3,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,75.0,78.0,0,,SUB out: R. Sheppard,substitution,out,0,0,516,22500001,0022500001,substitution,out,0022500001
+517,PT00M43.80S,3,1610612745,HOU,203991,Capela,C. Capela,0,0,0,,0,75.0,78.0,0,,SUB out: C. Capela,substitution,out,0,0,517,22500001,0022500001,substitution,out,0022500001
+518,PT00M43.80S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,75.0,78.0,0,,SUB in: A. Thompson,substitution,in,0,0,518,22500001,0022500001,substitution,in,0022500001
+519,PT00M43.80S,3,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,75.0,78.0,0,,SUB in: J. Okogie,substitution,in,0,0,519,22500001,0022500001,substitution,in,0022500001
+520,PT00M43.80S,3,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,75.0,79.0,19,,A. Sengun Free Throw 2 of 2 (19 PTS),freethrow,2 of 2,0,0,520,22500001,0022500001,freethrow,2 of 2,0022500001
+521,PT00M34.50S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-7,3,0,Missed,1,75.0,79.0,0,,MISS S. Gilgeous-Alexander driving Layup - blocked,2pt,Layup,0,0,521,22500001,0022500001,2pt,layup,0022500001
+522,PT00M34.50S,3,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,75.0,79.0,0,,A. Thompson BLOCK (1 BLK),block,,0,0,522,22500001,0022500001,block,,0022500001
+523,PT00M31.50S,3,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,75.0,79.0,0,,K. Durant REBOUND (Off:0 Def:7),rebound,defensive,0,0,523,22500001,0022500001,rebound,defensive,0022500001
+524,PT00M14.10S,3,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,75.0,79.0,0,,T. Eason bad pass TURNOVER (4 TO),turnover,bad pass,0,0,524,22500001,0022500001,turnover,bad pass,0022500001
+525,PT00M14.10S,3,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,75.0,79.0,0,,A. Caruso STEAL (2 STL),steal,,0,0,525,22500001,0022500001,steal,,0022500001
+526,PT00M01.00S,3,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-83,235,24,Missed,1,75.0,79.0,0,,MISS S. Gilgeous-Alexander 24' pullup 3PT,3pt,Jump Shot,0,0,526,22500001,0022500001,3pt,jump shot,0022500001
+527,PT00M01.00S,3,1610612760,OKC,0,,,0,0,0,,0,75.0,79.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,527,22500001,0022500001,rebound,offensive,0022500001
+528,PT00M00.00S,3,0,,0,,,0,0,0,,0,75.0,79.0,0,,Period End,period,end,0,0,528,22500001,0022500001,period,end,0022500001
+529,PT12M00.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,75.0,79.0,0,,SUB out: S. Gilgeous-Alexander,substitution,out,0,0,529,22500001,0022500001,substitution,out,0022500001
+530,PT12M00.00S,4,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,75.0,79.0,0,,SUB out: J. Williams,substitution,out,0,0,530,22500001,0022500001,substitution,out,0022500001
+531,PT12M00.00S,4,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,75.0,79.0,0,,SUB out: K. Durant,substitution,out,0,0,531,22500001,0022500001,substitution,out,0022500001
+532,PT12M00.00S,4,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,75.0,79.0,0,,SUB out: T. Eason,substitution,out,0,0,532,22500001,0022500001,substitution,out,0022500001
+533,PT12M00.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,75.0,79.0,0,,SUB out: A. Thompson,substitution,out,0,0,533,22500001,0022500001,substitution,out,0022500001
+534,PT12M00.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,75.0,79.0,0,,SUB in: I. Hartenstein,substitution,in,0,0,534,22500001,0022500001,substitution,in,0022500001
+535,PT12M00.00S,4,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,75.0,79.0,0,,SUB in: A. Mitchell,substitution,in,0,0,535,22500001,0022500001,substitution,in,0022500001
+536,PT12M00.00S,4,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,75.0,79.0,0,,SUB in: J. Smith Jr.,substitution,in,0,0,536,22500001,0022500001,substitution,in,0022500001
+537,PT12M00.00S,4,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,75.0,79.0,0,,SUB in: R. Sheppard,substitution,in,0,0,537,22500001,0022500001,substitution,in,0022500001
+538,PT12M00.00S,4,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,75.0,79.0,0,,SUB in: S. Adams,substitution,in,0,0,538,22500001,0022500001,substitution,in,0022500001
+539,PT12M00.00S,4,0,,0,,,0,0,0,,0,75.0,79.0,0,,Period Start,period,start,0,0,539,22500001,0022500001,period,start,0022500001
+541,PT11M38.00S,4,1610612745,HOU,1642263,Sheppard,R. Sheppard,222,-36,22,Missed,1,75.0,79.0,0,,MISS R. Sheppard 3PT,3pt,Jump Shot,0,0,541,22500001,0022500001,3pt,jump shot,0022500001
+542,PT11M34.00S,4,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,75.0,79.0,0,,A. Caruso REBOUND (Off:0 Def:2),rebound,defensive,0,0,542,22500001,0022500001,rebound,defensive,0022500001
+543,PT11M31.00S,4,1610612760,OKC,1642349,Mitchell,A. Mitchell,-10,-16,1,Made,1,77.0,79.0,14,,A. Mitchell running DUNK (14 PTS) (A. Caruso 2 AST),2pt,DUNK,0,0,543,22500001,0022500001,2pt,dunk,0022500001
+545,PT11M23.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,278,27,Made,1,77.0,82.0,22,,A. Sengun 27' 3PT  (22 PTS) (R. Sheppard 2 AST),3pt,Jump Shot,0,0,545,22500001,0022500001,3pt,jump shot,0022500001
+547,PT11M03.00S,4,1610612760,OKC,1642349,Mitchell,A. Mitchell,-39,6,3,Made,1,79.0,82.0,16,,A. Mitchell floating Jump Shot (16 PTS) (C. Holmgren 2 AST),2pt,Jump Shot,0,0,547,22500001,0022500001,2pt,jump shot,0022500001
+550,PT10M42.00S,4,1610612745,HOU,1629006,Okogie,J. Okogie,227,-22,22,Missed,1,79.0,82.0,0,,MISS J. Okogie 3PT,3pt,Jump Shot,0,0,550,22500001,0022500001,3pt,jump shot,0022500001
+551,PT10M40.00S,4,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,79.0,82.0,0,,A. Mitchell REBOUND (Off:1 Def:1),rebound,defensive,0,0,551,22500001,0022500001,rebound,defensive,0022500001
+552,PT10M32.00S,4,1610612760,OKC,1630598,Wiggins,A. Wiggins,38,246,24,Missed,1,79.0,82.0,0,,MISS A. Wiggins 24' pullup 3PT,3pt,Jump Shot,0,0,552,22500001,0022500001,3pt,jump shot,0022500001
+553,PT10M28.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,79.0,82.0,0,,A. Sengun REBOUND (Off:3 Def:4),rebound,defensive,0,0,553,22500001,0022500001,rebound,defensive,0022500001
+554,PT10M07.00S,4,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-118,148,18,Made,1,79.0,84.0,9,,J. Smith Jr. 18' pullup Jump Shot (9 PTS) (R. Sheppard 3 AST),2pt,Jump Shot,0,0,554,22500001,0022500001,2pt,jump shot,0022500001
+556,PT09M51.00S,4,1610612760,OKC,1627936,Caruso,A. Caruso,-192,152,24,Missed,1,79.0,84.0,0,,MISS A. Caruso 24' 3PT,3pt,Jump Shot,0,0,556,22500001,0022500001,3pt,jump shot,0022500001
+557,PT09M50.00S,4,1610612745,HOU,0,,,0,0,0,,0,79.0,84.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,557,22500001,0022500001,rebound,defensive,0022500001
+559,PT09M36.00S,4,1610612745,HOU,1642263,Sheppard,R. Sheppard,58,132,14,Missed,1,79.0,84.0,0,,MISS R. Sheppard 14' turnaround fadeaway Shot,2pt,Jump Shot,0,0,559,22500001,0022500001,2pt,jump shot,0022500001
+560,PT09M32.00S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,79.0,84.0,0,,C. Holmgren REBOUND (Off:1 Def:5),rebound,defensive,0,0,560,22500001,0022500001,rebound,defensive,0022500001
+561,PT09M21.00S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,-12,-4,1,Made,1,81.0,84.0,20,,C. Holmgren alley-oop DUNK (20 PTS) (I. Hartenstein 5 AST),2pt,DUNK,0,0,561,22500001,0022500001,2pt,dunk,0022500001
+563,PT09M07.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,219,123,25,Made,1,81.0,87.0,25,,A. Sengun 25' 3PT  (25 PTS) (R. Sheppard 4 AST),3pt,Jump Shot,0,0,563,22500001,0022500001,3pt,jump shot,0022500001
+565,PT08M50.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,64,117,13,Made,1,83.0,87.0,2,,I. Hartenstein 13' Jump Shot (2 PTS) (A. Wiggins 1 AST),2pt,Jump Shot,0,0,565,22500001,0022500001,2pt,jump shot,0022500001
+567,PT08M30.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,83.0,87.0,0,,A. Sengun charge offensive FOUL (3 PF),foul,offensive,0,0,567,22500001,0022500001,foul,offensive,0022500001
+569,PT08M30.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,83.0,87.0,0,,A. Sengun offensive foul TURNOVER (3 TO),turnover,offensive foul,0,0,569,22500001,0022500001,turnover,offensive foul,0022500001
+570,PT08M30.00S,4,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,83.0,87.0,0,,SUB out: A. Wiggins,substitution,out,0,0,570,22500001,0022500001,substitution,out,0022500001
+571,PT08M30.00S,4,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,83.0,87.0,0,,SUB in: C. Wallace,substitution,in,0,0,571,22500001,0022500001,substitution,in,0022500001
+572,PT08M10.00S,4,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,83.0,87.0,0,,S. Adams shooting personal FOUL (2 PF) (Hartenstein 2 FT),foul,personal,0,0,572,22500001,0022500001,foul,personal,0022500001
+574,PT08M10.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,Made,0,84.0,87.0,3,,I. Hartenstein Free Throw 1 of 2 (3 PTS),freethrow,1 of 2,0,0,574,22500001,0022500001,freethrow,1 of 2,0022500001
+575,PT08M10.00S,4,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,84.0,87.0,0,,SUB out: S. Adams,substitution,out,0,0,575,22500001,0022500001,substitution,out,0022500001
+576,PT08M10.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,84.0,87.0,0,,SUB in: A. Thompson,substitution,in,0,0,576,22500001,0022500001,substitution,in,0022500001
+577,PT08M10.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,Made,0,85.0,87.0,4,,I. Hartenstein Free Throw 2 of 2 (4 PTS),freethrow,2 of 2,0,0,577,22500001,0022500001,freethrow,2 of 2,0022500001
+578,PT07M56.00S,4,1610612745,HOU,1629006,Okogie,J. Okogie,-233,-22,23,Missed,1,85.0,87.0,0,,MISS J. Okogie 3PT,3pt,Jump Shot,0,0,578,22500001,0022500001,3pt,jump shot,0022500001
+579,PT07M53.00S,4,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,85.0,87.0,0,,C. Wallace REBOUND (Off:0 Def:5),rebound,defensive,0,0,579,22500001,0022500001,rebound,defensive,0022500001
+580,PT07M46.00S,4,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,85.0,87.0,0,,C. Wallace bad pass out-of-bounds TURNOVER (1 TO),turnover,out-of-bounds,0,0,580,22500001,0022500001,turnover,out-of-bounds,0022500001
+581,PT07M29.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,-5,205,20,Made,1,85.0,89.0,27,,A. Sengun 20' pullup bank Jump Shot (27 PTS),2pt,Jump Shot,0,0,581,22500001,0022500001,2pt,jump shot,0022500001
+583,PT07M29.00S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,85.0,89.0,0,,C. Holmgren shooting personal FOUL (3 PF) (Sengun 1 FT),foul,personal,0,0,583,22500001,0022500001,foul,personal,0022500001
+585,PT07M29.00S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,85.0,89.0,0,,SUB out: C. Holmgren,substitution,out,0,0,585,22500001,0022500001,substitution,out,0022500001
+586,PT07M29.00S,4,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,85.0,89.0,0,,SUB out: R. Sheppard,substitution,out,0,0,586,22500001,0022500001,substitution,out,0022500001
+587,PT07M29.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,85.0,89.0,0,,SUB in: S. Gilgeous-Alexander,substitution,in,0,0,587,22500001,0022500001,substitution,in,0022500001
+588,PT07M29.00S,4,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,85.0,89.0,0,,SUB in: T. Eason,substitution,in,0,0,588,22500001,0022500001,substitution,in,0022500001
+589,PT07M29.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,85.0,90.0,28,,A. Sengun Free Throw 1 of 1 (28 PTS),freethrow,1 of 1,0,0,589,22500001,0022500001,freethrow,1 of 1,0022500001
+590,PT07M07.00S,4,1610612760,OKC,1642349,Mitchell,A. Mitchell,230,47,23,Missed,1,85.0,90.0,0,,MISS A. Mitchell 3PT,3pt,Jump Shot,0,0,590,22500001,0022500001,3pt,jump shot,0022500001
+591,PT07M06.00S,4,1610612745,HOU,0,,,0,0,0,,0,85.0,90.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,591,22500001,0022500001,rebound,defensive,0022500001
+593,PT07M06.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,85.0,90.0,0,,I. Hartenstein loose ball personal FOUL (4 PF),foul,personal,0,0,593,22500001,0022500001,foul,personal,0022500001
+595,PT06M49.00S,4,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,85.0,90.0,0,,A. Caruso shooting personal FOUL (2 PF) (Okogie 2 FT),foul,personal,0,0,595,22500001,0022500001,foul,personal,0022500001
+597,PT06M49.00S,4,1610612760,OKC,0,,,0,0,0,,0,85.0,90.0,0,,OKC Timeout,timeout,full,0,0,597,22500001,0022500001,timeout,full,0022500001
+598,PT06M49.00S,4,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,85.0,90.0,0,,SUB out: A. Caruso,substitution,out,0,0,598,22500001,0022500001,substitution,out,0022500001
+599,PT06M49.00S,4,1610612760,OKC,1642349,Mitchell,A. Mitchell,0,0,0,,0,85.0,90.0,0,,SUB out: A. Mitchell,substitution,out,0,0,599,22500001,0022500001,substitution,out,0022500001
+600,PT06M49.00S,4,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,85.0,90.0,0,,SUB in: L. Dort,substitution,in,0,0,600,22500001,0022500001,substitution,in,0022500001
+601,PT06M49.00S,4,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,85.0,90.0,0,,SUB in: A. Wiggins,substitution,in,0,0,601,22500001,0022500001,substitution,in,0022500001
+602,PT06M49.00S,4,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,Missed,0,85.0,90.0,0,,MISS J. Okogie Free Throw 1 of 2,freethrow,1 of 2,0,0,602,22500001,0022500001,freethrow,1 of 2,0022500001
+603,PT06M49.00S,4,1610612745,HOU,0,,,0,0,0,,0,85.0,90.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,603,22500001,0022500001,rebound,offensive,0022500001
+604,PT06M49.00S,4,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,Made,0,85.0,91.0,6,,J. Okogie Free Throw 2 of 2 (6 PTS),freethrow,2 of 2,0,0,604,22500001,0022500001,freethrow,2 of 2,0022500001
+605,PT06M33.00S,4,1610612760,OKC,1629652,Dort,L. Dort,205,141,24,Missed,1,85.0,91.0,0,,MISS L. Dort 24' 3PT,3pt,Jump Shot,0,0,605,22500001,0022500001,3pt,jump shot,0022500001
+606,PT06M30.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,85.0,91.0,0,,A. Thompson REBOUND (Off:1 Def:2),rebound,defensive,0,0,606,22500001,0022500001,rebound,defensive,0022500001
+607,PT06M15.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,77,163,18,Missed,1,85.0,91.0,0,,MISS A. Sengun 18' pullup Shot,2pt,Jump Shot,0,0,607,22500001,0022500001,2pt,jump shot,0022500001
+608,PT06M12.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,85.0,91.0,0,,S. Gilgeous-Alexander REBOUND (Off:0 Def:2),rebound,defensive,0,0,608,22500001,0022500001,rebound,defensive,0022500001
+609,PT06M04.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,17,-1,1,Made,1,87.0,91.0,13,,S. Gilgeous-Alexander driving Layup (13 PTS),2pt,Layup,0,0,609,22500001,0022500001,2pt,layup,0022500001
+610,PT05M49.00S,4,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,1,17,1,Made,1,87.0,93.0,11,,J. Smith Jr. cutting Layup (11 PTS) (A. Sengun 7 AST),2pt,Layup,0,0,610,22500001,0022500001,2pt,layup,0022500001
+612,PT05M27.00S,4,1610612760,OKC,1629652,Dort,L. Dort,-225,-16,22,Missed,1,87.0,93.0,0,,MISS L. Dort 3PT,3pt,Jump Shot,0,0,612,22500001,0022500001,3pt,jump shot,0022500001
+613,PT05M21.00S,4,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,87.0,93.0,0,,T. Eason REBOUND (Off:0 Def:6),rebound,defensive,0,0,613,22500001,0022500001,rebound,defensive,0022500001
+614,PT05M04.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,-185,215,28,Missed,1,87.0,93.0,0,,MISS A. Sengun 28' 3PT,3pt,Jump Shot,0,0,614,22500001,0022500001,3pt,jump shot,0022500001
+615,PT05M01.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,87.0,93.0,0,,S. Gilgeous-Alexander REBOUND (Off:0 Def:3),rebound,defensive,0,0,615,22500001,0022500001,rebound,defensive,0022500001
+616,PT04M55.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,87.0,93.0,0,,A. Sengun shooting personal FOUL (4 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,616,22500001,0022500001,foul,personal,0022500001
+618,PT04M55.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,88.0,93.0,14,,S. Gilgeous-Alexander Free Throw 1 of 2 (14 PTS),freethrow,1 of 2,0,0,618,22500001,0022500001,freethrow,1 of 2,0022500001
+620,PT04M55.00S,4,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,88.0,93.0,0,,SUB in: K. Durant,substitution,in,0,0,620,22500001,0022500001,substitution,in,0022500001
+621,PT04M55.00S,4,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,88.0,93.0,0,,SUB out: T. Eason,substitution,out,0,0,621,22500001,0022500001,substitution,out,0022500001
+622,PT04M55.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,89.0,93.0,15,,S. Gilgeous-Alexander Free Throw 2 of 2 (15 PTS),freethrow,2 of 2,0,0,622,22500001,0022500001,freethrow,2 of 2,0022500001
+623,PT04M37.00S,4,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,118,237,26,Missed,1,89.0,93.0,0,,MISS J. Smith Jr. 26' 3PT,3pt,Jump Shot,0,0,623,22500001,0022500001,3pt,jump shot,0022500001
+624,PT04M35.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,89.0,93.0,0,,A. Thompson REBOUND (Off:2 Def:2),rebound,offensive,0,0,624,22500001,0022500001,rebound,offensive,0022500001
+625,PT04M32.00S,4,1610612745,HOU,201142,Durant,K. Durant,-129,149,19,Made,1,89.0,95.0,19,,K. Durant 19' pullup Jump Shot (19 PTS) (A. Thompson 5 AST),2pt,Jump Shot,0,0,625,22500001,0022500001,2pt,jump shot,0022500001
+626,PT04M20.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-82,120,14,Made,1,91.0,95.0,17,,S. Gilgeous-Alexander 14' pullup Jump Shot (17 PTS) (C. Wallace 5 AST),2pt,Jump Shot,0,0,626,22500001,0022500001,2pt,jump shot,0022500001
+628,PT04M00.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,55,32,6,Made,1,91.0,97.0,14,,A. Thompson 6' driving floating Jump Shot (14 PTS),2pt,Jump Shot,0,0,628,22500001,0022500001,2pt,jump shot,0022500001
+629,PT03M52.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,91.0,97.0,0,,A. Thompson shooting personal FOUL (3 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,629,22500001,0022500001,foul,personal,0022500001
+632,PT03M52.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,92.0,97.0,18,,S. Gilgeous-Alexander Free Throw 1 of 2 (18 PTS),freethrow,1 of 2,0,0,632,22500001,0022500001,freethrow,1 of 2,0022500001
+633,PT03M52.00S,4,1610612760,OKC,1630598,Wiggins,A. Wiggins,0,0,0,,0,92.0,97.0,0,,SUB out: A. Wiggins,substitution,out,0,0,633,22500001,0022500001,substitution,out,0022500001
+634,PT03M52.00S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,92.0,97.0,0,,SUB in: C. Holmgren,substitution,in,0,0,634,22500001,0022500001,substitution,in,0022500001
+635,PT03M52.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,93.0,97.0,19,,S. Gilgeous-Alexander Free Throw 2 of 2 (19 PTS),freethrow,2 of 2,0,0,635,22500001,0022500001,freethrow,2 of 2,0022500001
+636,PT03M36.00S,4,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,93.0,97.0,0,,K. Durant bad pass TURNOVER (3 TO),turnover,bad pass,0,0,636,22500001,0022500001,turnover,bad pass,0022500001
+637,PT03M36.00S,4,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,93.0,97.0,0,,C. Wallace STEAL (4 STL),steal,,0,0,637,22500001,0022500001,steal,,0022500001
+638,PT03M20.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-124,-11,12,Missed,1,93.0,97.0,0,,MISS S. Gilgeous-Alexander 12' step back Shot,2pt,Jump Shot,0,0,638,22500001,0022500001,2pt,jump shot,0022500001
+639,PT03M17.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,93.0,97.0,0,,I. Hartenstein REBOUND (Off:4 Def:3),rebound,offensive,0,0,639,22500001,0022500001,rebound,offensive,0022500001
+640,PT03M17.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,Made,1,95.0,97.0,6,,I. Hartenstein tip Layup (6 PTS),2pt,Layup,0,0,640,22500001,0022500001,2pt,layup,0022500001
+641,PT03M07.00S,4,1610612745,HOU,0,,,0,0,0,,0,95.0,97.0,0,,HOU Timeout,timeout,full,0,0,641,22500001,0022500001,timeout,full,0022500001
+642,PT03M07.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,95.0,97.0,0,,SUB out: I. Hartenstein,substitution,out,0,0,642,22500001,0022500001,substitution,out,0022500001
+643,PT03M07.00S,4,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,95.0,97.0,0,,SUB out: J. Okogie,substitution,out,0,0,643,22500001,0022500001,substitution,out,0022500001
+644,PT03M07.00S,4,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,95.0,97.0,0,,SUB in: A. Caruso,substitution,in,0,0,644,22500001,0022500001,substitution,in,0022500001
+645,PT03M07.00S,4,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,95.0,97.0,0,,SUB in: S. Adams,substitution,in,0,0,645,22500001,0022500001,substitution,in,0022500001
+646,PT02M58.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,-2,26,2,Made,1,95.0,99.0,16,,A. Thompson driving finger roll Layup (16 PTS),2pt,Layup,0,0,646,22500001,0022500001,2pt,layup,0022500001
+647,PT02M33.00S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,42,-12,4,Made,1,97.0,99.0,22,,C. Holmgren floating Jump Shot (22 PTS) (L. Dort 4 AST),2pt,Jump Shot,0,0,647,22500001,0022500001,2pt,jump shot,0022500001
+649,PT02M10.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,5,27,2,Made,1,97.0,101.0,18,,A. Thompson driving Layup (18 PTS),2pt,Layup,0,0,649,22500001,0022500001,2pt,layup,0022500001
+650,PT02M01.00S,4,1610612760,OKC,1641717,Wallace,C. Wallace,184,189,26,Made,1,100.0,101.0,11,,C. Wallace 26' 3PT  (11 PTS) (S. Gilgeous-Alexander 4 AST),3pt,Jump Shot,0,0,650,22500001,0022500001,3pt,jump shot,0022500001
+652,PT01M47.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,100.0,101.0,0,,A. Thompson lost ball TURNOVER (4 TO),turnover,lost ball,0,0,652,22500001,0022500001,turnover,lost ball,0022500001
+653,PT01M47.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,100.0,101.0,0,,S. Gilgeous-Alexander STEAL (1 STL),steal,,0,0,653,22500001,0022500001,steal,,0022500001
+656,PT01M43.00S,4,1610612745,HOU,0,,,0,0,0,,0,100.0,101.0,0,,HOU Timeout,timeout,full,0,0,656,22500001,0022500001,timeout,full,0022500001
+659,PT01M34.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-151,108,18,Made,1,102.0,101.0,21,,S. Gilgeous-Alexander 18' step back Jump Shot (21 PTS),2pt,Jump Shot,0,0,659,22500001,0022500001,2pt,jump shot,0022500001
+660,PT01M14.00S,4,1610612745,HOU,1641708,Thompson,A. Thompson,-71,-13,7,Missed,1,102.0,101.0,0,,MISS A. Thompson 7' pullup Shot,2pt,Jump Shot,0,0,660,22500001,0022500001,2pt,jump shot,0022500001
+662,PT01M10.00S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,102.0,101.0,0,,S. Gilgeous-Alexander REBOUND (Off:0 Def:4),rebound,defensive,0,0,662,22500001,0022500001,rebound,defensive,0022500001
+663,PT00M55.30S,4,1610612760,OKC,1629652,Dort,L. Dort,147,218,26,Missed,1,102.0,101.0,0,,MISS L. Dort 26' 3PT,3pt,Jump Shot,0,0,663,22500001,0022500001,3pt,jump shot,0022500001
+664,PT00M53.10S,4,1610612745,HOU,0,,,0,0,0,,0,102.0,101.0,0,,TEAM defensive REBOUND,rebound,defensive,0,0,664,22500001,0022500001,rebound,defensive,0022500001
+665,PT00M53.10S,4,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,102.0,101.0,0,,C. Holmgren loose ball personal FOUL (4 PF),foul,personal,0,0,665,22500001,0022500001,foul,personal,0022500001
+667,PT00M53.10S,4,1610612760,OKC,0,,,0,0,0,,0,102.0,101.0,0,,OKC Timeout,timeout,full,0,0,667,22500001,0022500001,timeout,full,0022500001
+669,PT00M38.40S,4,1610612745,HOU,1630578,Sengun,A. Sengun,13,64,6,Made,1,102.0,103.0,30,,A. Sengun 6' turnaround Hook (30 PTS),2pt,Hook,0,0,669,22500001,0022500001,2pt,hook,0022500001
+670,PT00M33.50S,4,1610612760,OKC,1641717,Wallace,C. Wallace,154,198,25,Missed,1,102.0,103.0,0,,MISS C. Wallace 25' 3PT,3pt,Jump Shot,0,0,670,22500001,0022500001,3pt,jump shot,0022500001
+671,PT00M29.40S,4,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,102.0,103.0,0,,S. Adams REBOUND (Off:5 Def:8),rebound,defensive,0,0,671,22500001,0022500001,rebound,defensive,0022500001
+672,PT00M09.50S,4,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,102.0,103.0,0,,L. Dort shooting personal FOUL (4 PF) (Durant 2 FT),foul,personal,0,0,672,22500001,0022500001,foul,personal,0022500001
+674,PT00M09.50S,4,1610612745,HOU,201142,Durant,K. Durant,0,0,0,Missed,0,102.0,103.0,0,,MISS K. Durant Free Throw 1 of 2,freethrow,1 of 2,0,0,674,22500001,0022500001,freethrow,1 of 2,0022500001
+675,PT00M09.50S,4,1610612745,HOU,0,,,0,0,0,,0,102.0,103.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,675,22500001,0022500001,rebound,offensive,0022500001
+676,PT00M09.50S,4,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,102.0,103.0,0,,SUB out: A. Caruso,substitution,out,0,0,676,22500001,0022500001,substitution,out,0022500001
+677,PT00M09.50S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,102.0,103.0,0,,SUB out: A. Sengun,substitution,out,0,0,677,22500001,0022500001,substitution,out,0022500001
+678,PT00M09.50S,4,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,102.0,103.0,0,,SUB out: S. Adams,substitution,out,0,0,678,22500001,0022500001,substitution,out,0022500001
+679,PT00M09.50S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,102.0,103.0,0,,SUB in: I. Hartenstein,substitution,in,0,0,679,22500001,0022500001,substitution,in,0022500001
+680,PT00M09.50S,4,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,102.0,103.0,0,,SUB in: T. Eason,substitution,in,0,0,680,22500001,0022500001,substitution,in,0022500001
+681,PT00M09.50S,4,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,102.0,103.0,0,,SUB in: J. Okogie,substitution,in,0,0,681,22500001,0022500001,substitution,in,0022500001
+682,PT00M09.50S,4,1610612745,HOU,201142,Durant,K. Durant,0,0,0,Made,0,102.0,104.0,20,,K. Durant Free Throw 2 of 2 (20 PTS),freethrow,2 of 2,0,0,682,22500001,0022500001,freethrow,2 of 2,0022500001
+683,PT00M02.60S,4,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-126,96,15,Made,1,104.0,104.0,23,,S. Gilgeous-Alexander 15' pullup Jump Shot (23 PTS),2pt,Jump Shot,0,0,683,22500001,0022500001,2pt,jump shot,0022500001
+684,PT00M02.00S,4,1610612745,HOU,0,,,0,0,0,,0,104.0,104.0,0,,HOU Timeout,timeout,full,0,0,684,22500001,0022500001,timeout,full,0022500001
+685,PT00M02.00S,4,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,104.0,104.0,0,,SUB out: I. Hartenstein,substitution,out,0,0,685,22500001,0022500001,substitution,out,0022500001
+686,PT00M02.00S,4,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,104.0,104.0,0,,SUB out: T. Eason,substitution,out,0,0,686,22500001,0022500001,substitution,out,0022500001
+687,PT00M02.00S,4,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,104.0,104.0,0,,SUB out: J. Okogie,substitution,out,0,0,687,22500001,0022500001,substitution,out,0022500001
+688,PT00M02.00S,4,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,104.0,104.0,0,,SUB in: A. Caruso,substitution,in,0,0,688,22500001,0022500001,substitution,in,0022500001
+689,PT00M02.00S,4,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,104.0,104.0,0,,SUB in: A. Sengun,substitution,in,0,0,689,22500001,0022500001,substitution,in,0022500001
+690,PT00M02.00S,4,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,104.0,104.0,0,,SUB in: R. Sheppard,substitution,in,0,0,690,22500001,0022500001,substitution,in,0022500001
+691,PT00M00.50S,4,1610612745,HOU,1630578,Sengun,A. Sengun,49,120,12,Missed,1,104.0,104.0,0,,MISS A. Sengun 12' turnaround Shot,2pt,Jump Shot,0,0,691,22500001,0022500001,2pt,jump shot,0022500001
+692,PT00M00.50S,4,1610612745,HOU,0,,,0,0,0,,0,104.0,104.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,692,22500001,0022500001,rebound,offensive,0022500001
+693,PT00M00.00S,4,0,,0,,,0,0,0,,0,104.0,104.0,0,,Period End,period,end,0,0,693,22500001,0022500001,period,end,0022500001
+694,PT05M00.00S,5,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,104.0,104.0,0,,SUB out: A. Caruso,substitution,out,0,0,694,22500001,0022500001,substitution,out,0022500001
+695,PT05M00.00S,5,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,104.0,104.0,0,,SUB out: R. Sheppard,substitution,out,0,0,695,22500001,0022500001,substitution,out,0022500001
+696,PT05M00.00S,5,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,104.0,104.0,0,,SUB in: I. Hartenstein,substitution,in,0,0,696,22500001,0022500001,substitution,in,0022500001
+697,PT05M00.00S,5,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,104.0,104.0,0,,SUB in: S. Adams,substitution,in,0,0,697,22500001,0022500001,substitution,in,0022500001
+698,PT05M00.00S,5,0,,0,,,0,0,0,,0,104.0,104.0,0,,Period Start,period,start,0,0,698,22500001,0022500001,period,start,0022500001
+700,PT04M58.00S,5,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,104.0,104.0,0,,Jump Ball S. Adams vs. C. Holmgren: Tip to J. Smith Jr.,jumpball,recovered,0,0,700,22500001,0022500001,jumpball,recovered,0022500001
+703,PT04M45.00S,5,1610612745,HOU,1641708,Thompson,A. Thompson,230,-4,23,Missed,1,104.0,104.0,0,,MISS A. Thompson 3PT,3pt,Jump Shot,0,0,703,22500001,0022500001,3pt,jump shot,0022500001
+704,PT04M44.00S,5,1610612745,HOU,0,,,0,0,0,,0,104.0,104.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,704,22500001,0022500001,rebound,offensive,0022500001
+705,PT04M44.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,104.0,104.0,0,,S. Gilgeous-Alexander loose ball personal FOUL (2 PF),foul,personal,0,0,705,22500001,0022500001,foul,personal,0022500001
+707,PT04M38.00S,5,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,104.0,104.0,0,,K. Durant backcourt TURNOVER (4 TO),turnover,backcourt,0,0,707,22500001,0022500001,turnover,backcourt,0022500001
+708,PT04M27.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-66,148,16,Missed,1,104.0,104.0,0,,MISS S. Gilgeous-Alexander 16' turnaround Shot,2pt,Jump Shot,0,0,708,22500001,0022500001,2pt,jump shot,0022500001
+709,PT04M25.00S,5,1610612760,OKC,0,,,0,0,0,,0,104.0,104.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,709,22500001,0022500001,rebound,offensive,0022500001
+710,PT04M25.00S,5,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,104.0,104.0,0,,K. Durant loose ball personal FOUL (3 PF),foul,personal,0,0,710,22500001,0022500001,foul,personal,0022500001
+712,PT04M15.00S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,-224,10,22,Made,1,107.0,104.0,25,,C. Holmgren 3PT  (25 PTS) (L. Dort 5 AST),3pt,Jump Shot,0,0,712,22500001,0022500001,3pt,jump shot,0022500001
+714,PT03M56.00S,5,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-146,-9,14,Missed,1,107.0,104.0,0,,MISS J. Smith Jr. 14' pullup Shot,2pt,Jump Shot,0,0,714,22500001,0022500001,2pt,jump shot,0022500001
+715,PT03M53.00S,5,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,107.0,104.0,0,,L. Dort REBOUND (Off:2 Def:3),rebound,defensive,0,0,715,22500001,0022500001,rebound,defensive,0022500001
+716,PT03M46.00S,5,1610612760,OKC,0,,,0,0,0,,0,107.0,104.0,0,,OKC Timeout,timeout,full,0,0,716,22500001,0022500001,timeout,full,0022500001
+717,PT03M46.00S,5,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,107.0,104.0,0,,SUB out: S. Adams,substitution,out,0,0,717,22500001,0022500001,substitution,out,0022500001
+718,PT03M46.00S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,107.0,104.0,0,,SUB in: J. Okogie,substitution,in,0,0,718,22500001,0022500001,substitution,in,0022500001
+719,PT03M43.00S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,107.0,104.0,0,,A. Sengun personal FOUL (5 PF),foul,personal,0,0,719,22500001,0022500001,foul,personal,0022500001
+721,PT03M36.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,54,247,25,Made,1,110.0,104.0,26,,S. Gilgeous-Alexander 25' 3PT pullup (26 PTS),3pt,Jump Shot,0,0,721,22500001,0022500001,3pt,jump shot,0022500001
+722,PT03M14.00S,5,1610612745,HOU,1630578,Sengun,A. Sengun,-16,71,7,Made,1,110.0,106.0,32,,A. Sengun 7' turnaround Hook (32 PTS),2pt,Hook,0,0,722,22500001,0022500001,2pt,hook,0022500001
+723,PT02M58.00S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,110.0,106.0,0,,A. Sengun kicked ball VIOLATION,violation,kicked ball,0,0,723,22500001,0022500001,violation,kicked ball,0022500001
+724,PT02M58.00S,5,1610612745,HOU,0,,,0,0,0,,0,110.0,106.0,0,,HOU Timeout,timeout,full,0,0,724,22500001,0022500001,timeout,full,0022500001
+725,PT02M58.00S,5,1610612745,HOU,1641708,Thompson,A. Thompson,0,0,0,,0,110.0,106.0,0,,SUB out: A. Thompson,substitution,out,0,0,725,22500001,0022500001,substitution,out,0022500001
+726,PT02M58.00S,5,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,110.0,106.0,0,,SUB in: R. Sheppard,substitution,in,0,0,726,22500001,0022500001,substitution,in,0022500001
+727,PT02M46.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-55,130,14,Made,1,112.0,106.0,28,,S. Gilgeous-Alexander 14' pullup Jump Shot (28 PTS),2pt,Jump Shot,0,0,727,22500001,0022500001,2pt,jump shot,0022500001
+728,PT02M30.00S,5,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,112.0,106.0,0,,C. Wallace shooting personal FOUL (3 PF) (Sheppard 2 FT),foul,personal,0,0,728,22500001,0022500001,foul,personal,0022500001
+730,PT02M30.00S,5,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,Made,0,112.0,107.0,9,,R. Sheppard Free Throw 1 of 2 (9 PTS),freethrow,1 of 2,0,0,730,22500001,0022500001,freethrow,1 of 2,0022500001
+731,PT02M30.00S,5,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,Missed,0,112.0,107.0,0,,MISS R. Sheppard Free Throw 2 of 2,freethrow,2 of 2,0,0,731,22500001,0022500001,freethrow,2 of 2,0022500001
+732,PT02M27.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,112.0,107.0,0,,S. Gilgeous-Alexander REBOUND (Off:0 Def:5),rebound,defensive,0,0,732,22500001,0022500001,rebound,defensive,0022500001
+733,PT02M16.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-159,203,25,Missed,1,112.0,107.0,0,,MISS S. Gilgeous-Alexander 25' step back 3PT,3pt,Jump Shot,0,0,733,22500001,0022500001,3pt,jump shot,0022500001
+734,PT02M15.00S,5,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,112.0,107.0,0,,K. Durant REBOUND (Off:0 Def:8),rebound,defensive,0,0,734,22500001,0022500001,rebound,defensive,0022500001
+735,PT02M00.00S,5,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-233,-6,23,Made,1,112.0,110.0,14,,J. Smith Jr. 3PT  (14 PTS) (K. Durant 2 AST),3pt,Jump Shot,0,0,735,22500001,0022500001,3pt,jump shot,0022500001
+737,PT01M37.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-61,251,25,Missed,1,112.0,110.0,0,,MISS S. Gilgeous-Alexander 25' 3PT,3pt,Jump Shot,0,0,737,22500001,0022500001,3pt,jump shot,0022500001
+738,PT01M34.00S,5,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,112.0,110.0,0,,J. Smith Jr. REBOUND (Off:2 Def:1),rebound,defensive,0,0,738,22500001,0022500001,rebound,defensive,0022500001
+739,PT01M25.00S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,112.0,110.0,0,,C. Holmgren shooting personal FOUL (5 PF) (Sengun 2 FT),foul,personal,0,0,739,22500001,0022500001,foul,personal,0022500001
+741,PT01M25.00S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Missed,0,112.0,110.0,0,,MISS A. Sengun Free Throw 1 of 2,freethrow,1 of 2,0,0,741,22500001,0022500001,freethrow,1 of 2,0022500001
+742,PT01M25.00S,5,1610612745,HOU,0,,,0,0,0,,0,112.0,110.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,742,22500001,0022500001,rebound,offensive,0022500001
+743,PT01M25.00S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,112.0,111.0,33,,A. Sengun Free Throw 2 of 2 (33 PTS),freethrow,2 of 2,0,0,743,22500001,0022500001,freethrow,2 of 2,0022500001
+744,PT01M11.00S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,137,210,25,Made,1,115.0,111.0,28,,C. Holmgren 25' 3PT  (28 PTS) (S. Gilgeous-Alexander 5 AST),3pt,Jump Shot,0,0,744,22500001,0022500001,3pt,jump shot,0022500001
+746,PT01M02.00S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,115.0,111.0,0,,A. Sengun bad pass TURNOVER (4 TO),turnover,bad pass,0,0,746,22500001,0022500001,turnover,bad pass,0022500001
+747,PT01M02.00S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,115.0,111.0,0,,S. Gilgeous-Alexander STEAL (2 STL),steal,,0,0,747,22500001,0022500001,steal,,0022500001
+748,PT00M52.90S,5,1610612760,OKC,1629652,Dort,L. Dort,-230,-12,23,Missed,1,115.0,111.0,0,,MISS L. Dort 3PT,3pt,Jump Shot,0,0,748,22500001,0022500001,3pt,jump shot,0022500001
+749,PT00M50.40S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,115.0,111.0,0,,C. Holmgren REBOUND (Off:2 Def:5),rebound,offensive,0,0,749,22500001,0022500001,rebound,offensive,0022500001
+750,PT00M49.10S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,11,-6,1,Missed,1,115.0,111.0,0,,MISS C. Holmgren DUNK - blocked,2pt,DUNK,0,0,750,22500001,0022500001,2pt,dunk,0022500001
+751,PT00M49.10S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,115.0,111.0,0,,J. Okogie BLOCK (1 BLK),block,,0,0,751,22500001,0022500001,block,,0022500001
+752,PT00M49.10S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,115.0,111.0,0,,J. Okogie REBOUND (Off:1 Def:1),rebound,defensive,0,0,752,22500001,0022500001,rebound,defensive,0022500001
+753,PT00M48.10S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,115.0,111.0,0,,C. Holmgren personal FOUL (6 PF) (Okogie 2 FT),foul,personal,0,0,753,22500001,0022500001,foul,personal,0022500001
+755,PT00M48.10S,5,1610612760,OKC,1631096,Holmgren,C. Holmgren,0,0,0,,0,115.0,111.0,0,,SUB out: C. Holmgren,substitution,out,0,0,755,22500001,0022500001,substitution,out,0022500001
+756,PT00M48.10S,5,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,115.0,111.0,0,,SUB in: A. Caruso,substitution,in,0,0,756,22500001,0022500001,substitution,in,0022500001
+757,PT00M48.10S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,Made,0,115.0,112.0,7,,J. Okogie Free Throw 1 of 2 (7 PTS),freethrow,1 of 2,0,0,757,22500001,0022500001,freethrow,1 of 2,0022500001
+758,PT00M48.10S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,Made,0,115.0,113.0,8,,J. Okogie Free Throw 2 of 2 (8 PTS),freethrow,2 of 2,0,0,758,22500001,0022500001,freethrow,2 of 2,0022500001
+759,PT00M24.10S,5,1610612760,OKC,1627936,Caruso,A. Caruso,10,6,1,Missed,1,115.0,113.0,0,,MISS A. Caruso driving DUNK - blocked,2pt,DUNK,0,0,759,22500001,0022500001,2pt,dunk,0022500001
+760,PT00M24.10S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,115.0,113.0,0,,A. Sengun BLOCK (1 BLK),block,,0,0,760,22500001,0022500001,block,,0022500001
+761,PT00M21.50S,5,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,115.0,113.0,0,,J. Smith Jr. REBOUND (Off:2 Def:2),rebound,defensive,0,0,761,22500001,0022500001,rebound,defensive,0022500001
+762,PT00M16.70S,5,1610612745,HOU,0,,,0,0,0,,0,115.0,113.0,0,,HOU Timeout,timeout,full,0,0,762,22500001,0022500001,timeout,full,0022500001
+763,PT00M16.70S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,115.0,113.0,0,,SUB out: J. Okogie,substitution,out,0,0,763,22500001,0022500001,substitution,out,0022500001
+764,PT00M16.70S,5,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,115.0,113.0,0,,SUB in: S. Adams,substitution,in,0,0,764,22500001,0022500001,substitution,in,0022500001
+765,PT00M09.60S,5,1610612745,HOU,1630578,Sengun,A. Sengun,44,81,9,Missed,1,115.0,113.0,0,,MISS A. Sengun 9' driving floating Shot,2pt,Jump Shot,0,0,765,22500001,0022500001,2pt,jump shot,0022500001
+766,PT00M08.80S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,115.0,113.0,0,,A. Sengun REBOUND (Off:4 Def:4),rebound,offensive,0,0,766,22500001,0022500001,rebound,offensive,0022500001
+767,PT00M08.80S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,13,1,Made,1,115.0,115.0,35,,A. Sengun putback DUNK (35 PTS),2pt,DUNK,0,0,767,22500001,0022500001,2pt,dunk,0022500001
+768,PT00M08.80S,5,1610612760,OKC,0,,,0,0,0,,0,115.0,115.0,0,,OKC Timeout,timeout,full,0,0,768,22500001,0022500001,timeout,full,0022500001
+769,PT00M08.80S,5,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,115.0,115.0,0,,SUB out: R. Sheppard,substitution,out,0,0,769,22500001,0022500001,substitution,out,0022500001
+770,PT00M08.80S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,115.0,115.0,0,,SUB out: A. Sengun,substitution,out,0,0,770,22500001,0022500001,substitution,out,0022500001
+771,PT00M08.80S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,115.0,115.0,0,,SUB in: J. Okogie,substitution,in,0,0,771,22500001,0022500001,substitution,in,0022500001
+772,PT00M08.80S,5,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,115.0,115.0,0,,SUB in: T. Eason,substitution,in,0,0,772,22500001,0022500001,substitution,in,0022500001
+773,PT00M04.70S,5,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,115.0,115.0,0,,J. Okogie personal FOUL (2 PF),foul,personal,0,0,773,22500001,0022500001,foul,personal,0022500001
+775,PT00M04.70S,5,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,115.0,115.0,0,,SUB out: S. Adams,substitution,out,0,0,775,22500001,0022500001,substitution,out,0022500001
+776,PT00M04.70S,5,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,115.0,115.0,0,,SUB in: A. Sengun,substitution,in,0,0,776,22500001,0022500001,substitution,in,0022500001
+777,PT00M02.20S,5,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,181,16,18,Missed,1,115.0,115.0,0,,MISS S. Gilgeous-Alexander 18' Jump Shot - blocked,2pt,Jump Shot,0,0,777,22500001,0022500001,2pt,jump shot,0022500001
+778,PT00M02.20S,5,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,115.0,115.0,0,,T. Eason BLOCK (1 BLK),block,,0,0,778,22500001,0022500001,block,,0022500001
+779,PT00M02.20S,5,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,115.0,115.0,0,,K. Durant REBOUND (Off:0 Def:9),rebound,defensive,0,0,779,22500001,0022500001,rebound,defensive,0022500001
+780,PT00M00.00S,5,0,,0,,,0,0,0,,0,115.0,115.0,0,,Period End,period,end,0,0,780,22500001,0022500001,period,end,0022500001
+781,PT05M00.00S,6,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,115.0,115.0,0,,SUB out: T. Eason,substitution,out,0,0,781,22500001,0022500001,substitution,out,0022500001
+782,PT05M00.00S,6,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,115.0,115.0,0,,SUB out: J. Okogie,substitution,out,0,0,782,22500001,0022500001,substitution,out,0022500001
+783,PT05M00.00S,6,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,115.0,115.0,0,,SUB in: R. Sheppard,substitution,in,0,0,783,22500001,0022500001,substitution,in,0022500001
+784,PT05M00.00S,6,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,115.0,115.0,0,,SUB in: S. Adams,substitution,in,0,0,784,22500001,0022500001,substitution,in,0022500001
+785,PT05M00.00S,6,0,,0,,,0,0,0,,0,115.0,115.0,0,,Period Start,period,start,0,0,785,22500001,0022500001,period,start,0022500001
+787,PT04M57.00S,6,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,115.0,115.0,0,,Jump Ball S. Adams vs. I. Hartenstein: Tip to J. Smith Jr.,jumpball,recovered,0,0,787,22500001,0022500001,jumpball,recovered,0022500001
+790,PT04M39.00S,6,1610612745,HOU,1642263,Sheppard,R. Sheppard,125,248,27,Missed,1,115.0,115.0,0,,MISS R. Sheppard 27' 3PT,3pt,Jump Shot,0,0,790,22500001,0022500001,3pt,jump shot,0022500001
+791,PT04M36.00S,6,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,115.0,115.0,0,,L. Dort REBOUND (Off:2 Def:4),rebound,defensive,0,0,791,22500001,0022500001,rebound,defensive,0022500001
+792,PT04M28.00S,6,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,115.0,115.0,0,,S. Adams personal FOUL (3 PF),foul,personal,0,0,792,22500001,0022500001,foul,personal,0022500001
+794,PT04M20.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,47,237,24,Missed,1,115.0,115.0,0,,MISS S. Gilgeous-Alexander 24' 3PT,3pt,Jump Shot,0,0,794,22500001,0022500001,3pt,jump shot,0022500001
+795,PT04M17.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,115.0,115.0,0,,A. Sengun REBOUND (Off:4 Def:5),rebound,defensive,0,0,795,22500001,0022500001,rebound,defensive,0022500001
+796,PT04M00.00S,6,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,115.0,115.0,0,,S. Adams lost ball out-of-bounds TURNOVER (3 TO),turnover,out-of-bounds,0,0,796,22500001,0022500001,turnover,out-of-bounds,0022500001
+797,PT03M49.00S,6,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,115.0,115.0,0,,C. Wallace lost ball out-of-bounds TURNOVER (2 TO),turnover,out-of-bounds,0,0,797,22500001,0022500001,turnover,out-of-bounds,0022500001
+798,PT03M41.00S,6,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,115.0,115.0,0,,I. Hartenstein shooting personal FOUL (5 PF) (Sengun 2 FT),foul,personal,0,0,798,22500001,0022500001,foul,personal,0022500001
+800,PT03M41.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,115.0,116.0,36,,A. Sengun Free Throw 1 of 2 (36 PTS),freethrow,1 of 2,0,0,800,22500001,0022500001,freethrow,1 of 2,0022500001
+801,PT03M41.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,Made,0,115.0,117.0,37,,A. Sengun Free Throw 2 of 2 (37 PTS),freethrow,2 of 2,0,0,801,22500001,0022500001,freethrow,2 of 2,0022500001
+802,PT03M33.00S,6,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,115.0,117.0,0,,J. Smith Jr. shooting personal FOUL (4 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,802,22500001,0022500001,foul,personal,0022500001
+804,PT03M33.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Missed,0,115.0,117.0,0,,MISS S. Gilgeous-Alexander Free Throw 1 of 2,freethrow,1 of 2,0,0,804,22500001,0022500001,freethrow,1 of 2,0022500001
+805,PT03M33.00S,6,1610612760,OKC,0,,,0,0,0,,0,115.0,117.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,805,22500001,0022500001,rebound,offensive,0022500001
+806,PT03M33.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,116.0,117.0,29,,S. Gilgeous-Alexander Free Throw 2 of 2 (29 PTS),freethrow,2 of 2,0,0,806,22500001,0022500001,freethrow,2 of 2,0022500001
+807,PT03M18.00S,6,1610612745,HOU,1642263,Sheppard,R. Sheppard,76,6,7,Missed,1,116.0,117.0,0,,MISS R. Sheppard 7' driving floating Shot,2pt,Jump Shot,0,0,807,22500001,0022500001,2pt,jump shot,0022500001
+808,PT03M17.00S,6,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,116.0,117.0,0,,C. Wallace REBOUND (Off:0 Def:6),rebound,defensive,0,0,808,22500001,0022500001,rebound,defensive,0022500001
+809,PT03M12.00S,6,1610612760,OKC,1627936,Caruso,A. Caruso,-225,-10,22,Missed,1,116.0,117.0,0,,MISS A. Caruso running 3PT,3pt,Jump Shot,0,0,809,22500001,0022500001,3pt,jump shot,0022500001
+810,PT03M10.00S,6,1610612760,OKC,0,,,0,0,0,,0,116.0,117.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,810,22500001,0022500001,rebound,offensive,0022500001
+811,PT03M10.00S,6,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,116.0,117.0,0,,K. Durant loose ball personal FOUL (4 PF),foul,personal,0,0,811,22500001,0022500001,foul,personal,0022500001
+813,PT02M57.00S,6,1610612760,OKC,1627936,Caruso,A. Caruso,39,80,8,Missed,1,116.0,117.0,0,,MISS A. Caruso 8' floating Shot,2pt,Jump Shot,0,0,813,22500001,0022500001,2pt,jump shot,0022500001
+814,PT02M54.00S,6,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,116.0,117.0,0,,I. Hartenstein REBOUND (Off:5 Def:3),rebound,offensive,0,0,814,22500001,0022500001,rebound,offensive,0022500001
+815,PT02M47.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-45,243,24,Missed,1,116.0,117.0,0,,MISS S. Gilgeous-Alexander 24' step back 3PT,3pt,Jump Shot,0,0,815,22500001,0022500001,3pt,jump shot,0022500001
+816,PT02M45.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,116.0,117.0,0,,A. Sengun REBOUND (Off:4 Def:6),rebound,defensive,0,0,816,22500001,0022500001,rebound,defensive,0022500001
+817,PT02M28.00S,6,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-10,63,6,Made,1,116.0,119.0,16,,J. Smith Jr. 6' turnaround Jump Shot (16 PTS) (S. Adams 3 AST),2pt,Jump Shot,0,0,817,22500001,0022500001,2pt,jump shot,0022500001
+819,PT02M19.00S,6,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,116.0,119.0,0,,K. Durant shooting personal FOUL (5 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,819,22500001,0022500001,foul,personal,0022500001
+821,PT02M19.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,117.0,119.0,30,,S. Gilgeous-Alexander Free Throw 1 of 2 (30 PTS),freethrow,1 of 2,0,0,821,22500001,0022500001,freethrow,1 of 2,0022500001
+822,PT02M19.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Missed,0,117.0,119.0,0,,MISS S. Gilgeous-Alexander Free Throw 2 of 2,freethrow,2 of 2,0,0,822,22500001,0022500001,freethrow,2 of 2,0022500001
+823,PT02M17.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,0,0,0,,0,117.0,119.0,0,,A. Sengun REBOUND (Off:4 Def:7),rebound,defensive,0,0,823,22500001,0022500001,rebound,defensive,0022500001
+824,PT01M55.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,-86,-14,8,Missed,1,117.0,119.0,0,,MISS A. Sengun 8' turnaround fadeaway Shot - blocked,2pt,Jump Shot,0,0,824,22500001,0022500001,2pt,jump shot,0022500001
+825,PT01M55.00S,6,1610612760,OKC,1627936,Caruso,A. Caruso,0,0,0,,0,117.0,119.0,0,,A. Caruso BLOCK (1 BLK),block,,0,0,825,22500001,0022500001,block,,0022500001
+826,PT01M54.00S,6,1610612745,HOU,0,,,0,0,0,,0,117.0,119.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,826,22500001,0022500001,rebound,offensive,0022500001
+828,PT01M54.00S,6,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,70,58,9,Missed,1,117.0,119.0,0,,MISS J. Smith Jr. 9' alley-oop Layup - blocked,2pt,Layup,0,0,828,22500001,0022500001,2pt,layup,0022500001
+829,PT01M54.00S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,,0,117.0,119.0,0,,S. Gilgeous-Alexander BLOCK (2 BLK),block,,0,0,829,22500001,0022500001,block,,0022500001
+830,PT01M54.00S,6,1610612745,HOU,0,,,0,0,0,,0,117.0,119.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,830,22500001,0022500001,rebound,offensive,0022500001
+831,PT01M54.00S,6,1610612745,HOU,0,,,0,0,0,,0,117.0,119.0,0,,HOU shot clock Team TURNOVER,turnover,shot clock,0,0,831,22500001,0022500001,turnover,shot clock,0022500001
+832,PT01M45.00S,6,1610612760,OKC,1627936,Caruso,A. Caruso,-148,200,24,Missed,1,117.0,119.0,0,,MISS A. Caruso 24' 3PT,3pt,Jump Shot,0,0,832,22500001,0022500001,3pt,jump shot,0022500001
+833,PT01M42.00S,6,1610612760,OKC,1641717,Wallace,C. Wallace,0,0,0,,0,117.0,119.0,0,,C. Wallace REBOUND (Off:1 Def:6),rebound,offensive,0,0,833,22500001,0022500001,rebound,offensive,0022500001
+834,PT01M32.00S,6,1610612760,OKC,1641717,Wallace,C. Wallace,176,174,24,Made,1,120.0,119.0,14,,C. Wallace 24' 3PT step back (14 PTS) (A. Caruso 3 AST),3pt,Jump Shot,0,0,834,22500001,0022500001,3pt,jump shot,0022500001
+836,PT01M15.00S,6,1610612745,HOU,201142,Durant,K. Durant,-34,34,4,Made,1,120.0,121.0,22,,K. Durant driving Layup (22 PTS),2pt,Layup,0,0,836,22500001,0022500001,2pt,layup,0022500001
+837,PT01M15.00S,6,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,120.0,121.0,0,,I. Hartenstein shooting personal FOUL (6 PF) (Durant 1 FT),foul,personal,0,0,837,22500001,0022500001,foul,personal,0022500001
+839,PT01M15.00S,6,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,120.0,121.0,0,,SUB out: I. Hartenstein,substitution,out,0,0,839,22500001,0022500001,substitution,out,0022500001
+840,PT01M15.00S,6,1610612760,OKC,1631119,Williams,J. Williams,0,0,0,,0,120.0,121.0,0,,SUB in: J. Williams,substitution,in,0,0,840,22500001,0022500001,substitution,in,0022500001
+841,PT01M15.00S,6,1610612745,HOU,201142,Durant,K. Durant,0,0,0,Made,0,120.0,122.0,23,,K. Durant Free Throw 1 of 1 (23 PTS),freethrow,1 of 1,0,0,841,22500001,0022500001,freethrow,1 of 1,0022500001
+842,PT00M59.70S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,-92,168,19,Made,1,122.0,122.0,32,,S. Gilgeous-Alexander 19' step back Jump Shot (32 PTS),2pt,Jump Shot,0,0,842,22500001,0022500001,2pt,jump shot,0022500001
+843,PT00M40.80S,6,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,122.0,122.0,0,,R. Sheppard bad pass TURNOVER (2 TO),turnover,bad pass,0,0,843,22500001,0022500001,turnover,bad pass,0022500001
+844,PT00M40.80S,6,1610612760,OKC,1629652,Dort,L. Dort,0,0,0,,0,122.0,122.0,0,,L. Dort STEAL (1 STL),steal,,0,0,844,22500001,0022500001,steal,,0022500001
+845,PT00M32.60S,6,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,122.0,122.0,0,,S. Adams personal FOUL (4 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,845,22500001,0022500001,foul,personal,0022500001
+847,PT00M32.60S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Missed,0,122.0,122.0,0,,MISS S. Gilgeous-Alexander Free Throw 1 of 2,freethrow,1 of 2,0,0,847,22500001,0022500001,freethrow,1 of 2,0022500001
+848,PT00M32.60S,6,1610612760,OKC,0,,,0,0,0,,0,122.0,122.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,848,22500001,0022500001,rebound,offensive,0022500001
+849,PT00M32.60S,6,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,122.0,122.0,0,,SUB out: R. Sheppard,substitution,out,0,0,849,22500001,0022500001,substitution,out,0022500001
+850,PT00M32.60S,6,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,122.0,122.0,0,,SUB in: T. Eason,substitution,in,0,0,850,22500001,0022500001,substitution,in,0022500001
+851,PT00M32.60S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,123.0,122.0,33,,S. Gilgeous-Alexander Free Throw 2 of 2 (33 PTS),freethrow,2 of 2,0,0,851,22500001,0022500001,freethrow,2 of 2,0022500001
+852,PT00M32.60S,6,1610612745,HOU,0,,,0,0,0,,0,123.0,122.0,0,,HOU Timeout,timeout,full,0,0,852,22500001,0022500001,timeout,full,0022500001
+853,PT00M24.80S,6,1610612745,HOU,201142,Durant,K. Durant,-9,257,25,Missed,1,123.0,122.0,0,,MISS K. Durant 25' pullup 3PT,3pt,Jump Shot,0,0,853,22500001,0022500001,3pt,jump shot,0022500001
+854,PT00M22.00S,6,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,0,0,0,,0,123.0,122.0,0,,J. Smith Jr. REBOUND (Off:3 Def:2),rebound,offensive,0,0,854,22500001,0022500001,rebound,offensive,0022500001
+855,PT00M11.00S,6,1610612745,HOU,1630578,Sengun,A. Sengun,-16,15,2,Made,1,123.0,124.0,39,,A. Sengun driving finger roll Layup (39 PTS) (K. Durant 3 AST),2pt,Layup,0,0,855,22500001,0022500001,2pt,layup,0022500001
+857,PT00M11.00S,6,1610612760,OKC,0,,,0,0,0,,0,123.0,124.0,0,,OKC Timeout,timeout,full,0,0,857,22500001,0022500001,timeout,full,0022500001
+858,PT00M11.00S,6,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,123.0,124.0,0,,SUB out: S. Adams,substitution,out,0,0,858,22500001,0022500001,substitution,out,0022500001
+859,PT00M11.00S,6,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,123.0,124.0,0,,SUB in: J. Okogie,substitution,in,0,0,859,22500001,0022500001,substitution,in,0022500001
+860,PT00M02.30S,6,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,123.0,124.0,0,,K. Durant shooting personal FOUL (6 PF) (Gilgeous-Alexander 2 FT),foul,personal,0,0,860,22500001,0022500001,foul,personal,0022500001
+862,PT00M02.30S,6,1610612745,HOU,201142,Durant,K. Durant,0,0,0,,0,123.0,124.0,0,,SUB out: K. Durant,substitution,out,0,0,862,22500001,0022500001,substitution,out,0022500001
+863,PT00M02.30S,6,1610612745,HOU,203500,Adams,S. Adams,0,0,0,,0,123.0,124.0,0,,SUB in: S. Adams,substitution,in,0,0,863,22500001,0022500001,substitution,in,0022500001
+864,PT00M02.30S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,124.0,124.0,34,,S. Gilgeous-Alexander Free Throw 1 of 2 (34 PTS),freethrow,1 of 2,0,0,864,22500001,0022500001,freethrow,1 of 2,0022500001
+865,PT00M02.30S,6,1610612760,OKC,1628983,Gilgeous-Alexander,S. Gilgeous-Alexander,0,0,0,Made,0,125.0,124.0,35,,S. Gilgeous-Alexander Free Throw 2 of 2 (35 PTS),freethrow,2 of 2,0,0,865,22500001,0022500001,freethrow,2 of 2,0022500001
+866,PT00M02.30S,6,1610612745,HOU,0,,,0,0,0,,0,125.0,124.0,0,,HOU Timeout,timeout,full,0,0,866,22500001,0022500001,timeout,full,0022500001
+867,PT00M02.30S,6,1610612745,HOU,1629006,Okogie,J. Okogie,0,0,0,,0,125.0,124.0,0,,SUB out: J. Okogie,substitution,out,0,0,867,22500001,0022500001,substitution,out,0022500001
+868,PT00M02.30S,6,1610612745,HOU,1642263,Sheppard,R. Sheppard,0,0,0,,0,125.0,124.0,0,,SUB in: R. Sheppard,substitution,in,0,0,868,22500001,0022500001,substitution,in,0022500001
+869,PT00M00.30S,6,1610612745,HOU,1631095,Smith Jr.,J. Smith Jr.,-197,-10,19,Missed,1,125.0,124.0,0,,MISS J. Smith Jr. 19' turnaround fadeaway Shot,2pt,Jump Shot,0,0,869,22500001,0022500001,2pt,jump shot,0022500001
+870,PT00M00.10S,6,1610612745,HOU,0,,,0,0,0,,0,125.0,124.0,0,,TEAM offensive REBOUND,rebound,offensive,0,0,870,22500001,0022500001,rebound,offensive,0022500001
+871,PT00M00.00S,6,0,,0,,,0,0,0,,0,125.0,124.0,0,,Period End,period,end,0,0,871,22500001,0022500001,period,end,0022500001
+872,PT00M00.00S,6,0,,0,,,0,0,0,,0,125.0,124.0,0,,Game End,game,end,0,0,872,22500001,0022500001,game,end,0022500001
+873,PT09M33.00S,2,1610612745,HOU,1631106,Eason,T. Eason,0,0,0,,0,32.0,36.0,0,,T. Eason lost ball TURNOVER (2 TO),turnover,lost ball,0,0,873,22500001,0022500001,turnover,lost ball,0022500001
+874,PT09M33.00S,2,1610612760,OKC,1628392,Hartenstein,I. Hartenstein,0,0,0,,0,32.0,36.0,0,,I. Hartenstein STEAL (2 STL),steal,,0,0,874,22500001,0022500001,steal,,0022500001

@@ -1,0 +1,106 @@
+{
+  "games": 1231,
+  "segments": 37196,
+  "valid_segments": 0.9846220023658457,
+  "valid_time": 0.9863995309273724,
+  "invalid_games": 112,
+  "unresolved_events": 78,
+  "unresolved": [
+    [
+      "SUB: Butler FOR Jaquez Jr.",
+      13
+    ],
+    [
+      "SUB: Jemison FOR Missi",
+      10
+    ],
+    [
+      "SUB: Butler FOR Rozier",
+      6
+    ],
+    [
+      "SUB: Butler FOR Herro",
+      6
+    ],
+    [
+      "SUB: Butler FOR Burks",
+      5
+    ],
+    [
+      "SUB: Butler FOR Adebayo",
+      5
+    ],
+    [
+      "SUB: Butler FOR Highsmith",
+      4
+    ],
+    [
+      "SUB: Butler FOR Jovi\u0107",
+      3
+    ],
+    [
+      "SUB: Jemison FOR Murphy III",
+      3
+    ],
+    [
+      "SUB: Jemison FOR Ingram",
+      2
+    ],
+    [
+      "SUB: Jemison FOR Robinson-Earl",
+      2
+    ],
+    [
+      "SUB: Jemison FOR Green",
+      2
+    ],
+    [
+      "SUB: Jemison FOR Theis",
+      2
+    ],
+    [
+      "SUB: Butler FOR Larsson",
+      2
+    ],
+    [
+      "SUB: Butler FOR Robinson",
+      2
+    ],
+    [
+      "SUB: Butler FOR Post",
+      2
+    ],
+    [
+      "SUB: Butler FOR Payton II",
+      2
+    ],
+    [
+      "SUB: Jemison FOR Williamson",
+      1
+    ],
+    [
+      "SUB: Jemison FOR Nowell",
+      1
+    ],
+    [
+      "SUB: Butler FOR Richardson",
+      1
+    ],
+    [
+      "SUB: Jemison FOR Payton",
+      1
+    ],
+    [
+      "SUB: Butler FOR Curry",
+      1
+    ],
+    [
+      "SUB: Butler FOR Santos",
+      1
+    ],
+    [
+      "SUB: Butler FOR Looney",
+      1
+    ]
+  ]
+}

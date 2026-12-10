@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1189,
+  "valid_time": 0.9965068993083313,
+  "valid_segments": 0.9962406015037594,
+  "invalid_games": 28,
+  "errors": {
+    "1610612737:ambiguous_period": 18,
+    "1610612741:ambiguous_period": 17,
+    "1610612759:ambiguous_period": 9,
+    "1610612760:inconsistent_period:event=451:Barry OFF.Foul (P4)": 9,
+    "1610612754:ambiguous_period": 7,
+    "1610612765:ambiguous_period": 7,
+    "1610612737:inconsistent_period:event=332:Abdur-Rahim REBOUND (Off:3 Def:6)": 6,
+    "1610612750:ambiguous_period": 6,
+    "1610612757:ambiguous_period": 6,
+    "1610612751:ambiguous_period": 5,
+    "1610612741:inconsistent_period:event=512:Hoiberg STEAL (2 STL)": 5,
+    "1610612763:ambiguous_period": 4,
+    "1610612758:ambiguous_period": 4,
+    "1610612745:ambiguous_period": 4,
+    "1610612746:ambiguous_period": 4
+  },
+  "seconds": 16.5
+}

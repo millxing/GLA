@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "player_game_rows": 31413,
+    "mean_absolute_seconds_error": 40.9159901951421,
+    "zero_box_minutes_positive_time": [
+      {
+        "game_id": "0021400010",
+        "player_name": "Nazr Mohammed",
+        "seconds": 720.0
+      },
+      {
+        "game_id": "0021400118",
+        "player_name": "Ryan Hollins",
+        "seconds": 0.3000000000001819
+      },
+      {
+        "game_id": "0021400257",
+        "player_name": "Nazr Mohammed",
+        "seconds": 600.0
+      },
+      {
+        "game_id": "0021400375",
+        "player_name": "Tony Parker",
+        "seconds": 300.0
+      },
+      {
+        "game_id": "0021400521",
+        "player_name": "Joel Anthony",
+        "seconds": 0.09999999999990905
+      },
+      {
+        "game_id": "0021400633",
+        "player_name": "Drew Gooden",
+        "seconds": 300.0
+      },
+      {
+        "game_id": "0021400679",
+        "player_name": "Leandro Barbosa",
+        "seconds": 300.0
+      },
+      {
+        "game_id": "0021400883",
+        "player_name": "Mike Miller",
+        "seconds": 300.0
+      },
+      {
+        "game_id": "0021400916",
+        "player_name": "Earl Barron",
+        "seconds": 300.0
+      },
+      {
+        "game_id": "0021400947",
+        "player_name": "Ryan Anderson",
+        "seconds": 720.0
+      },
+      {
+        "game_id": "0021400984",
+        "player_name": "Randy Foye",
+        "seconds": 300.0
+      },
+      {
+        "game_id": "0021401151",
+        "player_name": "Thomas Robinson",
+        "seconds": 111.0
+      }
+    ]
+  },
+  "repaired": {
+    "player_game_rows": 31413,
+    "mean_absolute_seconds_error": 0.8163117180785007,
+    "zero_box_minutes_positive_time": [
+      {
+        "game_id": "0021400118",
+        "player_name": "Ryan Hollins",
+        "seconds": 0.3000000000001819
+      },
+      {
+        "game_id": "0021400521",
+        "player_name": "Joel Anthony",
+        "seconds": 0.09999999999990905
+      }
+    ]
+  }
+}

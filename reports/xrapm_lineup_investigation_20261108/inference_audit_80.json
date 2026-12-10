@@ -1,0 +1,35 @@
+{
+  "stats": {
+    "solved": 648,
+    "ambiguous": 2,
+    "no_solution": 8
+  },
+  "examples": [
+    {
+      "game_id": "0021400004",
+      "period": 5,
+      "team_id": 1610612749,
+      "solutions": 8,
+      "chosen": [
+        101141,
+        202336,
+        202688,
+        203114,
+        203953
+      ]
+    },
+    {
+      "game_id": "0021400010",
+      "period": 1,
+      "team_id": 1610612741,
+      "solutions": 6,
+      "chosen": [
+        1737,
+        2200,
+        2550,
+        201149,
+        201565
+      ]
+    }
+  ]
+}

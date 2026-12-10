@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "f894c7536d88bdddb80be452cb1ec0a0526313da8261381e22cee72b8d0ffdd7",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "3e6d9df6a60c143b5e644ba6ad29f91f7eae45ba74332ffa029e10d66270aa7f",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1231,
+  "valid_time": 0.9963199097612715,
+  "valid_segments": 0.9970169628637157,
+  "invalid_games": 27,
+  "errors": {
+    "1610612753:ambiguous_period": 12,
+    "1610612738:ambiguous_period": 12,
+    "1610612745:inconsistent_period:event=797:SUB out: S. Adams": 9,
+    "1610612749:inconsistent_period:event=305:G. Trent Jr. shooting personal FOUL (1 PF) (Barnes 1 FT)": 8,
+    "1610612750:ambiguous_period": 7,
+    "1610612742:ambiguous_period": 7,
+    "1610612752:inconsistent_period:event=218:Jump Ball K. Towns vs. P. Reed: Tip to L. Shamet": 7,
+    "1610612756:ambiguous_period": 6,
+    "1610612763:inconsistent_period:event=347:J. Small personal FOUL (1 PF)": 6,
+    "1610612748:inconsistent_period:event=688:Goldin REBOUND (Off:0 Def:1)": 5,
+    "1610612738:inconsistent_period:event=227:H. Gonz\u00e1lez REBOUND (Off:0 Def:2)": 5,
+    "1610612763:inconsistent_period:event=157:T. Jerome step out-of-bounds TURNOVER (2 TO)": 5,
+    "1610612756:inconsistent_period:event=193:R. Fleming REBOUND (Off:0 Def:1)": 5,
+    "1610612748:inconsistent_period:event=113:K. Johnson Free Throw 1 of 2 (1 PTS)": 4,
+    "1610612738:inconsistent_period:event=560:J. Walsh REBOUND (Off:2 Def:4)": 4
+  },
+  "seconds": 20.9
+}

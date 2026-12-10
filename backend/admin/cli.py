@@ -3712,6 +3712,146 @@ Output:
     p_player_shots.add_argument("--output-root", default=None, help="Optional root directory for output parquet files")
     p_player_shots.add_argument("--overwrite", action="store_true", help="Overwrite existing output files")
 
+    p_xrapm_base = sub.add_parser(
+        "build-xrapm-base",
+        help="Build canonical xRAPM intermediate tables from NBA_Data inputs",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  python admin/cli.py build-xrapm-base --season 2025-26 --phase regular --stage canonical
+  python admin/cli.py build-xrapm-base --season 2025-26 --phase regular --stage all --max-games 10 --overwrite
+
+Writes under:
+  <repo-dir>/models/xrapm/intermediate/
+""",
+    )
+    p_xrapm_base.add_argument("--season", required=True, help="Season like 2025-26")
+    p_xrapm_base.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_base.add_argument("--stage", choices=["canonical", "lineups", "possessions", "stints", "all"], default="all")
+    p_xrapm_base.add_argument("--pbp-source", choices=["auto", "nbastatsv3", "api_pbpv3"], default="auto")
+    p_xrapm_base.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_base.add_argument("--max-games", type=int, default=None, help="Optional max games for smoke runs")
+    p_xrapm_base.add_argument("--overwrite", action="store_true", help="Overwrite existing xRAPM outputs")
+
+    p_xrapm_range = sub.add_parser(
+        "build-xrapm-range",
+        help="Build xRAPM intermediates for a season range",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Example:
+  python admin/cli.py build-xrapm-range --start-season 2000-01 --end-season 2025-26 --phase regular --stage all --overwrite
+""",
+    )
+    p_xrapm_range.add_argument("--start-season", required=True, help="First season like 2000-01")
+    p_xrapm_range.add_argument("--end-season", required=True, help="Last season like 2025-26")
+    p_xrapm_range.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_range.add_argument("--stage", choices=["canonical", "lineups", "possessions", "stints", "all"], default="all")
+    p_xrapm_range.add_argument("--pbp-source", choices=["auto", "nbastatsv3", "api_pbpv3"], default="auto")
+    p_xrapm_range.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_range.add_argument("--max-games", type=int, default=None, help="Optional max games per season for smoke runs")
+    p_xrapm_range.add_argument("--overwrite", action="store_true", help="Overwrite existing xRAPM outputs")
+
+    p_xrapm_train = sub.add_parser(
+        "train-xrapm",
+        help="Train a season xRAPM artifact from built stint intermediates",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Example:
+  python admin/cli.py train-xrapm --target-season 2025-26 --phase regular --overwrite
+""",
+    )
+    p_xrapm_train.add_argument("--target-season", required=True, help="Season like 2025-26")
+    p_xrapm_train.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_train.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_train.add_argument("--lambda-value", type=float, default=10000.0, help="Base ridge penalty")
+    p_xrapm_train.add_argument("--overwrite", action="store_true", help="Overwrite existing xRAPM model artifact")
+
+    p_xrapm_train_range = sub.add_parser(
+        "train-xrapm-range",
+        help="Train xRAPM artifacts for a season range",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Example:
+  python admin/cli.py train-xrapm-range --start-season 2001-02 --end-season 2025-26 --phase regular --overwrite
+""",
+    )
+    p_xrapm_train_range.add_argument("--start-season", required=True, help="First target season like 2001-02")
+    p_xrapm_train_range.add_argument("--end-season", required=True, help="Last target season like 2025-26")
+    p_xrapm_train_range.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_train_range.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_train_range.add_argument("--lambda-value", type=float, default=10000.0, help="Base ridge penalty")
+    p_xrapm_train_range.add_argument("--overwrite", action="store_true", help="Overwrite existing xRAPM model artifacts")
+
+    p_xrapm_validate = sub.add_parser(
+        "validate-xrapm",
+        help="Build the xRAPM validation/model-selection report",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Example:
+  python admin/cli.py validate-xrapm --start-season 2011-12 --end-season 2025-26 --overwrite
+""",
+    )
+    p_xrapm_validate.add_argument("--start-season", required=True, help="First validation season like 2011-12")
+    p_xrapm_validate.add_argument("--end-season", required=True, help="Last validation season like 2025-26")
+    p_xrapm_validate.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_validate.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_validate.add_argument("--lambda-value", type=float, default=10000.0, help="Base ridge penalty")
+    p_xrapm_validate.add_argument("--overwrite", action="store_true", help="Overwrite validation reports")
+
+    p_xrapm_rolling = sub.add_parser(
+        "build-rolling-xrapm",
+        help="Build rolling/as-of xRAPM player snapshots using only prior games",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  python admin/cli.py build-rolling-xrapm --target-season 2025-26 --as-of-date 2026-01-15 --overwrite
+  python admin/cli.py build-rolling-xrapm --target-season 2025-26 --snapshot-frequency weekly --overwrite
+""",
+    )
+    p_xrapm_rolling.add_argument("--target-season", required=True, help="Season like 2025-26")
+    p_xrapm_rolling.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_rolling.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_rolling.add_argument("--as-of-date", default="", help="Single as-of date snapshot, like 2026-01-15")
+    p_xrapm_rolling.add_argument(
+        "--snapshot-frequency",
+        choices=["weekly", "game-days", "month-start"],
+        default="weekly",
+        help="Snapshot cadence when --as-of-date is not supplied",
+    )
+    p_xrapm_rolling.add_argument("--max-snapshots", type=int, default=None, help="Optional cap for smoke runs")
+    p_xrapm_rolling.add_argument("--lambda-value", type=float, default=10000.0, help="Base ridge penalty")
+    p_xrapm_rolling.add_argument("--overwrite", action="store_true", help="Overwrite existing rolling snapshot rows")
+
+    p_xrapm_game_pred = sub.add_parser(
+        "predict-rolling-xrapm-games",
+        help="Predict game margins from rolling/as-of xRAPM snapshots and prior team minutes",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Example:
+  python admin/cli.py predict-rolling-xrapm-games --target-season 2025-26 --min-prior-team-games 3 --overwrite
+""",
+    )
+    p_xrapm_game_pred.add_argument("--target-season", required=True, help="Season like 2025-26")
+    p_xrapm_game_pred.add_argument("--phase", choices=["regular", "playoffs"], default="regular")
+    p_xrapm_game_pred.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_game_pred.add_argument("--min-prior-team-games", type=int, default=3, help="Minimum prior current-season games for both teams")
+    p_xrapm_game_pred.add_argument("--home-court-points", type=float, default=0.0, help="Optional fixed home-court adjustment in points")
+    p_xrapm_game_pred.add_argument("--overwrite", action="store_true", help="Overwrite existing game prediction file")
+
+    p_xrapm_export = sub.add_parser(
+        "export-xrapm",
+        help="Export xRAPM player-season rows from a trained artifact",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Example:
+  python admin/cli.py export-xrapm --season 2025-26 --as-of-date 2026-02-07 --overwrite
+""",
+    )
+    p_xrapm_export.add_argument("--season", required=True, help="Season like 2025-26")
+    p_xrapm_export.add_argument("--as-of-date", default="", help="Optional as-of date label")
+    p_xrapm_export.add_argument("--output-root", default=None, help="Optional xRAPM output root")
+    p_xrapm_export.add_argument("--overwrite", action="store_true", help="Overwrite existing rows for this season/as-of date")
+
     p_pack_states = sub.add_parser(
         "pack-pbp-game-states",
         help="Pack per-game game-state JSON files into one parquet per season/phase",
@@ -4069,6 +4209,112 @@ def main(argv: Optional[list[str]] = None) -> int:
             phase=args.phase,
             pbp_source=args.pbp_source,
             output_root=args.output_root,
+            overwrite=args.overwrite,
+        )
+
+    if args.command == "build-xrapm-base":
+        from admin.xrapm import build_xrapm_base
+
+        return build_xrapm_base(
+            season=args.season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            stage=args.stage,
+            pbp_source=args.pbp_source,
+            output_root=args.output_root,
+            overwrite=args.overwrite,
+            max_games=args.max_games,
+        )
+
+    if args.command == "build-xrapm-range":
+        from admin.xrapm import build_xrapm_range
+
+        return build_xrapm_range(
+            start_season=args.start_season,
+            end_season=args.end_season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            stage=args.stage,
+            pbp_source=args.pbp_source,
+            output_root=args.output_root,
+            overwrite=args.overwrite,
+            max_games=args.max_games,
+        )
+
+    if args.command == "train-xrapm":
+        from admin.xrapm import train_xrapm
+
+        return train_xrapm(
+            target_season=args.target_season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            output_root=args.output_root,
+            lambda_value=args.lambda_value,
+            overwrite=args.overwrite,
+        )
+
+    if args.command == "train-xrapm-range":
+        from admin.xrapm import train_xrapm_range
+
+        return train_xrapm_range(
+            start_season=args.start_season,
+            end_season=args.end_season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            output_root=args.output_root,
+            lambda_value=args.lambda_value,
+            overwrite=args.overwrite,
+        )
+
+    if args.command == "validate-xrapm":
+        from admin.xrapm import validate_xrapm
+
+        return validate_xrapm(
+            start_season=args.start_season,
+            end_season=args.end_season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            output_root=args.output_root,
+            lambda_value=args.lambda_value,
+            overwrite=args.overwrite,
+        )
+
+    if args.command == "build-rolling-xrapm":
+        from admin.xrapm import build_rolling_xrapm
+
+        return build_rolling_xrapm(
+            target_season=args.target_season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            output_root=args.output_root,
+            as_of_date=args.as_of_date,
+            snapshot_frequency=args.snapshot_frequency,
+            max_snapshots=args.max_snapshots,
+            lambda_value=args.lambda_value,
+            overwrite=args.overwrite,
+        )
+
+    if args.command == "predict-rolling-xrapm-games":
+        from admin.xrapm import predict_rolling_xrapm_games
+
+        return predict_rolling_xrapm_games(
+            target_season=args.target_season,
+            repo_dir=repo_dir,
+            phase=args.phase,
+            output_root=args.output_root,
+            min_prior_team_games=args.min_prior_team_games,
+            home_court_points=args.home_court_points,
+            overwrite=args.overwrite,
+        )
+
+    if args.command == "export-xrapm":
+        from admin.xrapm import export_xrapm
+
+        return export_xrapm(
+            season=args.season,
+            repo_dir=repo_dir,
+            output_root=args.output_root,
+            as_of_date=args.as_of_date,
             overwrite=args.overwrite,
         )
 

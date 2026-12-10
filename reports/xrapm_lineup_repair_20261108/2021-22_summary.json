@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1230,
+  "valid_time": 0.9974887578947369,
+  "valid_segments": 0.9981882098431585,
+  "invalid_games": 25,
+  "errors": {
+    "1610612755:ambiguous_period": 8,
+    "1610612738:ambiguous_period": 7,
+    "1610612760:ambiguous_period": 6,
+    "1610612756:inconsistent_period:event=239:Bridges REBOUND (Off:0 Def:3)": 5,
+    "1610612737:inconsistent_period:event=117:Okongwu REBOUND (Off:0 Def:1)": 4,
+    "1610612760:inconsistent_period:event=733:Giddey REBOUND (Off:5 Def:7)": 4,
+    "1610612737:inconsistent_period:event=121:Dieng REBOUND (Off:0 Def:1)": 4,
+    "1610612737:inconsistent_period:event=547:SUB: Huerter FOR Williams": 4,
+    "1610612762:ambiguous_period": 4,
+    "1610612743:ambiguous_period": 3,
+    "1610612759:ambiguous_period": 3,
+    "1610612742:ambiguous_period": 3,
+    "1610612741:ambiguous_period": 3,
+    "1610612761:ambiguous_period": 2,
+    "1610612766:ambiguous_period": 2
+  },
+  "seconds": 19.8
+}

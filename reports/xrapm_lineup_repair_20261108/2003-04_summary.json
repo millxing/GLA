@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1189,
+  "valid_time": 0.9946065382674809,
+  "valid_segments": 0.99474507720013,
+  "invalid_games": 34,
+  "errors": {
+    "1610612760:ambiguous_period": 12,
+    "1610612749:ambiguous_period": 11,
+    "1610612741:ambiguous_period": 11,
+    "1610612754:ambiguous_period": 10,
+    "1610612763:ambiguous_period": 9,
+    "1610612737:ambiguous_period": 9,
+    "1610612748:ambiguous_period; 1610612742:ambiguous_period": 8,
+    "1610612747:ambiguous_period": 8,
+    "1610612757:inconsistent_period:event=177:MISS Randolph  Layup": 8,
+    "1610612748:ambiguous_period": 8,
+    "1610612739:ambiguous_period": 8,
+    "1610612761:inconsistent_period:event=380:Bosh REBOUND (Off:0 Def:8)": 7,
+    "1610612738:inconsistent_period:event=208:SUB: Pierce FOR Welsch": 7,
+    "1610612745:inconsistent_period:event=132:Mobley 21' Jump Shot (4 PTS) (Piatkowski 1 AST)": 7,
+    "1610612750:ambiguous_period": 6
+  },
+  "seconds": 16.3
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "season": "2000-01",
+    "games": 1189,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2001-02",
+    "games": 1189,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2002-03",
+    "games": 1189,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2003-04",
+    "games": 1189,
+    "exact_match_share": 0.9991589571068125,
+    "margin_correlation": 0.9999738988707618,
+    "mismatches": [
+      {
+        "game_id": "0020300778",
+        "home": 120,
+        "away": 101,
+        "official_home": 120,
+        "official_away": 98
+      }
+    ]
+  },
+  {
+    "season": "2004-05",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2005-06",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2006-07",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2007-08",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2008-09",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2009-10",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2010-11",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2011-12",
+    "games": 990,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2012-13",
+    "games": 1229,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2013-14",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2014-15",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2015-16",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2016-17",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2017-18",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2018-19",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2019-20",
+    "games": 1059,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2020-21",
+    "games": 1080,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2021-22",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 0.9999999999999999,
+    "mismatches": []
+  },
+  {
+    "season": "2022-23",
+    "games": 1230,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2023-24",
+    "games": 1231,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2024-25",
+    "games": 1231,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatches": []
+  },
+  {
+    "season": "2025-26",
+    "games": 1231,
+    "exact_match_share": 0.9991876523151909,
+    "margin_correlation": 0.9999984975440227,
+    "mismatches": [
+      {
+        "game_id": "0022500029",
+        "home": 114,
+        "away": 148,
+        "official_home": 115,
+        "official_away": 148
+      }
+    ]
+  }
+]

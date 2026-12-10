@@ -1,0 +1,170 @@
+{
+  "baseline": {
+    "games": 1230,
+    "segments": 37282,
+    "valid_segments": 0.8952845877367094,
+    "valid_time": 0.9119731942575147,
+    "invalid_games": 452,
+    "unresolved_events": 1112,
+    "unresolved": [
+      [
+        "SUB: Nene FOR Capela",
+        122
+      ],
+      [
+        "SUB: Mbah a Moute FOR Crawford",
+        69
+      ],
+      [
+        "SUB: Kanter FOR Sabonis",
+        65
+      ],
+      [
+        "SUB: Kanter FOR Adams",
+        57
+      ],
+      [
+        "SUB: Nene FOR Harrell",
+        36
+      ],
+      [
+        "SUB: Marc Morris FOR Harris",
+        28
+      ],
+      [
+        "SUB: Marc Morris FOR Leuer",
+        28
+      ],
+      [
+        "SUB: Butler FOR Valentine",
+        23
+      ],
+      [
+        "SUB: Marc Morris FOR Johnson",
+        22
+      ],
+      [
+        "SUB: Mark Morris FOR Smith",
+        22
+      ],
+      [
+        "SUB: Mbah a Moute FOR Redick",
+        20
+      ],
+      [
+        "SUB: Mbah a Moute FOR Rivers",
+        19
+      ],
+      [
+        "SUB: Nene FOR Beverley",
+        18
+      ],
+      [
+        "SUB: Butler FOR Grant",
+        16
+      ],
+      [
+        "SUB: Butler FOR Wade",
+        15
+      ],
+      [
+        "SUB: Butler FOR Mirotic",
+        15
+      ],
+      [
+        "SUB: Mbah a Moute FOR Felton",
+        15
+      ],
+      [
+        "SUB: Mbah a Moute FOR W. Johnson",
+        15
+      ],
+      [
+        "SUB: Butler FOR McDermott",
+        14
+      ],
+      [
+        "SUB: Bullock FOR Caldwell-Pope",
+        14
+      ],
+      [
+        "SUB: Dero. Williams FOR James",
+        14
+      ],
+      [
+        "SUB: Mark Morris FOR Oubre Jr.",
+        13
+      ],
+      [
+        "SUB: Mark Morris FOR Porter Jr.",
+        13
+      ],
+      [
+        "SUB: Mark Morris FOR Mahinmi",
+        12
+      ],
+      [
+        "SUB: Kanter FOR Gibson",
+        12
+      ],
+      [
+        "SUB: Kanter FOR Lauvergne",
+        11
+      ],
+      [
+        "SUB: Mbah a Moute FOR Bass",
+        11
+      ],
+      [
+        "SUB: Baldwin FOR Harrison",
+        11
+      ],
+      [
+        "SUB: Mbah a Moute FOR Speights",
+        10
+      ],
+      [
+        "SUB: Mark Morris FOR Gortat",
+        10
+      ]
+    ]
+  },
+  "candidate": {
+    "games": 1230,
+    "segments": 37282,
+    "valid_segments": 0.9931870607800011,
+    "valid_time": 0.9944366027366531,
+    "invalid_games": 78,
+    "unresolved_events": 33,
+    "unresolved": [
+      [
+        "SUB: McClellan FOR Mark Morris",
+        9
+      ],
+      [
+        "SUB: McClellan FOR Beal",
+        9
+      ],
+      [
+        "SUB: McClellan FOR Porter Jr.",
+        6
+      ],
+      [
+        "SUB: McClellan FOR Gortat",
+        3
+      ],
+      [
+        "SUB: McClellan FOR Wall",
+        3
+      ],
+      [
+        "SUB: McClellan FOR Oubre Jr.",
+        2
+      ],
+      [
+        "SUB: McClellan FOR Thornton",
+        1
+      ]
+    ]
+  }
+}

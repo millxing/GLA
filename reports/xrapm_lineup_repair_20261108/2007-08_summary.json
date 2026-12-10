@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1230,
+  "valid_time": 0.9969197104864501,
+  "valid_segments": 0.9971023462555562,
+  "invalid_games": 24,
+  "errors": {
+    "1610612739:ambiguous_period": 14,
+    "1610612755:ambiguous_period": 8,
+    "1610612752:ambiguous_period": 7,
+    "1610612737:ambiguous_period": 7,
+    "1610612764:ambiguous_period": 7,
+    "1610612749:ambiguous_period": 6,
+    "1610612738:inconsistent_period:event=212:Perkins REBOUND (Off:1 Def:2)": 6,
+    "1610612745:ambiguous_period": 6,
+    "1610612759:ambiguous_period": 5,
+    "1610612763:ambiguous_period": 5,
+    "1610612757:ambiguous_period": 5,
+    "1610612747:ambiguous_period; 1610612742:ambiguous_period": 4,
+    "1610612744:ambiguous_period": 4,
+    "1610612766:ambiguous_period; 1610612765:ambiguous_period": 4,
+    "1610612766:inconsistent_period:event=293:Mohammed Lane Violation Turnover (P1.T11)": 4
+  },
+  "seconds": 17.4
+}

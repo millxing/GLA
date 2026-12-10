@@ -1,0 +1,528 @@
+actionNumber,clock,period,teamId,teamTricode,personId,playerName,playerNameI,xLegacy,yLegacy,shotDistance,shotResult,isFieldGoal,scoreHome,scoreAway,pointsTotal,location,description,actionType,subType,videoAvailable,shotValue,actionId,gameId,_game_id_norm,action_type_norm,sub_type_norm,game_id
+0,PT12M00.00S,1,0,,0,,,0,0,0,,0,0.0,0.0,0,,Start of 1st Period (7:11 PM EST),period,start,0,0,1,20500001,0020500001,period,start,0020500001
+1,PT12M00.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Jump Ball Hunter vs. Bogut: Tip to Iverson,Jump Ball,,0,0,2,20500001,0020500001,jump ball,,0020500001
+2,PT11M46.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,2.0,0.0,2,h,Webber  Layup (2 PTS) (Iverson 1 AST),Made Shot,Layup Shot,0,0,3,20500001,0020500001,made shot,layup shot,0020500001
+3,PT11M31.00S,1,1610612749,MIL,2072,Redd,M. Redd,-143,61,16,Made,1,2.0,2.0,4,v,Redd 16' Running Jump Shot (2 PTS),Made Shot,Running Jump Shot,0,0,4,20500001,0020500001,made shot,running jump shot,0020500001
+4,PT11M16.00S,1,1610612755,PHI,947,Iverson,A. Iverson,-156,-34,16,Made,1,4.0,2.0,6,h,Iverson 16' Jump Shot (2 PTS) (Webber 1 AST),Made Shot,Jump Shot,0,0,5,20500001,0020500001,made shot,jump shot,0020500001
+5,PT11M16.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford S.FOUL (P1.T1),Foul,Shooting,0,0,6,20500001,0020500001,foul,shooting,0020500001
+6,PT11M16.00S,1,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,5.0,2.0,7,h,Iverson Free Throw 1 of 1 (3 PTS),Free Throw,Free Throw 1 of 1,0,0,7,20500001,0020500001,free throw,free throw 1 of 1,0020500001
+7,PT11M00.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,135,5,14,Missed,1,0.0,0.0,0,v,MISS Simmons 14' Jump Shot,Missed Shot,Jump Shot,0,0,8,20500001,0020500001,missed shot,jump shot,0020500001
+8,PT10M59.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,9,20500001,0020500001,rebound,unknown,0020500001
+9,PT10M46.00S,1,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut S.FOUL (P1.T2),Foul,Shooting,0,0,10,20500001,0020500001,foul,shooting,0020500001
+10,PT10M46.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,6.0,2.0,8,h,Hunter Free Throw 1 of 2 (1 PTS),Free Throw,Free Throw 1 of 2,0,0,11,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+11,PT10M46.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,7.0,2.0,9,h,Hunter Free Throw 2 of 2 (2 PTS),Free Throw,Free Throw 2 of 2,0,0,12,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+12,PT10M39.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford Lost Ball Turnover (P1.T1),Turnover,Lost Ball,0,0,13,20500001,0020500001,turnover,lost ball,0020500001
+12,PT10M39.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber STEAL (1 STL),,,0,0,14,20500001,0020500001,,,0020500001
+13,PT10M36.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,9.0,2.0,11,h,Webber  Slam Dunk (4 PTS),Made Shot,Slam Dunk Shot,0,0,15,20500001,0020500001,made shot,slam dunk shot,0020500001
+14,PT10M19.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons Bad Pass Turnover (P1.T2),Turnover,Bad Pass,0,0,16,20500001,0020500001,turnover,bad pass,0020500001
+14,PT10M19.00S,1,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson STEAL (1 STL),,,0,0,17,20500001,0020500001,,,0020500001
+15,PT10M15.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber Bad Pass Turnover (P1.T1),Turnover,Bad Pass,0,0,18,20500001,0020500001,turnover,bad pass,0020500001
+16,PT09M59.00S,1,1610612749,MIL,2072,Redd,M. Redd,223,-16,0,Made,1,9.0,5.0,14,v,Redd  3PT Jump Shot (5 PTS) (Ford 1 AST),Made Shot,Jump Shot,0,0,19,20500001,0020500001,made shot,jump shot,0020500001
+17,PT09M38.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,Made,1,11.0,5.0,16,h,Hunter  Dunk (4 PTS) (Korver 1 AST),Made Shot,Dunk Shot,0,0,20,20500001,0020500001,made shot,dunk shot,0020500001
+18,PT09M15.00S,1,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd Bad Pass Turnover (P1.T3),Turnover,Bad Pass,0,0,21,20500001,0020500001,turnover,bad pass,0020500001
+18,PT09M15.00S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala STEAL (1 STL),,,0,0,22,20500001,0020500001,,,0020500001
+19,PT09M06.00S,1,1610612755,PHI,947,Iverson,A. Iverson,74,40,8,Missed,1,0.0,0.0,0,h,MISS Iverson 8' Jump Shot,Missed Shot,Jump Shot,0,0,23,20500001,0020500001,missed shot,jump shot,0020500001
+20,PT09M05.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,24,20500001,0020500001,rebound,unknown,0020500001
+21,PT08M48.00S,1,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,Made,1,11.0,7.0,18,v,Magloire  Layup (2 PTS) (Bogut 1 AST),Made Shot,Layup Shot,0,0,25,20500001,0020500001,made shot,layup shot,0020500001
+22,PT08M28.00S,1,1610612755,PHI,947,Iverson,A. Iverson,169,-18,17,Missed,1,0.0,0.0,0,h,MISS Iverson 17' Jump Shot,Missed Shot,Jump Shot,0,0,26,20500001,0020500001,missed shot,jump shot,0020500001
+23,PT08M27.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,13.0,7.0,20,h,Webber  Tip Shot (6 PTS),Made Shot,Tip Shot,0,0,28,20500001,0020500001,made shot,tip shot,0020500001
+24,PT08M27.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,27,20500001,0020500001,rebound,unknown,0020500001
+25,PT08M21.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,Made,1,13.0,9.0,22,v,Ford  Layup (2 PTS),Made Shot,Layup Shot,0,0,29,20500001,0020500001,made shot,layup shot,0020500001
+26,PT08M04.00S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,Made,1,15.0,9.0,24,h,Iguodala  Slam Dunk (2 PTS) (Iverson 2 AST),Made Shot,Slam Dunk Shot,0,0,30,20500001,0020500001,made shot,slam dunk shot,0020500001
+27,PT07M47.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,11,219,22,Made,1,15.0,11.0,26,v,Simmons 22' Jump Shot (2 PTS) (Ford 2 AST),Made Shot,Jump Shot,0,0,31,20500001,0020500001,made shot,jump shot,0020500001
+28,PT07M27.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,Made,1,17.0,11.0,28,h,Hunter  Dunk (6 PTS) (Korver 2 AST),Made Shot,Dunk Shot,0,0,32,20500001,0020500001,made shot,dunk shot,0020500001
+29,PT07M04.00S,1,1610612749,MIL,2072,Redd,M. Redd,-89,84,12,Missed,1,0.0,0.0,0,v,MISS Redd 12' Jump Shot,Missed Shot,Jump Shot,0,0,33,20500001,0020500001,missed shot,jump shot,0020500001
+30,PT07M02.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,34,20500001,0020500001,rebound,unknown,0020500001
+31,PT06M56.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,Made,1,19.0,11.0,30,h,Hunter  Layup (8 PTS) (Iverson 3 AST),Made Shot,Layup Shot,0,0,35,20500001,0020500001,made shot,layup shot,0020500001
+32,PT06M47.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter P.FOUL (P1.T1),Foul,Personal,0,0,36,20500001,0020500001,foul,personal,0020500001
+33,PT06M36.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,-176,76,19,Made,1,19.0,13.0,32,v,Simmons 19' Jump Shot (4 PTS) (Ford 3 AST),Made Shot,Jump Shot,0,0,37,20500001,0020500001,made shot,jump shot,0020500001
+34,PT06M15.00S,1,1610612755,PHI,947,Iverson,A. Iverson,-97,12,10,Missed,1,0.0,0.0,0,h,MISS Iverson 10' Jump Shot,Missed Shot,Jump Shot,0,0,38,20500001,0020500001,missed shot,jump shot,0020500001
+35,PT06M13.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,39,20500001,0020500001,rebound,unknown,0020500001
+36,PT06M05.00S,1,1610612749,MIL,2072,Redd,M. Redd,-66,64,9,Missed,1,0.0,0.0,0,v,MISS Redd 9' Jump Shot,Missed Shot,Jump Shot,0,0,40,20500001,0020500001,missed shot,jump shot,0020500001
+36,PT06M05.00S,1,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver BLOCK (1 BLK),,,0,0,41,20500001,0020500001,,,0020500001
+37,PT06M00.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,42,20500001,0020500001,rebound,unknown,0020500001
+38,PT05M56.00S,1,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Made,1,19.0,15.0,34,v,Bogut  Dunk (2 PTS) (Ford 4 AST),Made Shot,Dunk Shot,0,0,43,20500001,0020500001,made shot,dunk shot,0020500001
+39,PT05M53.00S,1,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,SUB: Thomas FOR Hunter,Substitution,,0,0,44,20500001,0020500001,substitution,,0020500001
+40,PT05M48.00S,1,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,Made,1,21.0,15.0,36,h,Iverson  Driving Layup (5 PTS),Made Shot,Driving Layup Shot,0,0,46,20500001,0020500001,made shot,driving layup shot,0020500001
+41,PT05M43.00S,1,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson P.FOUL (P1.T2),Foul,Personal,0,0,47,20500001,0020500001,foul,personal,0020500001
+42,PT05M39.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford OFF.Foul (P2),Foul,Offensive,0,0,48,20500001,0020500001,foul,offensive,0020500001
+43,PT05M39.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford Foul Turnover (P2.T4),Turnover,Foul,0,0,49,20500001,0020500001,turnover,foul,0020500001
+44,PT05M16.00S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,235,-1,24,Missed,1,0.0,0.0,0,h,MISS Iguodala 24' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,50,20500001,0020500001,missed shot,jump shot,0020500001
+45,PT05M15.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:2),Rebound,Unknown,0,0,51,20500001,0020500001,rebound,unknown,0020500001
+46,PT05M12.00S,1,1610612755,PHI,2594,Korver,K. Korver,82,247,26,Made,1,24.0,15.0,39,h,Korver 26' 3PT Jump Shot (3 PTS) (Webber 2 AST),Made Shot,Jump Shot,0,0,52,20500001,0020500001,made shot,jump shot,0020500001
+47,PT05M02.00S,1,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire OFF.Foul (P1),Foul,Offensive,0,0,53,20500001,0020500001,foul,offensive,0020500001
+48,PT05M02.00S,1,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire Foul Turnover (P1.T5),Turnover,Foul,0,0,54,20500001,0020500001,turnover,foul,0020500001
+49,PT05M02.00S,1,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,SUB: Williams FOR Ford,Substitution,,0,0,55,20500001,0020500001,substitution,,0020500001
+50,PT04M48.00S,1,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,Williams P.FOUL (P1.T3),Foul,Personal,0,0,56,20500001,0020500001,foul,personal,0020500001
+51,PT04M48.00S,1,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,SUB: Gadzuric FOR Magloire,Substitution,,0,0,57,20500001,0020500001,substitution,,0020500001
+52,PT04M40.00S,1,1610612755,PHI,2839,Thomas,J. Thomas,10,15,2,Missed,1,0.0,0.0,0,h,MISS Thomas 2' Layup,Missed Shot,Layup Shot,0,0,58,20500001,0020500001,missed shot,layup shot,0020500001
+53,PT04M38.00S,1,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,59,20500001,0020500001,rebound,unknown,0020500001
+54,PT04M34.00S,1,1610612749,MIL,2590,Williams,M. Williams,0,0,0,Missed,1,0.0,0.0,0,v,MISS Williams  Layup,Missed Shot,Layup Shot,0,0,60,20500001,0020500001,missed shot,layup shot,0020500001
+55,PT04M33.00S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,61,20500001,0020500001,rebound,unknown,0020500001
+56,PT04M25.00S,1,1610612755,PHI,2594,Korver,K. Korver,195,184,27,Missed,1,0.0,0.0,0,h,MISS Korver 27' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,62,20500001,0020500001,missed shot,jump shot,0020500001
+57,PT04M24.00S,1,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,63,20500001,0020500001,rebound,unknown,0020500001
+58,PT04M17.00S,1,1610612749,MIL,2072,Redd,M. Redd,177,178,25,Missed,1,0.0,0.0,0,v,MISS Redd 25' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,64,20500001,0020500001,missed shot,jump shot,0020500001
+59,PT04M15.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:3),Rebound,Unknown,0,0,65,20500001,0020500001,rebound,unknown,0020500001
+60,PT04M07.00S,1,1610612755,PHI,2839,Thomas,J. Thomas,0,0,0,,0,0.0,0.0,0,h,Thomas Traveling Turnover (P1.T2),Turnover,Traveling,0,0,66,20500001,0020500001,turnover,traveling,0020500001
+61,PT03M51.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,57,23,6,Missed,1,0.0,0.0,0,v,MISS Simmons 6' Hook Shot,Missed Shot,Hook Shot,0,0,67,20500001,0020500001,missed shot,hook shot,0020500001
+62,PT03M49.00S,1,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,Made,1,24.0,17.0,41,v,Gadzuric  Tip Shot (2 PTS),Made Shot,Tip Shot,0,0,69,20500001,0020500001,made shot,tip shot,0020500001
+63,PT03M49.00S,1,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,Gadzuric REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,68,20500001,0020500001,rebound,unknown,0020500001
+64,PT03M34.00S,1,1610612755,PHI,185,Webber,C. Webber,66,0,7,Missed,1,0.0,0.0,0,h,MISS Webber 7' Jump Shot,Missed Shot,Jump Shot,0,0,70,20500001,0020500001,missed shot,jump shot,0020500001
+64,PT03M34.00S,1,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut BLOCK (1 BLK),,,0,0,71,20500001,0020500001,,,0020500001
+65,PT03M32.00S,1,1610612755,PHI,2839,Thomas,J. Thomas,0,0,0,,0,0.0,0.0,0,h,Thomas REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,72,20500001,0020500001,rebound,unknown,0020500001
+66,PT03M29.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,26.0,17.0,43,h,Webber  Dunk (8 PTS) (Thomas 1 AST),Made Shot,Dunk Shot,0,0,73,20500001,0020500001,made shot,dunk shot,0020500001
+67,PT03M17.00S,1,1610612755,PHI,2839,Thomas,J. Thomas,0,0,0,,0,0.0,0.0,0,h,SUB: Nailon FOR Thomas,Substitution,,0,0,74,20500001,0020500001,substitution,,0020500001
+68,PT03M17.00S,1,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Timeout: Regular (Reg.1 Short 0),Timeout,Regular,0,0,75,20500001,0020500001,timeout,regular,0020500001
+69,PT03M17.00S,1,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,SUB: Kukoc FOR Bogut,Substitution,,0,0,76,20500001,0020500001,substitution,,0020500001
+71,PT03M15.00S,1,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver P.FOUL (P1.T3),Foul,Personal,0,0,77,20500001,0020500001,foul,personal,0020500001
+72,PT03M09.00S,1,1610612749,MIL,2072,Redd,M. Redd,-223,-18,0,Missed,1,0.0,0.0,0,v,MISS Redd  3PT Jump Shot,Missed Shot,Jump Shot,0,0,78,20500001,0020500001,missed shot,jump shot,0020500001
+73,PT03M07.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,79,20500001,0020500001,rebound,unknown,0020500001
+74,PT03M03.00S,1,1610612749,MIL,2590,Williams,M. Williams,156,209,26,Made,1,26.0,20.0,46,v,Williams 26' 3PT Jump Shot (3 PTS) (Simmons 1 AST),Made Shot,Jump Shot,0,0,80,20500001,0020500001,made shot,jump shot,0020500001
+75,PT02M43.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber Bad Pass Turnover (P2.T3),Turnover,Bad Pass,0,0,81,20500001,0020500001,turnover,bad pass,0020500001
+75,PT02M43.00S,1,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,Gadzuric STEAL (1 STL),,,0,0,82,20500001,0020500001,,,0020500001
+76,PT02M36.00S,1,1610612749,MIL,2250,Simmons,B. Simmons,138,86,16,Missed,1,0.0,0.0,0,v,MISS Simmons 16' Jump Shot,Missed Shot,Jump Shot,0,0,83,20500001,0020500001,missed shot,jump shot,0020500001
+77,PT02M34.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:4),Rebound,Unknown,0,0,84,20500001,0020500001,rebound,unknown,0020500001
+78,PT02M19.00S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,28.0,20.0,48,h,Webber  Alley Oop Dunk (10 PTS) (Iverson 4 AST),Made Shot,Alley Oop Dunk Shot,0,0,85,20500001,0020500001,made shot,alley oop dunk shot,0020500001
+79,PT01M55.00S,1,1610612749,MIL,2429,Gadzuric,D. Gadzuric,6,74,7,Made,1,28.0,22.0,50,v,Gadzuric 7' Turnaround Jump Shot (4 PTS) (Williams 1 AST),Made Shot,Turnaround Jump Shot,0,0,86,20500001,0020500001,made shot,turnaround jump shot,0020500001
+80,PT01M37.00S,1,1610612755,PHI,1924,Nailon,L. Nailon,151,-19,15,Made,1,30.0,22.0,52,h,Nailon 15' Jump Shot (2 PTS) (Webber 3 AST),Made Shot,Jump Shot,0,0,87,20500001,0020500001,made shot,jump shot,0020500001
+81,PT01M20.00S,1,1610612749,MIL,2429,Gadzuric,D. Gadzuric,115,15,12,Made,1,30.0,24.0,54,v,Gadzuric 12' Turnaround Jump Shot (6 PTS) (Williams 2 AST),Made Shot,Turnaround Jump Shot,0,0,88,20500001,0020500001,made shot,turnaround jump shot,0020500001
+82,PT01M03.00S,1,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,Gadzuric S.FOUL (P1.T4),Foul,Shooting,0,0,89,20500001,0020500001,foul,shooting,0020500001
+83,PT01M03.00S,1,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,SUB: Salmons FOR Iverson,Substitution,,0,0,90,20500001,0020500001,substitution,,0020500001
+84,PT01M03.00S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,31.0,24.0,55,h,Iguodala Free Throw 1 of 2 (3 PTS),Free Throw,Free Throw 1 of 2,0,0,91,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+85,PT01M03.00S,1,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,SUB: Bell FOR Redd,Substitution,,0,0,92,20500001,0020500001,substitution,,0020500001
+86,PT01M03.00S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,32.0,24.0,56,h,Iguodala Free Throw 2 of 2 (4 PTS),Free Throw,Free Throw 2 of 2,0,0,93,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+87,PT00M41.30S,1,1610612749,MIL,2294,Bell,C. Bell,235,-18,24,Made,1,32.0,27.0,59,v,Bell 24' 3PT Jump Shot (3 PTS) (Kukoc 1 AST),Made Shot,Jump Shot,0,0,94,20500001,0020500001,made shot,jump shot,0020500001
+88,PT00M30.90S,1,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,Missed,1,0.0,0.0,0,h,MISS Iguodala  Layup,Missed Shot,Layup Shot,0,0,95,20500001,0020500001,missed shot,layup shot,0020500001
+89,PT00M29.50S,1,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,Bell REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,96,20500001,0020500001,rebound,unknown,0020500001
+90,PT00M06.90S,1,1610612749,MIL,2590,Williams,M. Williams,-43,68,8,Missed,1,0.0,0.0,0,v,MISS Williams 8' Jump Shot,Missed Shot,Jump Shot,0,0,97,20500001,0020500001,missed shot,jump shot,0020500001
+90,PT00M06.90S,1,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber BLOCK (1 BLK),,,0,0,98,20500001,0020500001,,,0020500001
+91,PT00M04.30S,1,1610612749,MIL,389,Kukoc,T. Kukoc,0,0,0,,0,0.0,0.0,0,v,Kukoc REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,99,20500001,0020500001,rebound,unknown,0020500001
+92,PT00M03.90S,1,1610612749,MIL,389,Kukoc,T. Kukoc,140,53,15,Made,1,32.0,29.0,61,v,Kukoc 15' Jump Shot (2 PTS),Made Shot,Jump Shot,0,0,100,20500001,0020500001,made shot,jump shot,0020500001
+93,PT00M00.10S,1,1610612755,PHI,2422,Salmons,J. Salmons,136,183,23,Missed,1,0.0,0.0,0,h,MISS Salmons 23' Jump Shot,Missed Shot,Jump Shot,0,0,101,20500001,0020500001,missed shot,jump shot,0020500001
+94,PT00M00.10S,1,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Unknown,0,0,102,20500001,0020500001,rebound,unknown,0020500001
+95,PT00M00.00S,1,0,,0,,,0,0,0,,0,32.0,29.0,61,,End of 1st Period (7:35 PM EST),period,end,0,0,103,20500001,0020500001,period,end,0020500001
+96,PT12M00.00S,2,0,,0,,,0,0,0,,0,32.0,29.0,61,,Start of 2nd Period (7:37 PM EST),period,start,0,0,104,20500001,0020500001,period,start,0020500001
+97,PT11M46.00S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,Missed,1,0.0,0.0,0,v,MISS Williams  Layup,Missed Shot,Layup Shot,0,0,105,20500001,0020500001,missed shot,layup shot,0020500001
+98,PT11M45.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:5),Rebound,Unknown,0,0,106,20500001,0020500001,rebound,unknown,0020500001
+99,PT11M29.00S,2,1610612755,PHI,2594,Korver,K. Korver,61,22,6,Missed,1,0.0,0.0,0,h,MISS Korver 6' Jump Shot,Missed Shot,Jump Shot,0,0,107,20500001,0020500001,missed shot,jump shot,0020500001
+100,PT11M26.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,108,20500001,0020500001,rebound,unknown,0020500001
+101,PT11M21.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,-108,-21,11,Missed,1,0.0,0.0,0,h,MISS Nailon 11' Jump Shot,Missed Shot,Jump Shot,0,0,109,20500001,0020500001,missed shot,jump shot,0020500001
+102,PT11M20.00S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,Williams REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,110,20500001,0020500001,rebound,unknown,0020500001
+103,PT11M06.00S,2,1610612749,MIL,2250,Simmons,B. Simmons,6,160,16,Missed,1,0.0,0.0,0,v,MISS Simmons 16' Jump Shot,Missed Shot,Jump Shot,0,0,111,20500001,0020500001,missed shot,jump shot,0020500001
+104,PT11M04.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,112,20500001,0020500001,rebound,unknown,0020500001
+105,PT10M49.00S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons S.FOUL (P1.T1),Foul,Shooting,0,0,113,20500001,0020500001,foul,shooting,0020500001
+106,PT10M49.00S,2,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,SUB: Iverson FOR Korver,Substitution,,0,0,114,20500001,0020500001,substitution,,0020500001
+107,PT10M49.00S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,SUB: Ford FOR Williams,Substitution,,0,0,115,20500001,0020500001,substitution,,0020500001
+108,PT10M49.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,33.0,29.0,62,h,Webber Free Throw 1 of 2 (11 PTS),Free Throw,Free Throw 1 of 2,0,0,116,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+109,PT05M53.00S,1,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 1 Short 0),Timeout,Regular,0,0,45,20500001,0020500001,timeout,regular,0020500001
+110,PT10M49.00S,2,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,SUB: Magloire FOR Gadzuric,Substitution,,0,0,117,20500001,0020500001,substitution,,0020500001
+111,PT10M49.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,34.0,29.0,63,h,Webber Free Throw 2 of 2 (12 PTS),Free Throw,Free Throw 2 of 2,0,0,118,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+112,PT10M34.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire Lost Ball Turnover (P2.T6),Turnover,Lost Ball,0,0,119,20500001,0020500001,turnover,lost ball,0020500001
+112,PT10M34.00S,2,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala STEAL (2 STL),,,0,0,120,20500001,0020500001,,,0020500001
+113,PT10M29.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,36.0,29.0,65,h,Webber  Driving Layup (14 PTS) (Iguodala 1 AST),Made Shot,Driving Layup Shot,0,0,121,20500001,0020500001,made shot,driving layup shot,0020500001
+114,PT10M19.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons P.FOUL (P1.T1),Foul,Personal,0,0,122,20500001,0020500001,foul,personal,0020500001
+115,PT10M19.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,SUB: Hunter FOR Webber,Substitution,,0,0,123,20500001,0020500001,substitution,,0020500001
+116,PT10M19.00S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,SUB: Redd FOR Simmons,Substitution,,0,0,124,20500001,0020500001,substitution,,0020500001
+117,PT10M11.00S,2,1610612749,MIL,389,Kukoc,T. Kukoc,158,207,26,Missed,1,0.0,0.0,0,v,MISS Kukoc 26' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,125,20500001,0020500001,missed shot,jump shot,0020500001
+118,PT10M09.00S,2,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,126,20500001,0020500001,rebound,unknown,0020500001
+119,PT10M01.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,3,51,5,Made,1,38.0,29.0,67,h,Salmons 5' Running Jump Shot (2 PTS) (Iverson 5 AST),Made Shot,Running Jump Shot,0,0,127,20500001,0020500001,made shot,running jump shot,0020500001
+120,PT09M43.00S,2,1610612749,MIL,2551,Ford,T. Ford,64,196,21,Missed,1,0.0,0.0,0,v,MISS Ford 21' Jump Shot,Missed Shot,Jump Shot,0,0,128,20500001,0020500001,missed shot,jump shot,0020500001
+121,PT09M42.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,129,20500001,0020500001,rebound,unknown,0020500001
+122,PT09M35.00S,2,1610612755,PHI,947,Iverson,A. Iverson,59,22,6,Missed,1,0.0,0.0,0,h,MISS Iverson 6' Jump Shot,Missed Shot,Jump Shot,0,0,130,20500001,0020500001,missed shot,jump shot,0020500001
+123,PT09M33.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,Missed,1,0.0,0.0,0,h,MISS Nailon  Tip Shot,Missed Shot,Tip Shot,0,0,132,20500001,0020500001,missed shot,tip shot,0020500001
+124,PT09M33.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon REBOUND (Off:2 Def:2),Rebound,Unknown,0,0,131,20500001,0020500001,rebound,unknown,0020500001
+125,PT09M31.00S,2,1610612749,MIL,389,Kukoc,T. Kukoc,0,0,0,,0,0.0,0.0,0,v,Kukoc REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,133,20500001,0020500001,rebound,unknown,0020500001
+126,PT09M28.00S,2,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala S.FOUL (P1.T2),Foul,Shooting,0,0,134,20500001,0020500001,foul,shooting,0020500001
+127,PT09M28.00S,2,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,38.0,30.0,68,v,Ford Free Throw 1 of 2 (3 PTS),Free Throw,Free Throw 1 of 2,0,0,135,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+128,PT09M28.00S,2,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,38.0,31.0,69,v,Ford Free Throw 2 of 2 (4 PTS),Free Throw,Free Throw 2 of 2,0,0,136,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+129,PT09M11.00S,2,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,Bell P.FOUL (P1.T2),Foul,Personal,0,0,137,20500001,0020500001,foul,personal,0020500001
+130,PT09M11.00S,2,1610612749,MIL,389,Kukoc,T. Kukoc,0,0,0,,0,0.0,0.0,0,v,SUB: Bogut FOR Kukoc,Substitution,,0,0,138,20500001,0020500001,substitution,,0020500001
+131,PT09M03.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,-120,84,15,Missed,1,0.0,0.0,0,h,MISS Nailon 15' Jump Shot,Missed Shot,Jump Shot,0,0,139,20500001,0020500001,missed shot,jump shot,0020500001
+132,PT09M02.00S,2,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,140,20500001,0020500001,rebound,unknown,0020500001
+133,PT08M49.00S,2,1610612749,MIL,2294,Bell,C. Bell,202,13,20,Made,1,38.0,33.0,71,v,Bell 20' Jump Shot (5 PTS) (Magloire 1 AST),Made Shot,Jump Shot,0,0,141,20500001,0020500001,made shot,jump shot,0020500001
+134,PT08M30.00S,2,0,,0,,,0,0,0,,0,0.0,0.0,0,,Timeout: Official,Timeout,Official,0,0,142,20500001,0020500001,timeout,official,0020500001
+135,PT08M30.00S,2,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford S.FOUL (P3.T3),Foul,Shooting,0,0,143,20500001,0020500001,foul,shooting,0020500001
+136,PT08M30.00S,2,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,SUB: Williams FOR Ford,Substitution,,0,0,144,20500001,0020500001,substitution,,0020500001
+137,PT08M30.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,39.0,33.0,72,h,Iverson Free Throw 1 of 2 (6 PTS),Free Throw,Free Throw 1 of 2,0,0,145,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+138,PT08M30.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,40.0,33.0,73,h,Iverson Free Throw 2 of 2 (7 PTS),Free Throw,Free Throw 2 of 2,0,0,146,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+139,PT08M14.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut OFF.Foul (P2),Foul,Offensive,0,0,147,20500001,0020500001,foul,offensive,0020500001
+140,PT08M14.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut Foul Turnover (P1.T7),Turnover,Foul,0,0,148,20500001,0020500001,turnover,foul,0020500001
+141,PT08M03.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,-131,-16,13,Missed,1,0.0,0.0,0,h,MISS Salmons 13' Jump Shot,Missed Shot,Jump Shot,0,0,149,20500001,0020500001,missed shot,jump shot,0020500001
+142,PT08M01.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,150,20500001,0020500001,rebound,unknown,0020500001
+143,PT07M42.00S,2,1610612749,MIL,2294,Bell,C. Bell,112,174,21,Made,1,40.0,35.0,75,v,Bell 21' Jump Shot (7 PTS) (Redd 1 AST),Made Shot,Jump Shot,0,0,151,20500001,0020500001,made shot,jump shot,0020500001
+144,PT07M20.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,-84,91,12,Missed,1,0.0,0.0,0,h,MISS Salmons 12' Jump Shot,Missed Shot,Jump Shot,0,0,152,20500001,0020500001,missed shot,jump shot,0020500001
+145,PT07M18.00S,2,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,Bell REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,153,20500001,0020500001,rebound,unknown,0020500001
+146,PT07M13.00S,2,1610612749,MIL,2590,Williams,M. Williams,-92,68,11,Missed,1,0.0,0.0,0,v,MISS Williams 11' Jump Shot,Missed Shot,Jump Shot,0,0,154,20500001,0020500001,missed shot,jump shot,0020500001
+147,PT07M11.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Made,1,40.0,37.0,77,v,Bogut  Layup (4 PTS),Made Shot,Layup Shot,0,0,156,20500001,0020500001,made shot,layup shot,0020500001
+148,PT07M11.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,155,20500001,0020500001,rebound,unknown,0020500001
+149,PT06M56.00S,2,1610612755,PHI,947,Iverson,A. Iverson,-95,115,15,Missed,1,0.0,0.0,0,h,MISS Iverson 15' Jump Shot,Missed Shot,Jump Shot,0,0,157,20500001,0020500001,missed shot,jump shot,0020500001
+150,PT06M53.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,158,20500001,0020500001,rebound,unknown,0020500001
+151,PT06M48.00S,2,1610612749,MIL,2294,Bell,C. Bell,-59,120,13,Made,1,40.0,39.0,79,v,Bell 13' Turnaround Jump Shot (9 PTS) (Williams 3 AST),Made Shot,Turnaround Jump Shot,0,0,159,20500001,0020500001,made shot,turnaround jump shot,0020500001
+152,PT06M42.00S,2,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 2 Short 0),Timeout,Regular,0,0,160,20500001,0020500001,timeout,regular,0020500001
+153,PT06M42.00S,2,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,SUB: Webber FOR Iguodala,Substitution,,0,0,161,20500001,0020500001,substitution,,0020500001
+154,PT06M42.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,SUB: Ollie FOR Nailon,Substitution,,0,0,162,20500001,0020500001,substitution,,0020500001
+155,PT06M31.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,Made,1,42.0,39.0,81,h,Iverson  Driving Finger Roll (9 PTS) (Webber 4 AST),Made Shot,Driving Finger Roll Shot,0,0,163,20500001,0020500001,made shot,driving finger roll shot,0020500001
+156,PT06M18.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons P.FOUL (P2.T3),Foul,Personal,0,0,164,20500001,0020500001,foul,personal,0020500001
+157,PT06M09.00S,2,1610612749,MIL,2590,Williams,M. Williams,-100,86,13,Missed,1,0.0,0.0,0,v,MISS Williams 13' Jump Shot,Missed Shot,Jump Shot,0,0,165,20500001,0020500001,missed shot,jump shot,0020500001
+158,PT06M07.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,166,20500001,0020500001,rebound,unknown,0020500001
+159,PT05M58.00S,2,1610612755,PHI,2212,Hunter,S. Hunter,-25,-3,3,Missed,1,0.0,0.0,0,h,MISS Hunter 3' Layup,Missed Shot,Layup Shot,0,0,167,20500001,0020500001,missed shot,layup shot,0020500001
+160,PT05M56.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,168,20500001,0020500001,rebound,unknown,0020500001
+161,PT05M54.00S,2,1610612755,PHI,185,Webber,C. Webber,77,8,8,Made,1,44.0,39.0,83,h,Webber 8' Hook Shot (16 PTS) (Salmons 1 AST),Made Shot,Hook Shot,0,0,169,20500001,0020500001,made shot,hook shot,0020500001
+162,PT05M40.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,-105,13,11,Missed,1,0.0,0.0,0,v,MISS Magloire 11' Jump Shot,Missed Shot,Jump Shot,0,0,170,20500001,0020500001,missed shot,jump shot,0020500001
+163,PT05M37.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Missed,1,0.0,0.0,0,v,MISS Bogut  Tip Shot,Missed Shot,Tip Shot,0,0,172,20500001,0020500001,missed shot,tip shot,0020500001
+164,PT05M37.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:2 Def:2),Rebound,Unknown,0,0,171,20500001,0020500001,rebound,unknown,0020500001
+165,PT05M36.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Missed,1,0.0,0.0,0,v,MISS Bogut  Tip Shot,Missed Shot,Tip Shot,0,0,174,20500001,0020500001,missed shot,tip shot,0020500001
+166,PT05M36.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:3 Def:2),Rebound,Unknown,0,0,173,20500001,0020500001,rebound,unknown,0020500001
+167,PT05M35.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:6),Rebound,Unknown,0,0,175,20500001,0020500001,rebound,unknown,0020500001
+168,PT05M24.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut S.FOUL (P3.T4),Foul,Shooting,0,0,176,20500001,0020500001,foul,shooting,0020500001
+169,PT05M24.00S,2,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,SUB: Korver FOR Salmons,Substitution,,0,0,177,20500001,0020500001,substitution,,0020500001
+170,PT05M24.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,45.0,39.0,84,h,Iverson Free Throw 1 of 2 (10 PTS),Free Throw,Free Throw 1 of 2,0,0,178,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+171,PT05M24.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,MISS Iverson Free Throw 2 of 2,Free Throw,Free Throw 2 of 2,0,0,179,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+172,PT05M24.00S,2,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,180,20500001,0020500001,rebound,unknown,0020500001
+173,PT05M09.00S,2,1610612755,PHI,185,Webber,C. Webber,90,161,18,Missed,1,0.0,0.0,0,h,MISS Webber 18' Jump Shot,Missed Shot,Jump Shot,0,0,181,20500001,0020500001,missed shot,jump shot,0020500001
+174,PT05M08.00S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,Williams REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,182,20500001,0020500001,rebound,unknown,0020500001
+175,PT05M04.00S,2,1610612755,PHI,1563,Ollie,K. Ollie,0,0,0,,0,0.0,0.0,0,h,Ollie S.FOUL (P1.T4),Foul,Shooting,0,0,183,20500001,0020500001,foul,shooting,0020500001
+176,PT05M04.00S,2,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,MISS Redd Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,184,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+177,PT05M04.00S,2,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Normal Rebound,0,0,185,20500001,0020500001,rebound,normal rebound,0020500001
+178,PT05M04.00S,2,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,SUB: Gadzuric FOR Bogut,Substitution,,0,0,186,20500001,0020500001,substitution,,0020500001
+180,PT05M04.00S,2,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,MISS Redd Free Throw 2 of 2,Free Throw,Free Throw 2 of 2,0,0,187,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+181,PT05M03.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:7),Rebound,Unknown,0,0,188,20500001,0020500001,rebound,unknown,0020500001
+182,PT04M45.00S,2,1610612755,PHI,947,Iverson,A. Iverson,52,5,5,Missed,1,0.0,0.0,0,h,MISS Iverson 5' Finger Roll,Missed Shot,Finger Roll Shot,0,0,189,20500001,0020500001,missed shot,finger roll shot,0020500001
+183,PT04M43.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:3),Rebound,Unknown,0,0,190,20500001,0020500001,rebound,unknown,0020500001
+184,PT04M33.00S,2,1610612749,MIL,2429,Gadzuric,D. Gadzuric,-29,41,5,Missed,1,0.0,0.0,0,v,MISS Gadzuric 5' Jump Shot,Missed Shot,Jump Shot,0,0,191,20500001,0020500001,missed shot,jump shot,0020500001
+184,PT04M33.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber BLOCK (2 BLK),,,0,0,192,20500001,0020500001,,,0020500001
+185,PT04M31.00S,2,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:8),Rebound,Unknown,0,0,193,20500001,0020500001,rebound,unknown,0020500001
+186,PT04M24.00S,2,1610612755,PHI,185,Webber,C. Webber,-102,38,11,Missed,1,0.0,0.0,0,h,MISS Webber 11' Jump Shot,Missed Shot,Jump Shot,0,0,194,20500001,0020500001,missed shot,jump shot,0020500001
+187,PT04M22.00S,2,1610612755,PHI,1563,Ollie,K. Ollie,0,0,0,,0,0.0,0.0,0,h,Ollie REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,195,20500001,0020500001,rebound,unknown,0020500001
+188,PT04M17.00S,2,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter OFF.Foul (P2),Foul,Offensive,0,0,196,20500001,0020500001,foul,offensive,0020500001
+189,PT04M17.00S,2,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter Foul Turnover (P1.T4),Turnover,Foul,0,0,197,20500001,0020500001,turnover,foul,0020500001
+190,PT04M17.00S,2,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,SUB: Simmons FOR Bell,Substitution,,0,0,198,20500001,0020500001,substitution,,0020500001
+191,PT04M17.00S,2,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,SUB: Nailon FOR Hunter,Substitution,,0,0,199,20500001,0020500001,substitution,,0020500001
+192,PT04M04.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon S.FOUL (P1.PN),Foul,Shooting,0,0,200,20500001,0020500001,foul,shooting,0020500001
+193,PT04M04.00S,2,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,45.0,40.0,85,v,Redd Free Throw 1 of 2 (6 PTS),Free Throw,Free Throw 1 of 2,0,0,201,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+194,PT04M04.00S,2,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,45.0,41.0,86,v,Redd Free Throw 2 of 2 (7 PTS),Free Throw,Free Throw 2 of 2,0,0,202,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+195,PT03M55.00S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,Williams S.FOUL (P2.PN),Foul,Shooting,0,0,203,20500001,0020500001,foul,shooting,0020500001
+196,PT03M55.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,MISS Iverson Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,204,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+197,PT03M55.00S,2,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Normal Rebound,0,0,205,20500001,0020500001,rebound,normal rebound,0020500001
+198,PT03M55.00S,2,1610612755,PHI,1563,Ollie,K. Ollie,0,0,0,,0,0.0,0.0,0,h,SUB: Iguodala FOR Ollie,Substitution,,0,0,206,20500001,0020500001,substitution,,0020500001
+199,PT03M55.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,46.0,41.0,87,h,Iverson Free Throw 2 of 2 (11 PTS),Free Throw,Free Throw 2 of 2,0,0,207,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+200,PT03M40.00S,2,1610612749,MIL,2072,Redd,M. Redd,-151,-19,15,Missed,1,0.0,0.0,0,v,MISS Redd 15' Jump Shot,Missed Shot,Jump Shot,0,0,208,20500001,0020500001,missed shot,jump shot,0020500001
+201,PT03M39.00S,2,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Unknown,0,0,209,20500001,0020500001,rebound,unknown,0020500001
+202,PT03M28.00S,2,1610612755,PHI,185,Webber,C. Webber,-123,-16,12,Missed,1,0.0,0.0,0,h,MISS Webber 12' Jump Shot,Missed Shot,Jump Shot,0,0,210,20500001,0020500001,missed shot,jump shot,0020500001
+203,PT03M26.00S,2,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Unknown,0,0,211,20500001,0020500001,rebound,unknown,0020500001
+204,PT03M08.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire Lost Ball Turnover (P3.T8),Turnover,Lost Ball,0,0,212,20500001,0020500001,turnover,lost ball,0020500001
+204,PT03M08.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon STEAL (1 STL),,,0,0,213,20500001,0020500001,,,0020500001
+205,PT03M04.00S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons S.FOUL (P2.PN),Foul,Shooting,0,0,214,20500001,0020500001,foul,shooting,0020500001
+206,PT03M04.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,47.0,41.0,88,h,Iverson Free Throw 1 of 2 (12 PTS),Free Throw,Free Throw 1 of 2,0,0,215,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+207,PT03M04.00S,2,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Timeout: Regular (Reg.2 Short 0),Timeout,Regular,0,0,216,20500001,0020500001,timeout,regular,0020500001
+208,PT03M04.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,MISS Iverson Free Throw 2 of 2,Free Throw,Free Throw 2 of 2,0,0,217,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+209,PT03M02.00S,2,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,Gadzuric REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,218,20500001,0020500001,rebound,unknown,0020500001
+210,PT02M48.00S,2,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd Lost Ball Turnover (P2.T9),Turnover,Lost Ball,0,0,219,20500001,0020500001,turnover,lost ball,0020500001
+210,PT02M48.00S,2,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala STEAL (3 STL),,,0,0,220,20500001,0020500001,,,0020500001
+211,PT02M44.00S,2,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,Made,1,49.0,41.0,90,h,Iguodala  Slam Dunk (6 PTS),Made Shot,Slam Dunk Shot,0,0,221,20500001,0020500001,made shot,slam dunk shot,0020500001
+212,PT02M20.00S,2,1610612749,MIL,2590,Williams,M. Williams,-135,87,16,Made,1,49.0,43.0,92,v,Williams 16' Jump Shot (5 PTS),Made Shot,Jump Shot,0,0,222,20500001,0020500001,made shot,jump shot,0020500001
+213,PT02M20.00S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson S.FOUL (P2.PN),Foul,Shooting,0,0,223,20500001,0020500001,foul,shooting,0020500001
+214,PT02M20.00S,2,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,SUB: Kukoc FOR Magloire,Substitution,,0,0,224,20500001,0020500001,substitution,,0020500001
+215,PT02M20.00S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,49.0,44.0,93,v,Williams Free Throw 1 of 1 (6 PTS),Free Throw,Free Throw 1 of 1,0,0,225,20500001,0020500001,free throw,free throw 1 of 1,0020500001
+216,PT02M06.00S,2,1610612755,PHI,1924,Nailon,L. Nailon,61,125,14,Missed,1,0.0,0.0,0,h,MISS Nailon 14' Jump Shot,Missed Shot,Jump Shot,0,0,226,20500001,0020500001,missed shot,jump shot,0020500001
+217,PT02M04.00S,2,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,Gadzuric REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,227,20500001,0020500001,rebound,unknown,0020500001
+218,PT01M54.00S,2,1610612749,MIL,389,Kukoc,T. Kukoc,80,66,10,Made,1,49.0,46.0,95,v,Kukoc 10' Running Jump Shot (4 PTS),Made Shot,Running Jump Shot,0,0,228,20500001,0020500001,made shot,running jump shot,0020500001
+219,PT01M33.00S,2,1610612755,PHI,185,Webber,C. Webber,10,46,5,Made,1,51.0,46.0,97,h,Webber 5' Jump Hook Shot (18 PTS),Made Shot,Jump Hook Shot,0,0,229,20500001,0020500001,made shot,jump hook shot,0020500001
+220,PT01M16.00S,2,1610612749,MIL,2072,Redd,M. Redd,0,0,0,Made,1,51.0,48.0,99,v,Redd  Driving Layup (9 PTS),Made Shot,Driving Layup Shot,0,0,230,20500001,0020500001,made shot,driving layup shot,0020500001
+221,PT00M56.20S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,Made,1,53.0,48.0,101,h,Nailon  Alley Oop Layup (4 PTS) (Iguodala 2 AST),Made Shot,Alley Oop Layup shot,0,0,231,20500001,0020500001,made shot,alley oop layup shot,0020500001
+222,PT00M38.90S,2,1610612749,MIL,2590,Williams,M. Williams,62,179,19,Missed,1,0.0,0.0,0,v,MISS Williams 19' Jump Shot,Missed Shot,Jump Shot,0,0,232,20500001,0020500001,missed shot,jump shot,0020500001
+223,PT00M37.60S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:2 Def:2),Rebound,Unknown,0,0,233,20500001,0020500001,rebound,unknown,0020500001
+225,PT00M35.90S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,Missed,1,0.0,0.0,0,v,MISS Simmons  Layup,Missed Shot,Layup Shot,0,0,234,20500001,0020500001,missed shot,layup shot,0020500001
+225,PT00M35.90S,2,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver BLOCK (2 BLK),,,0,0,235,20500001,0020500001,,,0020500001
+226,PT00M35.90S,2,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Unknown,0,0,236,20500001,0020500001,rebound,unknown,0020500001
+227,PT00M35.90S,2,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,SUB: Ollie FOR Iverson,Substitution,,0,0,237,20500001,0020500001,substitution,,0020500001
+228,PT00M31.30S,2,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver S.FOUL (P2.PN),Foul,Shooting,0,0,238,20500001,0020500001,foul,shooting,0020500001
+229,PT00M31.30S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,53.0,49.0,102,v,Simmons Free Throw 1 of 2 (5 PTS),Free Throw,Free Throw 1 of 2,0,0,239,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+230,PT00M31.30S,2,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,SUB: Bell FOR Williams,Substitution,,0,0,240,20500001,0020500001,substitution,,0020500001
+231,PT00M31.30S,2,1610612749,MIL,389,Kukoc,T. Kukoc,0,0,0,,0,0.0,0.0,0,v,SUB: Magloire FOR Kukoc,Substitution,,0,0,241,20500001,0020500001,substitution,,0020500001
+232,PT00M31.30S,2,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,53.0,50.0,103,v,Simmons Free Throw 2 of 2 (6 PTS),Free Throw,Free Throw 2 of 2,0,0,242,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+233,PT00M31.30S,2,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Short (Full 2 Short 1),Timeout,Short,0,0,243,20500001,0020500001,timeout,short,0020500001
+234,PT00M19.90S,2,1610612755,PHI,185,Webber,C. Webber,10,156,16,Missed,1,0.0,0.0,0,h,MISS Webber 16' Jump Shot,Missed Shot,Jump Shot,0,0,244,20500001,0020500001,missed shot,jump shot,0020500001
+235,PT00M17.70S,2,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon REBOUND (Off:3 Def:2),Rebound,Unknown,0,0,245,20500001,0020500001,rebound,unknown,0020500001
+236,PT00M15.80S,2,1610612755,PHI,1563,Ollie,K. Ollie,0,0,0,,0,0.0,0.0,0,h,SUB: Iverson FOR Ollie,Substitution,,0,0,246,20500001,0020500001,substitution,,0020500001
+237,PT00M01.40S,2,1610612755,PHI,947,Iverson,A. Iverson,-72,123,14,Made,1,55.0,50.0,105,h,Iverson 14' Jump Shot (14 PTS),Made Shot,Jump Shot,0,0,247,20500001,0020500001,made shot,jump shot,0020500001
+238,PT00M00.00S,2,0,,0,,,0,0,0,,0,55.0,50.0,105,,End of 2nd Period (8:08 PM EST),period,end,0,0,248,20500001,0020500001,period,end,0020500001
+239,PT12M00.00S,3,0,,0,,,0,0,0,,0,55.0,50.0,105,,Start of 3rd Period (8:24 PM EST),period,start,0,0,249,20500001,0020500001,period,start,0020500001
+240,PT11M54.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire OFF.Foul (P2),Foul,Offensive,0,0,250,20500001,0020500001,foul,offensive,0020500001
+241,PT11M54.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire Foul Turnover (P4.T10),Turnover,Foul,0,0,251,20500001,0020500001,turnover,foul,0020500001
+242,PT11M35.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,Missed,1,0.0,0.0,0,h,MISS Hunter  Layup,Missed Shot,Layup Shot,0,0,252,20500001,0020500001,missed shot,layup shot,0020500001
+243,PT11M35.00S,3,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Unknown,0,0,253,20500001,0020500001,rebound,unknown,0020500001
+244,PT11M19.00S,3,1610612749,MIL,2551,Ford,T. Ford,41,23,5,Missed,1,0.0,0.0,0,v,MISS Ford 5' Jump Shot,Missed Shot,Jump Shot,0,0,254,20500001,0020500001,missed shot,jump shot,0020500001
+244,PT11M19.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter BLOCK (1 BLK),,,0,0,255,20500001,0020500001,,,0020500001
+245,PT11M18.00S,3,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Unknown,0,0,256,20500001,0020500001,rebound,unknown,0020500001
+246,PT11M03.00S,3,1610612755,PHI,947,Iverson,A. Iverson,-75,153,17,Made,1,57.0,50.0,107,h,Iverson 17' Jump Shot (16 PTS),Made Shot,Jump Shot,0,0,257,20500001,0020500001,made shot,jump shot,0020500001
+247,PT10M51.00S,3,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver P.FOUL (P3.T1),Foul,Personal,0,0,258,20500001,0020500001,foul,personal,0020500001
+248,PT10M48.00S,3,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala S.FOUL (P2.T2),Foul,Shooting,0,0,259,20500001,0020500001,foul,shooting,0020500001
+249,PT10M48.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,57.0,51.0,108,v,Redd Free Throw 1 of 2 (10 PTS),Free Throw,Free Throw 1 of 2,0,0,260,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+250,PT10M48.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,57.0,52.0,109,v,Redd Free Throw 2 of 2 (11 PTS),Free Throw,Free Throw 2 of 2,0,0,261,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+251,PT10M24.00S,3,1610612755,PHI,185,Webber,C. Webber,169,77,19,Missed,1,0.0,0.0,0,h,MISS Webber 19' Jump Shot,Missed Shot,Jump Shot,0,0,262,20500001,0020500001,missed shot,jump shot,0020500001
+252,PT10M22.00S,3,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,263,20500001,0020500001,rebound,unknown,0020500001
+253,PT10M09.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,Missed,1,0.0,0.0,0,v,MISS Simmons  Layup,Missed Shot,Layup Shot,0,0,264,20500001,0020500001,missed shot,layup shot,0020500001
+253,PT10M09.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter BLOCK (2 BLK),,,0,0,265,20500001,0020500001,,,0020500001
+254,PT10M06.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,Made,1,57.0,54.0,111,v,Simmons  Layup (8 PTS),Made Shot,Layup Shot,0,0,267,20500001,0020500001,made shot,layup shot,0020500001
+255,PT10M06.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:3 Def:2),Rebound,Unknown,0,0,266,20500001,0020500001,rebound,unknown,0020500001
+256,PT09M42.00S,3,1610612755,PHI,947,Iverson,A. Iverson,-77,230,24,Missed,1,0.0,0.0,0,h,MISS Iverson 24' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,268,20500001,0020500001,missed shot,jump shot,0020500001
+257,PT09M40.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:4),Rebound,Unknown,0,0,269,20500001,0020500001,rebound,unknown,0020500001
+258,PT09M22.00S,3,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber P.FOUL (P1.T3),Foul,Personal,0,0,270,20500001,0020500001,foul,personal,0020500001
+259,PT09M19.00S,3,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala P.FOUL (P3.T4),Foul,Personal,0,0,271,20500001,0020500001,foul,personal,0020500001
+260,PT09M19.00S,3,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,SUB: Salmons FOR Iguodala,Substitution,,0,0,272,20500001,0020500001,substitution,,0020500001
+261,PT09M10.00S,3,1610612749,MIL,2072,Redd,M. Redd,16,84,9,Missed,1,0.0,0.0,0,v,MISS Redd 9' Jump Shot,Missed Shot,Jump Shot,0,0,273,20500001,0020500001,missed shot,jump shot,0020500001
+262,PT09M08.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd REBOUND (Off:1 Def:0),Rebound,Unknown,0,0,274,20500001,0020500001,rebound,unknown,0020500001
+263,PT09M05.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,Missed,1,0.0,0.0,0,v,MISS Redd  Layup,Missed Shot,Layup Shot,0,0,275,20500001,0020500001,missed shot,layup shot,0020500001
+264,PT09M03.00S,3,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Unknown,0,0,276,20500001,0020500001,rebound,unknown,0020500001
+265,PT08M50.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,-233,31,24,Made,1,57.0,57.0,114,v,Simmons 24' 3PT Jump Shot (11 PTS) (Ford 5 AST),Made Shot,Jump Shot,0,0,277,20500001,0020500001,made shot,jump shot,0020500001
+266,PT08M49.00S,3,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 3 Short 1),Timeout,Regular,0,0,278,20500001,0020500001,timeout,regular,0020500001
+268,PT08M37.00S,3,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bucks T.Foul (Def. 3 Sec Bogut ),Foul,Defense 3 Second,0,0,279,20500001,0020500001,foul,defense 3 second,0020500001
+269,PT08M37.00S,3,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,MISS Korver Free Throw Technical,Free Throw,Free Throw Technical,0,0,280,20500001,0020500001,free throw,free throw technical,0020500001
+270,PT08M37.00S,3,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Normal Rebound,0,0,281,20500001,0020500001,rebound,normal rebound,0020500001
+271,PT08M31.00S,3,1610612755,PHI,947,Iverson,A. Iverson,-222,105,25,Missed,1,0.0,0.0,0,h,MISS Iverson 25' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,282,20500001,0020500001,missed shot,jump shot,0020500001
+272,PT08M29.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:5),Rebound,Unknown,0,0,283,20500001,0020500001,rebound,unknown,0020500001
+273,PT08M25.00S,3,1610612749,MIL,2551,Ford,T. Ford,0,0,0,Made,1,57.0,59.0,116,v,Ford  Driving Layup (6 PTS),Made Shot,Driving Layup Shot,0,0,284,20500001,0020500001,made shot,driving layup shot,0020500001
+274,PT08M25.00S,3,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber S.FOUL (P2.PN),Foul,Shooting,0,0,285,20500001,0020500001,foul,shooting,0020500001
+275,PT08M25.00S,3,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,57.0,60.0,117,v,Ford Free Throw 1 of 1 (7 PTS),Free Throw,Free Throw 1 of 1,0,0,286,20500001,0020500001,free throw,free throw 1 of 1,0020500001
+276,PT08M06.00S,3,1610612755,PHI,185,Webber,C. Webber,125,128,18,Missed,1,0.0,0.0,0,h,MISS Webber 18' Jump Shot,Missed Shot,Jump Shot,0,0,287,20500001,0020500001,missed shot,jump shot,0020500001
+277,PT08M04.00S,3,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:3 Def:3),Rebound,Unknown,0,0,288,20500001,0020500001,rebound,unknown,0020500001
+278,PT08M00.00S,3,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford Discontinue Dribble Turnover (P3.T11),Turnover,Discontinue Dribble,0,0,289,20500001,0020500001,turnover,discontinue dribble,0020500001
+279,PT07M41.00S,3,1610612755,PHI,2594,Korver,K. Korver,11,261,26,Made,1,60.0,60.0,120,h,Korver 26' 3PT Jump Shot (6 PTS) (Iverson 6 AST),Made Shot,Jump Shot,0,0,290,20500001,0020500001,made shot,jump shot,0020500001
+280,PT07M28.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter S.FOUL (P3.PN),Foul,Shooting,0,0,291,20500001,0020500001,foul,shooting,0020500001
+281,PT07M28.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,MISS Redd Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,292,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+282,PT07M28.00S,3,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Normal Rebound,0,0,293,20500001,0020500001,rebound,normal rebound,0020500001
+283,PT07M28.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,60.0,61.0,121,v,Redd Free Throw 2 of 2 (12 PTS),Free Throw,Free Throw 2 of 2,0,0,294,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+284,PT07M15.00S,3,1610612755,PHI,947,Iverson,A. Iverson,-97,151,18,Missed,1,0.0,0.0,0,h,MISS Iverson 18' Jump Shot,Missed Shot,Jump Shot,0,0,295,20500001,0020500001,missed shot,jump shot,0020500001
+285,PT07M13.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:3 Def:3),Rebound,Unknown,0,0,296,20500001,0020500001,rebound,unknown,0020500001
+286,PT07M06.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,-159,109,19,Made,1,60.0,63.0,123,v,Simmons 19' Jump Shot (13 PTS) (Ford 6 AST),Made Shot,Jump Shot,0,0,297,20500001,0020500001,made shot,jump shot,0020500001
+287,PT06M54.00S,3,1610612755,PHI,2594,Korver,K. Korver,-56,253,26,Missed,1,0.0,0.0,0,h,MISS Korver 26' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,298,20500001,0020500001,missed shot,jump shot,0020500001
+288,PT06M53.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:6),Rebound,Unknown,0,0,299,20500001,0020500001,rebound,unknown,0020500001
+289,PT06M45.00S,3,1610612749,MIL,101106,Bogut,A. Bogut,75,22,8,Made,1,60.0,65.0,125,v,Bogut 8' Turnaround Hook Shot (6 PTS) (Ford 7 AST),Made Shot,Turnaround Hook Shot,0,0,300,20500001,0020500001,made shot,turnaround hook shot,0020500001
+290,PT06M30.00S,3,1610612755,PHI,185,Webber,C. Webber,102,160,19,Made,1,62.0,65.0,127,h,Webber 19' Jump Shot (20 PTS) (Iverson 7 AST),Made Shot,Jump Shot,0,0,301,20500001,0020500001,made shot,jump shot,0020500001
+291,PT06M07.00S,3,1610612749,MIL,2551,Ford,T. Ford,167,20,17,Missed,1,0.0,0.0,0,v,MISS Ford 17' Jump Shot,Missed Shot,Jump Shot,0,0,302,20500001,0020500001,missed shot,jump shot,0020500001
+292,PT06M06.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:4 Def:3),Rebound,Unknown,0,0,303,20500001,0020500001,rebound,unknown,0020500001
+293,PT05M50.00S,3,1610612749,MIL,2551,Ford,T. Ford,227,-14,0,Missed,1,0.0,0.0,0,v,MISS Ford  3PT Jump Shot,Missed Shot,Jump Shot,0,0,304,20500001,0020500001,missed shot,jump shot,0020500001
+294,PT05M48.00S,3,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,305,20500001,0020500001,rebound,unknown,0020500001
+295,PT05M37.00S,3,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver Bad Pass Turnover (P1.T5),Turnover,Bad Pass,0,0,306,20500001,0020500001,turnover,bad pass,0020500001
+295,PT05M37.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons STEAL (1 STL),,,0,0,307,20500001,0020500001,,,0020500001
+296,PT05M33.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,Made,1,62.0,67.0,129,v,Simmons  Driving Layup (15 PTS),Made Shot,Driving Layup Shot,0,0,308,20500001,0020500001,made shot,driving layup shot,0020500001
+297,PT05M29.00S,3,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Short (Full 3 Short 2),Timeout,Short,0,0,309,20500001,0020500001,timeout,short,0020500001
+298,PT05M15.00S,3,1610612755,PHI,185,Webber,C. Webber,118,18,12,Missed,1,0.0,0.0,0,h,MISS Webber 12' Jump Shot,Missed Shot,Jump Shot,0,0,310,20500001,0020500001,missed shot,jump shot,0020500001
+299,PT05M14.00S,3,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:3 Def:4),Rebound,Unknown,0,0,311,20500001,0020500001,rebound,unknown,0020500001
+300,PT05M11.00S,3,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver S.FOUL (P4.PN),Foul,Shooting,0,0,312,20500001,0020500001,foul,shooting,0020500001
+301,PT05M11.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,MISS Redd Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,313,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+302,PT05M11.00S,3,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,SUB: Iguodala FOR Korver,Substitution,,0,0,315,20500001,0020500001,substitution,,0020500001
+303,PT05M11.00S,3,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Normal Rebound,0,0,314,20500001,0020500001,rebound,normal rebound,0020500001
+304,PT05M11.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,MISS Redd Free Throw 2 of 2,Free Throw,Free Throw 2 of 2,0,0,316,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+305,PT05M10.00S,3,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:2 Def:9),Rebound,Unknown,0,0,317,20500001,0020500001,rebound,unknown,0020500001
+306,PT04M54.00S,3,1610612755,PHI,2422,Salmons,J. Salmons,243,-1,24,Missed,1,0.0,0.0,0,h,MISS Salmons 24' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,318,20500001,0020500001,missed shot,jump shot,0020500001
+307,PT04M53.00S,3,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Unknown,0,0,319,20500001,0020500001,rebound,unknown,0020500001
+308,PT04M51.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons P.FOUL (P3.T1),Foul,Personal,0,0,320,20500001,0020500001,foul,personal,0020500001
+309,PT04M39.00S,3,1610612755,PHI,947,Iverson,A. Iverson,126,105,16,Missed,1,0.0,0.0,0,h,MISS Iverson 16' Jump Shot,Missed Shot,Jump Shot,0,0,321,20500001,0020500001,missed shot,jump shot,0020500001
+310,PT04M37.00S,3,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,322,20500001,0020500001,rebound,unknown,0020500001
+311,PT04M30.00S,3,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,Missed,1,0.0,0.0,0,h,MISS Iverson  Layup,Missed Shot,Layup Shot,0,0,323,20500001,0020500001,missed shot,layup shot,0020500001
+312,PT04M28.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,324,20500001,0020500001,rebound,unknown,0020500001
+313,PT04M13.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire Bad Pass Turnover (P5.T12),Turnover,Bad Pass,0,0,325,20500001,0020500001,turnover,bad pass,0020500001
+314,PT03M55.00S,3,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford P.FOUL (P4.T2),Foul,Personal,0,0,326,20500001,0020500001,foul,personal,0020500001
+315,PT03M55.00S,3,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,SUB: Bell FOR Simmons,Substitution,,0,0,327,20500001,0020500001,substitution,,0020500001
+316,PT03M55.00S,3,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,SUB: Williams FOR Ford,Substitution,,0,0,328,20500001,0020500001,substitution,,0020500001
+317,PT03M44.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire S.FOUL (P3.T3),Foul,Shooting,0,0,329,20500001,0020500001,foul,shooting,0020500001
+318,PT03M44.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,63.0,67.0,130,h,Hunter Free Throw 1 of 2 (9 PTS),Free Throw,Free Throw 1 of 2,0,0,330,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+319,PT03M44.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,MISS Hunter Free Throw 2 of 2,Free Throw,Free Throw 2 of 2,0,0,331,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+320,PT03M43.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:7),Rebound,Unknown,0,0,332,20500001,0020500001,rebound,unknown,0020500001
+321,PT03M22.00S,3,1610612749,MIL,2072,Redd,M. Redd,177,181,25,Missed,1,0.0,0.0,0,v,MISS Redd 25' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,333,20500001,0020500001,missed shot,jump shot,0020500001
+322,PT03M20.00S,3,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala REBOUND (Off:1 Def:3),Rebound,Unknown,0,0,334,20500001,0020500001,rebound,unknown,0020500001
+323,PT03M14.00S,3,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,Missed,1,0.0,0.0,0,h,MISS Salmons  Layup,Missed Shot,Layup Shot,0,0,335,20500001,0020500001,missed shot,layup shot,0020500001
+324,PT03M12.00S,3,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,Bell REBOUND (Off:0 Def:3),Rebound,Unknown,0,0,336,20500001,0020500001,rebound,unknown,0020500001
+325,PT03M05.00S,3,1610612749,MIL,2072,Redd,M. Redd,54,102,12,Made,1,63.0,69.0,132,v,Redd 12' Running Jump Shot (14 PTS) (Bell 1 AST),Made Shot,Running Jump Shot,0,0,337,20500001,0020500001,made shot,running jump shot,0020500001
+326,PT02M41.00S,3,1610612755,PHI,185,Webber,C. Webber,0,0,0,Missed,1,0.0,0.0,0,h,MISS Webber  Layup,Missed Shot,Layup Shot,0,0,338,20500001,0020500001,missed shot,layup shot,0020500001
+327,PT02M38.00S,3,1610612755,PHI,185,Webber,C. Webber,54,40,7,Made,1,65.0,69.0,134,h,Webber 7' Jump Bank Shot (22 PTS),Made Shot,Jump Bank Shot,0,0,340,20500001,0020500001,made shot,jump bank shot,0020500001
+328,PT02M38.00S,3,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:3 Def:9),Rebound,Unknown,0,0,339,20500001,0020500001,rebound,unknown,0020500001
+329,PT02M33.00S,3,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Timeout: Regular (Reg.3 Short 0),Timeout,Regular,0,0,341,20500001,0020500001,timeout,regular,0020500001
+330,PT02M32.00S,3,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd Bad Pass Turnover (P3.T13),Turnover,Bad Pass,0,0,343,20500001,0020500001,turnover,bad pass,0020500001
+330,PT02M32.00S,3,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson STEAL (2 STL),,,0,0,344,20500001,0020500001,,,0020500001
+331,PT02M29.00S,3,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,Williams P.FOUL (P3.T4),Foul,Personal,0,0,345,20500001,0020500001,foul,personal,0020500001
+332,PT02M29.00S,3,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,MISS Iverson Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,346,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+333,PT02M29.00S,3,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Normal Rebound,0,0,347,20500001,0020500001,rebound,normal rebound,0020500001
+334,PT02M29.00S,3,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,66.0,69.0,135,h,Iverson Free Throw 2 of 2 (17 PTS),Free Throw,Free Throw 2 of 2,0,0,348,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+335,PT02M16.00S,3,1610612749,MIL,2072,Redd,M. Redd,113,143,18,Missed,1,0.0,0.0,0,v,MISS Redd 18' Jump Shot,Missed Shot,Jump Shot,0,0,349,20500001,0020500001,missed shot,jump shot,0020500001
+336,PT02M13.00S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter REBOUND (Off:1 Def:1),Rebound,Unknown,0,0,350,20500001,0020500001,rebound,unknown,0020500001
+337,PT02M05.00S,3,1610612755,PHI,185,Webber,C. Webber,115,112,16,Made,1,68.0,69.0,137,h,Webber 16' Jump Shot (24 PTS) (Iverson 8 AST),Made Shot,Jump Shot,0,0,351,20500001,0020500001,made shot,jump shot,0020500001
+338,PT01M36.00S,3,1610612749,MIL,2429,Gadzuric,D. Gadzuric,-133,53,14,Made,1,68.0,71.0,139,v,Gadzuric 14' Jump Shot (8 PTS) (Williams 4 AST),Made Shot,Jump Shot,0,0,352,20500001,0020500001,made shot,jump shot,0020500001
+339,PT02M33.00S,3,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,SUB: Gadzuric FOR Magloire,Substitution,,0,0,342,20500001,0020500001,substitution,,0020500001
+340,PT01M18.00S,3,1610612755,PHI,2422,Salmons,J. Salmons,79,64,10,Made,1,70.0,71.0,141,h,Salmons 10' Fadeaway Jumper (4 PTS),Made Shot,Fadeaway Jump Shot,0,0,353,20500001,0020500001,made shot,fadeaway jump shot,0020500001
+342,PT01M04.00S,3,1610612749,MIL,2590,Williams,M. Williams,29,122,13,Missed,1,0.0,0.0,0,v,MISS Williams 13' Jump Shot,Missed Shot,Jump Shot,0,0,354,20500001,0020500001,missed shot,jump shot,0020500001
+343,PT01M02.00S,3,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Made,1,70.0,73.0,143,v,Bogut  Layup (8 PTS),Made Shot,Layup Shot,0,0,356,20500001,0020500001,made shot,layup shot,0020500001
+344,PT01M02.00S,3,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:4 Def:4),Rebound,Unknown,0,0,355,20500001,0020500001,rebound,unknown,0020500001
+346,PT00M43.20S,3,1610612755,PHI,2422,Salmons,J. Salmons,71,46,8,Made,1,72.0,73.0,145,h,Salmons 8' Fadeaway Jumper (6 PTS),Made Shot,Fadeaway Jump Shot,0,0,357,20500001,0020500001,made shot,fadeaway jump shot,0020500001
+347,PT00M30.90S,3,1610612749,MIL,2590,Williams,M. Williams,-43,143,15,Missed,1,0.0,0.0,0,v,MISS Williams 15' Jump Shot,Missed Shot,Jump Shot,0,0,358,20500001,0020500001,missed shot,jump shot,0020500001
+348,PT00M29.40S,3,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,359,20500001,0020500001,rebound,unknown,0020500001
+349,PT00M05.40S,3,1610612755,PHI,185,Webber,C. Webber,-49,-8,5,Made,1,74.0,73.0,147,h,Webber 5' Hook Shot (26 PTS) (Salmons 2 AST),Made Shot,Hook Shot,0,0,360,20500001,0020500001,made shot,hook shot,0020500001
+350,PT00M00.10S,3,1610612749,MIL,2590,Williams,M. Williams,-117,258,28,Missed,1,0.0,0.0,0,v,MISS Williams 28' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,361,20500001,0020500001,missed shot,jump shot,0020500001
+351,PT00M00.00S,3,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Unknown,0,0,362,20500001,0020500001,rebound,unknown,0020500001
+352,PT00M00.00S,3,0,,0,,,0,0,0,,0,74.0,73.0,147,,End of 3rd Period (8:52 PM EST),period,end,0,0,363,20500001,0020500001,period,end,0020500001
+353,PT12M00.00S,4,0,,0,,,0,0,0,,0,74.0,73.0,147,,Start of 4th Period (8:55 PM EST),period,start,0,0,364,20500001,0020500001,period,start,0020500001
+354,PT11M47.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,59,36,7,Made,1,76.0,73.0,149,h,Salmons 7' Turnaround Jump Shot (8 PTS),Made Shot,Turnaround Jump Shot,0,0,365,20500001,0020500001,made shot,turnaround jump shot,0020500001
+355,PT11M47.00S,4,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,Bell S.FOUL (P2.T1),Foul,Shooting,0,0,366,20500001,0020500001,foul,shooting,0020500001
+356,PT11M47.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,77.0,73.0,150,h,Salmons Free Throw 1 of 1 (9 PTS),Free Throw,Free Throw 1 of 1,0,0,367,20500001,0020500001,free throw,free throw 1 of 1,0020500001
+357,PT11M47.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,SUB: Simmons FOR Redd,Substitution,,0,0,368,20500001,0020500001,substitution,,0020500001
+358,PT11M47.00S,4,1610612749,MIL,2294,Bell,C. Bell,0,0,0,,0,0.0,0.0,0,v,SUB: Ford FOR Bell,Substitution,,0,0,369,20500001,0020500001,substitution,,0020500001
+360,PT11M25.00S,4,1610612749,MIL,2590,Williams,M. Williams,112,174,21,Missed,1,0.0,0.0,0,v,MISS Williams 21' Jump Shot,Missed Shot,Jump Shot,0,0,370,20500001,0020500001,missed shot,jump shot,0020500001
+361,PT11M23.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala REBOUND (Off:1 Def:4),Rebound,Unknown,0,0,371,20500001,0020500001,rebound,unknown,0020500001
+362,PT11M03.00S,4,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,Made,1,79.0,73.0,152,h,Hunter  Slam Dunk (11 PTS) (Iverson 9 AST),Made Shot,Slam Dunk Shot,0,0,372,20500001,0020500001,made shot,slam dunk shot,0020500001
+363,PT10M47.00S,4,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter P.FOUL (P4.T1),Foul,Personal,0,0,373,20500001,0020500001,foul,personal,0020500001
+364,PT10M47.00S,4,1610612749,MIL,2429,Gadzuric,D. Gadzuric,0,0,0,,0,0.0,0.0,0,v,SUB: Magloire FOR Gadzuric,Substitution,,0,0,374,20500001,0020500001,substitution,,0020500001
+365,PT10M47.00S,4,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,SUB: Webber FOR Hunter,Substitution,,0,0,375,20500001,0020500001,substitution,,0020500001
+366,PT10M32.00S,4,1610612749,MIL,389,Kukoc,T. Kukoc,57,247,25,Made,1,79.0,76.0,155,v,Kukoc 25' 3PT Jump Shot (7 PTS) (Magloire 2 AST),Made Shot,Jump Shot,0,0,376,20500001,0020500001,made shot,jump shot,0020500001
+367,PT10M13.00S,4,1610612755,PHI,947,Iverson,A. Iverson,-115,232,26,Made,1,82.0,76.0,158,h,Iverson 26' 3PT Jump Shot (20 PTS) (Salmons 3 AST),Made Shot,Jump Shot,0,0,377,20500001,0020500001,made shot,jump shot,0020500001
+369,PT09M51.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala S.FOUL (P4.T2),Foul,Shooting,0,0,378,20500001,0020500001,foul,shooting,0020500001
+370,PT09M51.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,MISS Ford Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,379,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+371,PT09M51.00S,4,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Rebound,Rebound,Normal Rebound,0,0,380,20500001,0020500001,rebound,normal rebound,0020500001
+372,PT09M51.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,82.0,77.0,159,v,Ford Free Throw 2 of 2 (8 PTS),Free Throw,Free Throw 2 of 2,0,0,381,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+373,PT09M33.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,-99,51,11,Missed,1,0.0,0.0,0,h,MISS Salmons 11' Jump Shot,Missed Shot,Jump Shot,0,0,382,20500001,0020500001,missed shot,jump shot,0020500001
+374,PT09M31.00S,4,1610612755,PHI,185,Webber,C. Webber,0,0,0,Made,1,84.0,77.0,161,h,Webber  Dunk (28 PTS),Made Shot,Dunk Shot,0,0,384,20500001,0020500001,made shot,dunk shot,0020500001
+375,PT09M31.00S,4,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:4 Def:9),Rebound,Unknown,0,0,383,20500001,0020500001,rebound,unknown,0020500001
+376,PT09M02.00S,4,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,Williams Lost Ball Turnover (P1.T14),Turnover,Lost Ball,0,0,385,20500001,0020500001,turnover,lost ball,0020500001
+376,PT09M02.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala STEAL (4 STL),,,0,0,386,20500001,0020500001,,,0020500001
+377,PT08M58.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,Made,1,86.0,77.0,163,h,Iverson  Layup (22 PTS) (Iguodala 3 AST),Made Shot,Layup Shot,0,0,387,20500001,0020500001,made shot,layup shot,0020500001
+378,PT08M55.00S,4,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Timeout: Regular (Reg.4 Short 0),Timeout,Regular,0,0,388,20500001,0020500001,timeout,regular,0020500001
+379,PT08M55.00S,4,1610612749,MIL,2590,Williams,M. Williams,0,0,0,,0,0.0,0.0,0,v,SUB: Redd FOR Williams,Substitution,,0,0,389,20500001,0020500001,substitution,,0020500001
+380,PT08M46.00S,4,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,76ERS T.Foul (Def. 3 Sec Webber ),Foul,Defense 3 Second,0,0,390,20500001,0020500001,foul,defense 3 second,0020500001
+381,PT08M46.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,86.0,78.0,164,v,Redd Free Throw Technical (15 PTS),Free Throw,Free Throw Technical,0,0,391,20500001,0020500001,free throw,free throw technical,0020500001
+382,PT08M32.00S,4,1610612749,MIL,389,Kukoc,T. Kukoc,-172,215,28,Missed,1,0.0,0.0,0,v,MISS Kukoc 28' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,392,20500001,0020500001,missed shot,jump shot,0020500001
+383,PT08M30.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala REBOUND (Off:1 Def:5),Rebound,Unknown,0,0,393,20500001,0020500001,rebound,unknown,0020500001
+384,PT08M15.00S,4,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,Nailon Lost Ball Turnover (P1.T6),Turnover,Lost Ball,0,0,394,20500001,0020500001,turnover,lost ball,0020500001
+384,PT08M15.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd STEAL (1 STL),,,0,0,395,20500001,0020500001,,,0020500001
+385,PT08M09.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala S.FOUL (P5.T3),Foul,Shooting,0,0,396,20500001,0020500001,foul,shooting,0020500001
+386,PT08M09.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,86.0,79.0,165,v,Redd Free Throw 1 of 2 (16 PTS),Free Throw,Free Throw 1 of 2,0,0,397,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+387,PT08M09.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,SUB: Korver FOR Iguodala,Substitution,,0,0,398,20500001,0020500001,substitution,,0020500001
+388,PT08M09.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,86.0,80.0,166,v,Redd Free Throw 2 of 2 (17 PTS),Free Throw,Free Throw 2 of 2,0,0,399,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+389,PT07M56.00S,4,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,Made,1,88.0,80.0,168,h,Nailon  Dunk (6 PTS) (Webber 5 AST),Made Shot,Dunk Shot,0,0,400,20500001,0020500001,made shot,dunk shot,0020500001
+390,PT07M44.00S,4,1610612749,MIL,389,Kukoc,T. Kukoc,74,74,10,Made,1,88.0,82.0,170,v,Kukoc 10' Running Jump Shot (9 PTS),Made Shot,Running Jump Shot,0,0,401,20500001,0020500001,made shot,running jump shot,0020500001
+391,PT07M21.00S,4,1610612755,PHI,947,Iverson,A. Iverson,-69,174,19,Made,1,90.0,82.0,172,h,Iverson 19' Jump Shot (24 PTS),Made Shot,Jump Shot,0,0,402,20500001,0020500001,made shot,jump shot,0020500001
+392,PT07M15.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,Made,1,90.0,84.0,174,v,Simmons  Layup (17 PTS) (Ford 8 AST),Made Shot,Layup Shot,0,0,403,20500001,0020500001,made shot,layup shot,0020500001
+393,PT07M15.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons S.FOUL (P3.T4),Foul,Shooting,0,0,404,20500001,0020500001,foul,shooting,0020500001
+394,PT07M15.00S,4,1610612749,MIL,389,Kukoc,T. Kukoc,0,0,0,,0,0.0,0.0,0,v,SUB: Bogut FOR Kukoc,Substitution,,0,0,405,20500001,0020500001,substitution,,0020500001
+395,PT07M15.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,90.0,85.0,175,v,Simmons Free Throw 1 of 1 (18 PTS),Free Throw,Free Throw 1 of 1,0,0,406,20500001,0020500001,free throw,free throw 1 of 1,0020500001
+396,PT07M03.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson Bad Pass Turnover (P1.T7),Turnover,Bad Pass,0,0,407,20500001,0020500001,turnover,bad pass,0020500001
+397,PT06M51.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,Made,1,90.0,87.0,177,v,Magloire  Dunk (4 PTS) (Ford 9 AST),Made Shot,Dunk Shot,0,0,408,20500001,0020500001,made shot,dunk shot,0020500001
+398,PT06M32.00S,4,1610612755,PHI,185,Webber,C. Webber,-146,0,15,Missed,1,0.0,0.0,0,h,MISS Webber 15' Jump Shot,Missed Shot,Jump Shot,0,0,409,20500001,0020500001,missed shot,jump shot,0020500001
+399,PT06M31.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:3),Rebound,Unknown,0,0,410,20500001,0020500001,rebound,unknown,0020500001
+400,PT06M23.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,105,138,17,Made,1,90.0,89.0,179,v,Simmons 17' Jump Shot (20 PTS) (Ford 10 AST),Made Shot,Jump Shot,0,0,411,20500001,0020500001,made shot,jump shot,0020500001
+401,PT06M19.00S,4,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 4 Short 2),Timeout,Regular,0,0,412,20500001,0020500001,timeout,regular,0020500001
+402,PT06M19.00S,4,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,,0,0.0,0.0,0,h,SUB: Hunter FOR Nailon,Substitution,,0,0,413,20500001,0020500001,substitution,,0020500001
+403,PT06M00.00S,4,1610612755,PHI,185,Webber,C. Webber,-49,54,7,Made,1,92.0,89.0,181,h,Webber 7' Hook Shot (30 PTS),Made Shot,Hook Shot,0,0,414,20500001,0020500001,made shot,hook shot,0020500001
+404,PT05M43.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford Bad Pass Turnover (P4.T15),Turnover,Bad Pass,0,0,415,20500001,0020500001,turnover,bad pass,0020500001
+405,PT05M27.00S,4,1610612755,PHI,947,Iverson,A. Iverson,228,135,26,Made,1,95.0,89.0,184,h,Iverson 26' 3PT Jump Shot (27 PTS) (Salmons 4 AST),Made Shot,Jump Shot,0,0,416,20500001,0020500001,made shot,jump shot,0020500001
+406,PT05M06.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,100,132,17,Missed,1,0.0,0.0,0,v,MISS Magloire 17' Jump Shot,Missed Shot,Jump Shot,0,0,417,20500001,0020500001,missed shot,jump shot,0020500001
+407,PT05M04.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,418,20500001,0020500001,rebound,unknown,0020500001
+408,PT04M47.00S,4,1610612755,PHI,947,Iverson,A. Iverson,98,61,12,Missed,1,0.0,0.0,0,h,MISS Iverson 12' Jump Shot,Missed Shot,Jump Shot,0,0,419,20500001,0020500001,missed shot,jump shot,0020500001
+409,PT04M45.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:4),Rebound,Unknown,0,0,420,20500001,0020500001,rebound,unknown,0020500001
+410,PT04M38.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,Missed,1,0.0,0.0,0,v,MISS Redd  Layup,Missed Shot,Layup Shot,0,0,421,20500001,0020500001,missed shot,layup shot,0020500001
+410,PT04M38.00S,4,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter BLOCK (3 BLK),,,0,0,422,20500001,0020500001,,,0020500001
+411,PT04M37.00S,4,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver REBOUND (Off:0 Def:1),Rebound,Unknown,0,0,423,20500001,0020500001,rebound,unknown,0020500001
+412,PT04M21.00S,4,1610612755,PHI,2594,Korver,K. Korver,-2,199,20,Missed,1,0.0,0.0,0,h,MISS Korver 20' Jump Shot,Missed Shot,Jump Shot,0,0,424,20500001,0020500001,missed shot,jump shot,0020500001
+413,PT04M19.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:5),Rebound,Unknown,0,0,425,20500001,0020500001,rebound,unknown,0020500001
+414,PT04M16.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson S.FOUL (P3.PN),Foul,Shooting,0,0,426,20500001,0020500001,foul,shooting,0020500001
+415,PT04M16.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,95.0,90.0,185,v,Ford Free Throw 1 of 2 (9 PTS),Free Throw,Free Throw 1 of 2,0,0,427,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+416,PT04M16.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,95.0,91.0,186,v,Ford Free Throw 2 of 2 (10 PTS),Free Throw,Free Throw 2 of 2,0,0,428,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+417,PT04M05.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons P.FOUL (P4.T2),Foul,Personal,0,0,429,20500001,0020500001,foul,personal,0020500001
+418,PT03M59.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,62,38,7,Missed,1,0.0,0.0,0,h,MISS Salmons 7' Jump Shot,Missed Shot,Jump Shot,0,0,430,20500001,0020500001,missed shot,jump shot,0020500001
+418,PT03M59.00S,4,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut BLOCK (2 BLK),,,0,0,431,20500001,0020500001,,,0020500001
+419,PT03M57.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:4 Def:4),Rebound,Unknown,0,0,432,20500001,0020500001,rebound,unknown,0020500001
+420,PT03M52.00S,4,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Missed,1,0.0,0.0,0,v,MISS Bogut  Layup,Missed Shot,Layup Shot,0,0,433,20500001,0020500001,missed shot,layup shot,0020500001
+421,PT03M51.00S,4,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Hunter REBOUND (Off:1 Def:3),Rebound,Unknown,0,0,434,20500001,0020500001,rebound,unknown,0020500001
+422,PT03M36.00S,4,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut S.FOUL (P4.T3),Foul,Shooting,0,0,435,20500001,0020500001,foul,shooting,0020500001
+423,PT03M36.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,96.0,91.0,187,h,Iverson Free Throw 1 of 2 (28 PTS),Free Throw,Free Throw 1 of 2,0,0,436,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+424,PT03M36.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,97.0,91.0,188,h,Iverson Free Throw 2 of 2 (29 PTS),Free Throw,Free Throw 2 of 2,0,0,437,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+425,PT03M36.00S,4,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,SUB: Iguodala FOR Korver,Substitution,,0,0,438,20500001,0020500001,substitution,,0020500001
+427,PT03M27.00S,4,1610612749,MIL,2072,Redd,M. Redd,-13,199,20,Made,1,97.0,93.0,190,v,Redd 20' Jump Shot (19 PTS),Made Shot,Jump Shot,0,0,439,20500001,0020500001,made shot,jump shot,0020500001
+429,PT03M11.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,44,120,13,Missed,1,0.0,0.0,0,h,MISS Salmons 13' Jump Shot,Missed Shot,Jump Shot,0,0,440,20500001,0020500001,missed shot,jump shot,0020500001
+430,PT03M09.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:8),Rebound,Unknown,0,0,441,20500001,0020500001,rebound,unknown,0020500001
+431,PT03M04.00S,4,1610612749,MIL,2551,Ford,T. Ford,74,22,8,Made,1,97.0,95.0,192,v,Ford 8' Running Jump Shot (12 PTS),Made Shot,Running Jump Shot,0,0,442,20500001,0020500001,made shot,running jump shot,0020500001
+432,PT02M45.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire S.FOUL (P4.T4),Foul,Shooting,0,0,443,20500001,0020500001,foul,shooting,0020500001
+433,PT02M45.00S,4,0,,0,,,0,0,0,,0,0.0,0.0,0,,Timeout: Official,Timeout,Official,0,0,444,20500001,0020500001,timeout,official,0020500001
+434,PT02M45.00S,4,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,98.0,95.0,193,h,Webber Free Throw 1 of 2 (31 PTS),Free Throw,Free Throw 1 of 2,0,0,445,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+435,PT02M45.00S,4,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,99.0,95.0,194,h,Webber Free Throw 2 of 2 (32 PTS),Free Throw,Free Throw 2 of 2,0,0,446,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+436,PT02M22.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford Lost Ball Turnover (P5.T16),Turnover,Lost Ball,0,0,447,20500001,0020500001,turnover,lost ball,0020500001
+436,PT02M22.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala STEAL (5 STL),,,0,0,448,20500001,0020500001,,,0020500001
+437,PT02M20.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons S.FOUL (P5.PN),Foul,Shooting,0,0,449,20500001,0020500001,foul,shooting,0020500001
+438,PT02M20.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,100.0,95.0,195,h,Iverson Free Throw 1 of 2 (30 PTS),Free Throw,Free Throw 1 of 2,0,0,450,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+439,PT02M20.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,101.0,95.0,196,h,Iverson Free Throw 2 of 2 (31 PTS),Free Throw,Free Throw 2 of 2,0,0,451,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+440,PT02M06.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire Lost Ball Turnover (P6.T17),Turnover,Lost Ball,0,0,452,20500001,0020500001,turnover,lost ball,0020500001
+440,PT02M06.00S,4,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,,0,0.0,0.0,0,h,Iverson STEAL (3 STL),,,0,0,453,20500001,0020500001,,,0020500001
+441,PT02M02.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire S.FOUL (P5.PN),Foul,Shooting,0,0,454,20500001,0020500001,foul,shooting,0020500001
+442,PT02M02.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,MISS Salmons Free Throw 1 of 2,Free Throw,Free Throw 1 of 2,0,0,455,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+443,PT02M02.00S,4,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Normal Rebound,0,0,456,20500001,0020500001,rebound,normal rebound,0020500001
+444,PT02M02.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,102.0,95.0,197,h,Salmons Free Throw 2 of 2 (10 PTS),Free Throw,Free Throw 2 of 2,0,0,457,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+445,PT01M42.00S,4,1610612749,MIL,2072,Redd,M. Redd,-145,-8,15,Missed,1,0.0,0.0,0,v,MISS Redd 15' Jump Shot,Missed Shot,Jump Shot,0,0,458,20500001,0020500001,missed shot,jump shot,0020500001
+446,PT01M41.00S,4,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,459,20500001,0020500001,rebound,unknown,0020500001
+447,PT01M24.00S,4,1610612755,PHI,947,Iverson,A. Iverson,-141,109,18,Missed,1,0.0,0.0,0,h,MISS Iverson 18' Jump Shot,Missed Shot,Jump Shot,0,0,460,20500001,0020500001,missed shot,jump shot,0020500001
+448,PT01M22.00S,4,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire REBOUND (Off:0 Def:9),Rebound,Unknown,0,0,461,20500001,0020500001,rebound,unknown,0020500001
+449,PT01M16.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,Missed,1,0.0,0.0,0,v,MISS Ford  Layup,Missed Shot,Layup Shot,0,0,462,20500001,0020500001,missed shot,layup shot,0020500001
+450,PT01M14.00S,4,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:5 Def:4),Rebound,Unknown,0,0,463,20500001,0020500001,rebound,unknown,0020500001
+451,PT01M10.00S,4,0,,1610612749,,,0,0,0,,0,0.0,0.0,0,v,Bucks Timeout: Regular (Reg.5 Short 0),Timeout,Regular,0,0,464,20500001,0020500001,timeout,regular,0020500001
+452,PT01M07.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,Iguodala S.FOUL (P6.PN),Foul,Shooting,0,0,465,20500001,0020500001,foul,shooting,0020500001
+453,PT01M07.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,102.0,96.0,198,v,Redd Free Throw 1 of 2 (20 PTS),Free Throw,Free Throw 1 of 2,0,0,466,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+454,PT01M07.00S,4,1610612755,PHI,2738,Iguodala,A. Iguodala,0,0,0,,0,0.0,0.0,0,h,SUB: Korver FOR Iguodala,Substitution,,0,0,467,20500001,0020500001,substitution,,0020500001
+455,PT01M07.00S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,102.0,97.0,199,v,Redd Free Throw 2 of 2 (21 PTS),Free Throw,Free Throw 2 of 2,0,0,468,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+456,PT00M47.90S,4,1610612755,PHI,947,Iverson,A. Iverson,143,104,18,Missed,1,0.0,0.0,0,h,MISS Iverson 18' Jump Shot,Missed Shot,Jump Shot,0,0,469,20500001,0020500001,missed shot,jump shot,0020500001
+457,PT00M45.90S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:6),Rebound,Unknown,0,0,470,20500001,0020500001,rebound,unknown,0020500001
+458,PT00M41.00S,4,1610612749,MIL,2551,Ford,T. Ford,0,0,0,Made,1,102.0,99.0,201,v,Ford  Driving Layup (14 PTS),Made Shot,Driving Layup Shot,0,0,471,20500001,0020500001,made shot,driving layup shot,0020500001
+459,PT00M18.90S,4,1610612755,PHI,185,Webber,C. Webber,-72,49,9,Missed,1,0.0,0.0,0,h,MISS Webber 9' Jump Shot,Missed Shot,Jump Shot,0,0,472,20500001,0020500001,missed shot,jump shot,0020500001
+460,PT00M17.70S,4,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd REBOUND (Off:1 Def:2),Rebound,Unknown,0,0,473,20500001,0020500001,rebound,unknown,0020500001
+461,PT00M01.60S,4,1610612749,MIL,2072,Redd,M. Redd,-130,229,26,Made,1,102.0,102.0,204,v,Redd 26' 3PT Jump Shot (24 PTS) (Ford 11 AST),Made Shot,Jump Shot,0,0,474,20500001,0020500001,made shot,jump shot,0020500001
+462,PT00M01.60S,4,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 5 Short 2),Timeout,Regular,0,0,475,20500001,0020500001,timeout,regular,0020500001
+463,PT00M00.10S,4,1610612755,PHI,185,Webber,C. Webber,-169,35,17,Missed,1,0.0,0.0,0,h,MISS Webber 17' Jump Shot,Missed Shot,Jump Shot,0,0,476,20500001,0020500001,missed shot,jump shot,0020500001
+464,PT00M00.00S,4,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Rebound,Rebound,Unknown,0,0,477,20500001,0020500001,rebound,unknown,0020500001
+465,PT00M00.00S,4,0,,0,,,0,0,0,,0,102.0,102.0,204,,End of 4th Period (9:28 PM EST),period,end,0,0,478,20500001,0020500001,period,end,0020500001
+467,PT05M00.00S,5,0,,0,,,0,0,0,,0,102.0,102.0,204,,Start of 1st OT (9:31 PM EST),period,start,0,0,479,20500001,0020500001,period,start,0020500001
+468,PT05M00.00S,5,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,Jump Ball Hunter vs. Bogut: Tip to Iverson,Jump Ball,,0,0,480,20500001,0020500001,jump ball,,0020500001
+470,PT04M39.00S,5,1610612755,PHI,947,Iverson,A. Iverson,-94,82,12,Missed,1,0.0,0.0,0,h,MISS Iverson 12' Jump Shot,Missed Shot,Jump Shot,0,0,481,20500001,0020500001,missed shot,jump shot,0020500001
+471,PT04M37.00S,5,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:7),Rebound,Unknown,0,0,482,20500001,0020500001,rebound,unknown,0020500001
+472,PT04M34.00S,5,1610612749,MIL,2551,Ford,T. Ford,135,105,17,Missed,1,0.0,0.0,0,v,MISS Ford 17' Jump Shot,Missed Shot,Jump Shot,0,0,483,20500001,0020500001,missed shot,jump shot,0020500001
+473,PT04M32.00S,5,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver REBOUND (Off:0 Def:2),Rebound,Unknown,0,0,484,20500001,0020500001,rebound,unknown,0020500001
+474,PT04M15.00S,5,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber OFF.Foul (P3),Foul,Offensive,0,0,485,20500001,0020500001,foul,offensive,0020500001
+475,PT04M15.00S,5,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber Foul Turnover (P3.T8),Turnover,Foul,0,0,486,20500001,0020500001,turnover,foul,0020500001
+476,PT04M02.00S,5,1610612749,MIL,2072,Redd,M. Redd,121,135,18,Made,1,102.0,104.0,206,v,Redd 18' Jump Shot (26 PTS) (Ford 12 AST),Made Shot,Jump Shot,0,0,487,20500001,0020500001,made shot,jump shot,0020500001
+477,PT03M45.00S,5,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,Missed,1,0.0,0.0,0,h,MISS Hunter  Layup,Missed Shot,Layup Shot,0,0,488,20500001,0020500001,missed shot,layup shot,0020500001
+477,PT03M45.00S,5,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut BLOCK (3 BLK),,,0,0,489,20500001,0020500001,,,0020500001
+478,PT03M43.00S,5,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber REBOUND (Off:5 Def:9),Rebound,Unknown,0,0,490,20500001,0020500001,rebound,unknown,0020500001
+479,PT03M34.00S,5,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,Magloire P.FOUL (P6.T1),Foul,Personal,0,0,491,20500001,0020500001,foul,personal,0020500001
+480,PT03M34.00S,5,1610612749,MIL,2048,Magloire,J. Magloire,0,0,0,,0,0.0,0.0,0,v,SUB: Kukoc FOR Magloire,Substitution,,0,0,492,20500001,0020500001,substitution,,0020500001
+481,PT03M25.00S,5,1610612755,PHI,947,Iverson,A. Iverson,-108,20,11,Made,1,104.0,104.0,208,h,Iverson 11' Running Jump Shot (33 PTS),Made Shot,Running Jump Shot,0,0,493,20500001,0020500001,made shot,running jump shot,0020500001
+482,PT03M13.00S,5,1610612749,MIL,2072,Redd,M. Redd,67,137,15,Made,1,104.0,106.0,210,v,Redd 15' Jump Shot (28 PTS) (Ford 13 AST),Made Shot,Jump Shot,0,0,494,20500001,0020500001,made shot,jump shot,0020500001
+484,PT02M57.00S,5,1610612755,PHI,2594,Korver,K. Korver,210,156,26,Missed,1,0.0,0.0,0,h,MISS Korver 26' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,495,20500001,0020500001,missed shot,jump shot,0020500001
+485,PT02M55.00S,5,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,0.0,0.0,0,v,Ford REBOUND (Off:1 Def:8),Rebound,Unknown,0,0,496,20500001,0020500001,rebound,unknown,0020500001
+486,PT02M42.00S,5,1610612749,MIL,389,Kukoc,T. Kukoc,-172,30,17,Missed,1,0.0,0.0,0,v,MISS Kukoc 17' Jump Shot,Missed Shot,Jump Shot,0,0,497,20500001,0020500001,missed shot,jump shot,0020500001
+487,PT02M40.00S,5,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons REBOUND (Off:1 Def:3),Rebound,Unknown,0,0,498,20500001,0020500001,rebound,unknown,0020500001
+488,PT02M32.00S,5,1610612755,PHI,185,Webber,C. Webber,130,76,15,Missed,1,0.0,0.0,0,h,MISS Webber 15' Jump Shot,Missed Shot,Jump Shot,0,0,499,20500001,0020500001,missed shot,jump shot,0020500001
+489,PT02M30.00S,5,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:5 Def:5),Rebound,Unknown,0,0,500,20500001,0020500001,rebound,unknown,0020500001
+490,PT02M18.00S,5,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Made,1,104.0,108.0,212,v,Bogut  Layup (10 PTS) (Simmons 2 AST),Made Shot,Layup Shot,0,0,501,20500001,0020500001,made shot,layup shot,0020500001
+491,PT02M14.00S,5,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 6 Short 2),Timeout,Regular,0,0,502,20500001,0020500001,timeout,regular,0020500001
+492,PT01M56.00S,5,1610612755,PHI,947,Iverson,A. Iverson,0,135,14,Missed,1,0.0,0.0,0,h,MISS Iverson 14' Jump Shot,Missed Shot,Jump Shot,0,0,503,20500001,0020500001,missed shot,jump shot,0020500001
+493,PT01M54.00S,5,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,0.0,0.0,0,v,Bogut REBOUND (Off:4 Def:5),Rebound,Unknown,0,0,504,20500001,0020500001,rebound,unknown,0020500001
+494,PT01M40.00S,5,1610612755,PHI,2594,Korver,K. Korver,0,0,0,,0,0.0,0.0,0,h,Korver S.FOUL (P5.T1),Foul,Shooting,0,0,505,20500001,0020500001,foul,shooting,0020500001
+495,PT01M40.00S,5,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,104.0,109.0,213,v,Simmons Free Throw 1 of 2 (21 PTS),Free Throw,Free Throw 1 of 2,0,0,506,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+496,PT01M40.00S,5,1610612755,PHI,2212,Hunter,S. Hunter,0,0,0,,0,0.0,0.0,0,h,SUB: Nailon FOR Hunter,Substitution,,0,0,507,20500001,0020500001,substitution,,0020500001
+497,PT01M40.00S,5,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,104.0,110.0,214,v,Simmons Free Throw 2 of 2 (22 PTS),Free Throw,Free Throw 2 of 2,0,0,508,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+498,PT01M29.00S,5,1610612755,PHI,185,Webber,C. Webber,21,248,25,Missed,1,0.0,0.0,0,h,MISS Webber 25' 3PT Jump Shot,Missed Shot,Jump Shot,0,0,509,20500001,0020500001,missed shot,jump shot,0020500001
+499,PT01M27.00S,5,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:5 Def:6),Rebound,Unknown,0,0,510,20500001,0020500001,rebound,unknown,0020500001
+500,PT01M11.00S,5,1610612749,MIL,2072,Redd,M. Redd,138,179,23,Missed,1,0.0,0.0,0,v,MISS Redd 23' Jump Shot,Missed Shot,Jump Shot,0,0,511,20500001,0020500001,missed shot,jump shot,0020500001
+501,PT01M08.00S,5,1610612749,MIL,2250,Simmons,B. Simmons,0,0,0,,0,0.0,0.0,0,v,Simmons REBOUND (Off:6 Def:6),Rebound,Unknown,0,0,512,20500001,0020500001,rebound,unknown,0020500001
+502,PT00M49.10S,5,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,Made,1,104.0,112.0,216,v,Bogut  Layup (12 PTS) (Ford 14 AST),Made Shot,Layup Shot,0,0,513,20500001,0020500001,made shot,layup shot,0020500001
+503,PT00M49.10S,5,1610612755,PHI,185,Webber,C. Webber,0,0,0,,0,0.0,0.0,0,h,Webber S.FOUL (P4.PN),Foul,Shooting,0,0,514,20500001,0020500001,foul,shooting,0020500001
+504,PT00M49.10S,5,1610612749,MIL,101106,Bogut,A. Bogut,0,0,0,,0,104.0,113.0,217,v,Bogut Free Throw 1 of 1 (13 PTS),Free Throw,Free Throw 1 of 1,0,0,515,20500001,0020500001,free throw,free throw 1 of 1,0020500001
+505,PT00M49.10S,5,0,,1610612755,,,0,0,0,,0,0.0,0.0,0,h,76ERS Timeout: Regular (Full 7 Short 2),Timeout,Regular,0,0,516,20500001,0020500001,timeout,regular,0020500001
+506,PT00M41.90S,5,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,Missed,1,0.0,0.0,0,h,MISS Iverson  Layup,Missed Shot,Layup Shot,0,0,517,20500001,0020500001,missed shot,layup shot,0020500001
+507,PT00M38.70S,5,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,0.0,0.0,0,v,Redd REBOUND (Off:1 Def:3),Rebound,Unknown,0,0,518,20500001,0020500001,rebound,unknown,0020500001
+508,PT00M38.70S,5,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons P.FOUL (P4.PN),Foul,Personal,0,0,519,20500001,0020500001,foul,personal,0020500001
+509,PT00M38.70S,5,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,104.0,114.0,218,v,Redd Free Throw 1 of 2 (29 PTS),Free Throw,Free Throw 1 of 2,0,0,520,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+511,PT00M38.70S,5,1610612749,MIL,2072,Redd,M. Redd,0,0,0,,0,104.0,115.0,219,v,Redd Free Throw 2 of 2 (30 PTS),Free Throw,Free Throw 2 of 2,0,0,521,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+512,PT00M31.00S,5,1610612755,PHI,1924,Nailon,L. Nailon,0,0,0,Made,1,106.0,115.0,221,h,Nailon  Layup (8 PTS) (Salmons 5 AST),Made Shot,Layup Shot,0,0,522,20500001,0020500001,made shot,layup shot,0020500001
+513,PT00M29.40S,5,1610612755,PHI,2422,Salmons,J. Salmons,0,0,0,,0,0.0,0.0,0,h,Salmons P.FOUL (P5.PN),Foul,Personal,0,0,523,20500001,0020500001,foul,personal,0020500001
+514,PT00M29.40S,5,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,106.0,116.0,222,v,Ford Free Throw 1 of 2 (15 PTS),Free Throw,Free Throw 1 of 2,0,0,524,20500001,0020500001,free throw,free throw 1 of 2,0020500001
+515,PT00M29.40S,5,1610612749,MIL,2551,Ford,T. Ford,0,0,0,,0,106.0,117.0,223,v,Ford Free Throw 2 of 2 (16 PTS),Free Throw,Free Throw 2 of 2,0,0,525,20500001,0020500001,free throw,free throw 2 of 2,0020500001
+516,PT00M22.90S,5,1610612755,PHI,947,Iverson,A. Iverson,0,0,0,Made,1,108.0,117.0,225,h,Iverson  Driving Layup (35 PTS),Made Shot,Driving Layup Shot,0,0,526,20500001,0020500001,made shot,driving layup shot,0020500001
+517,PT00M00.00S,5,0,,0,,,0,0,0,,0,108.0,117.0,225,,End of 1st OT (9:44 PM EST),period,end,0,0,527,20500001,0020500001,period,end,0020500001

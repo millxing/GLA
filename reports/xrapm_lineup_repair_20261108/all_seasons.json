@@ -1,0 +1,781 @@
+{
+  "2000-01": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1189,
+    "valid_time": 0.9964380038921323,
+    "valid_segments": 0.9962211791102058,
+    "invalid_games": 25,
+    "errors": {
+      "1610612760:ambiguous_period": 17,
+      "1610612741:ambiguous_period": 13,
+      "1610612753:ambiguous_period": 12,
+      "1610612753:inconsistent_period:event=505:MISS Outlaw Free Throw 1 of 2": 10,
+      "1610612754:ambiguous_period": 10,
+      "1610612755:inconsistent_period:event=136:SUB: Ratliff FOR Lynch": 9,
+      "1610612766:ambiguous_period": 7,
+      "1610612752:ambiguous_period": 7,
+      "1610612764:inconsistent_period:event=203:Ekezie REBOUND (Off:3 Def:2)": 5,
+      "1610612743:inconsistent_period:event=149:Strickland Free Throw 1 of 2 (1 PTS)": 5,
+      "1610612760:inconsistent_period:event=443:Barry  3PT Jump Shot (8 PTS) (Mason 1 AST)": 5,
+      "1610612762:ambiguous_period": 4,
+      "1610612745:ambiguous_period; 1610612754:ambiguous_period": 4,
+      "1610612759:ambiguous_period": 4,
+      "1610612750:ambiguous_period; 1610612754:ambiguous_period": 3
+    },
+    "seconds": 16.6
+  },
+  "2001-02": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1189,
+    "valid_time": 0.9960847094854438,
+    "valid_segments": 0.9964770861322585,
+    "invalid_games": 30,
+    "errors": {
+      "1610612753:ambiguous_period": 11,
+      "1610612754:ambiguous_period": 11,
+      "1610612751:ambiguous_period": 10,
+      "1610612756:ambiguous_period": 7,
+      "1610612758:ambiguous_period": 7,
+      "1610612742:ambiguous_period": 7,
+      "1610612741:ambiguous_period": 6,
+      "1610612757:ambiguous_period": 6,
+      "1610612745:ambiguous_period": 5,
+      "1610612737:inconsistent_period:event=202:Mottola Bad Pass Turnover (P1.T10)": 5,
+      "1610612737:ambiguous_period": 4,
+      "1610612749:inconsistent_period:event=80:Thomas REBOUND (Off:0 Def:1)": 4,
+      "1610612762:ambiguous_period": 4,
+      "1610612760:inconsistent_period:event=134:Barry S.FOUL (P2.T2)": 4,
+      "1610612750:ambiguous_period": 4
+    },
+    "seconds": 16.5
+  },
+  "2002-03": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1189,
+    "valid_time": 0.9965068993083313,
+    "valid_segments": 0.9962406015037594,
+    "invalid_games": 28,
+    "errors": {
+      "1610612737:ambiguous_period": 18,
+      "1610612741:ambiguous_period": 17,
+      "1610612759:ambiguous_period": 9,
+      "1610612760:inconsistent_period:event=451:Barry OFF.Foul (P4)": 9,
+      "1610612754:ambiguous_period": 7,
+      "1610612765:ambiguous_period": 7,
+      "1610612737:inconsistent_period:event=332:Abdur-Rahim REBOUND (Off:3 Def:6)": 6,
+      "1610612750:ambiguous_period": 6,
+      "1610612757:ambiguous_period": 6,
+      "1610612751:ambiguous_period": 5,
+      "1610612741:inconsistent_period:event=512:Hoiberg STEAL (2 STL)": 5,
+      "1610612763:ambiguous_period": 4,
+      "1610612758:ambiguous_period": 4,
+      "1610612745:ambiguous_period": 4,
+      "1610612746:ambiguous_period": 4
+    },
+    "seconds": 16.5
+  },
+  "2003-04": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1189,
+    "valid_time": 0.9946065382674809,
+    "valid_segments": 0.99474507720013,
+    "invalid_games": 34,
+    "errors": {
+      "1610612760:ambiguous_period": 12,
+      "1610612749:ambiguous_period": 11,
+      "1610612741:ambiguous_period": 11,
+      "1610612754:ambiguous_period": 10,
+      "1610612763:ambiguous_period": 9,
+      "1610612737:ambiguous_period": 9,
+      "1610612748:ambiguous_period; 1610612742:ambiguous_period": 8,
+      "1610612747:ambiguous_period": 8,
+      "1610612757:inconsistent_period:event=177:MISS Randolph  Layup": 8,
+      "1610612748:ambiguous_period": 8,
+      "1610612739:ambiguous_period": 8,
+      "1610612761:inconsistent_period:event=380:Bosh REBOUND (Off:0 Def:8)": 7,
+      "1610612738:inconsistent_period:event=208:SUB: Pierce FOR Welsch": 7,
+      "1610612745:inconsistent_period:event=132:Mobley 21' Jump Shot (4 PTS) (Piatkowski 1 AST)": 7,
+      "1610612750:ambiguous_period": 6
+    },
+    "seconds": 16.3
+  },
+  "2004-05": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9970756302521009,
+    "valid_segments": 0.9971578721578721,
+    "invalid_games": 24,
+    "errors": {
+      "1610612746:ambiguous_period": 10,
+      "1610612766:inconsistent_period:event=479:Hart Free Throw 1 of 2 (4 PTS)": 10,
+      "1610612760:ambiguous_period": 9,
+      "1610612747:ambiguous_period": 8,
+      "1610612753:inconsistent_period:event=453:SUB: Stevenson FOR Augmon": 8,
+      "1610612739:ambiguous_period": 7,
+      "1610612746:ambiguous_period; 1610612748:ambiguous_period": 6,
+      "1610612737:ambiguous_period": 5,
+      "1610612740:inconsistent_period:event=181:MISS Harrington  Layup": 5,
+      "1610612749:ambiguous_period": 5,
+      "1610612751:ambiguous_period": 4,
+      "1610612745:ambiguous_period": 4,
+      "1610612738:ambiguous_period": 4,
+      "1610612759:inconsistent_period:event=110:MISS Ginobili  Layup": 3,
+      "1610612758:ambiguous_period": 3
+    },
+    "seconds": 17.4
+  },
+  "2005-06": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9909831248425824,
+    "valid_segments": 0.9934865694137912,
+    "invalid_games": 43,
+    "errors": {
+      "1610612748:ambiguous_period": 11,
+      "1610612763:ambiguous_period": 11,
+      "1610612750:ambiguous_period": 9,
+      "1610612746:inconsistent_period:event=249:SUB: N'Dong FOR Brand": 9,
+      "1610612755:ambiguous_period": 8,
+      "1610612746:inconsistent_period:event=147:SUB: N'Dong FOR Baker": 8,
+      "1610612746:inconsistent_period:event=476:SUB: N'Dong FOR Ross": 8,
+      "1610612758:ambiguous_period": 7,
+      "1610612752:inconsistent_period:event=450:J. Rose STEAL (1 STL)": 7,
+      "1610612747:ambiguous_period": 7,
+      "1610612746:inconsistent_period:event=161:SUB: N'Dong FOR Ewing": 7,
+      "1610612746:inconsistent_period:event=134:SUB: N'Dong FOR Brand": 6,
+      "1610612743:ambiguous_period": 6,
+      "1610612752:ambiguous_period": 6,
+      "1610612746:inconsistent_period:event=375:SUB: N'Dong FOR Kaman": 6
+    },
+    "seconds": 17.5
+  },
+  "2006-07": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9962568191355434,
+    "valid_segments": 0.9962880475129918,
+    "invalid_games": 29,
+    "errors": {
+      "1610612766:ambiguous_period": 15,
+      "1610612750:ambiguous_period": 14,
+      "1610612746:ambiguous_period": 10,
+      "1610612749:ambiguous_period": 10,
+      "1610612748:inconsistent_period:event=208:MISS Walker  Layup": 8,
+      "1610612748:inconsistent_period:event=247:Posey Non-Unsportsmanlike (P0.T0)": 8,
+      "1610612757:ambiguous_period": 8,
+      "1610612738:ambiguous_period": 7,
+      "1610612752:inconsistent_period:event=383:Collins REBOUND (Off:1 Def:3)": 6,
+      "1610612747:ambiguous_period": 6,
+      "1610612749:inconsistent_period:event=448:SUB: McRay FOR Bell": 5,
+      "1610612749:inconsistent_period:event=437:SUB: McRay FOR Redd": 5,
+      "1610612752:ambiguous_period": 5,
+      "1610612763:ambiguous_period": 4,
+      "1610612762:inconsistent_period:event=68:Harpring P.FOUL (P1.T2)": 4
+    },
+    "seconds": 17.8
+  },
+  "2007-08": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "316e2e83f1240e4c46e2d8e5ff5b1450b21aabe1585d381cb4a91ad4733be807",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9969197104864501,
+    "valid_segments": 0.9971023462555562,
+    "invalid_games": 24,
+    "errors": {
+      "1610612739:ambiguous_period": 14,
+      "1610612755:ambiguous_period": 8,
+      "1610612752:ambiguous_period": 7,
+      "1610612737:ambiguous_period": 7,
+      "1610612764:ambiguous_period": 7,
+      "1610612749:ambiguous_period": 6,
+      "1610612738:inconsistent_period:event=212:Perkins REBOUND (Off:1 Def:2)": 6,
+      "1610612745:ambiguous_period": 6,
+      "1610612759:ambiguous_period": 5,
+      "1610612763:ambiguous_period": 5,
+      "1610612757:ambiguous_period": 5,
+      "1610612747:ambiguous_period; 1610612742:ambiguous_period": 4,
+      "1610612744:ambiguous_period": 4,
+      "1610612766:ambiguous_period; 1610612765:ambiguous_period": 4,
+      "1610612766:inconsistent_period:event=293:Mohammed Lane Violation Turnover (P1.T11)": 4
+    },
+    "seconds": 17.4
+  },
+  "2008-09": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.995005465399815,
+    "valid_segments": 0.9952791050327602,
+    "invalid_games": 36,
+    "errors": {
+      "1610612744:ambiguous_period": 20,
+      "1610612749:ambiguous_period": 18,
+      "1610612752:ambiguous_period": 15,
+      "1610612745:ambiguous_period": 10,
+      "1610612747:inconsistent_period:event=520:SUB: Yue FOR Vujacic": 8,
+      "1610612747:inconsistent_period:event=187:SUB: Yue FOR Fisher": 8,
+      "1610612747:inconsistent_period:event=301:SUB: Yue FOR Fisher": 7,
+      "1610612747:inconsistent_period:event=568:SUB: Yue FOR Bryant": 7,
+      "1610612747:ambiguous_period": 7,
+      "1610612746:ambiguous_period": 6,
+      "1610612748:ambiguous_period": 6,
+      "1610612765:ambiguous_period": 5,
+      "1610612762:ambiguous_period": 5,
+      "1610612745:inconsistent_period:event=69:Landry REBOUND (Off:0 Def:1)": 4,
+      "1610612740:ambiguous_period": 4
+    },
+    "seconds": 17.4
+  },
+  "2009-10": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9968544995794786,
+    "valid_segments": 0.9968116602140742,
+    "invalid_games": 28,
+    "errors": {
+      "1610612741:ambiguous_period": 17,
+      "1610612758:ambiguous_period": 11,
+      "1610612755:inconsistent_period:event=475:SUB: Carney FOR Speights": 10,
+      "1610612742:ambiguous_period": 10,
+      "1610612757:ambiguous_period": 9,
+      "1610612752:ambiguous_period": 7,
+      "1610612749:ambiguous_period": 7,
+      "1610612747:ambiguous_period": 6,
+      "1610612752:inconsistent_period:event=547:MISS Gallinari 26' 3PT Jump Shot": 5,
+      "1610612751:inconsistent_period:event=424:MISS Hassell 20' Jump Shot": 5,
+      "1610612765:ambiguous_period": 5,
+      "1610612745:ambiguous_period": 4,
+      "1610612748:ambiguous_period": 3,
+      "1610612763:ambiguous_period": 3,
+      "1610612755:ambiguous_period": 3
+    },
+    "seconds": 17.6
+  },
+  "2010-11": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9970758759768087,
+    "valid_segments": 0.9970962698235426,
+    "invalid_games": 25,
+    "errors": {
+      "1610612746:ambiguous_period": 11,
+      "1610612751:ambiguous_period": 9,
+      "1610612755:inconsistent_period:event=505:SUB: Young FOR Battie": 7,
+      "1610612745:ambiguous_period": 7,
+      "1610612738:inconsistent_period:event=432:SUB: Pierce FOR Davis": 6,
+      "1610612764:inconsistent_period:event=173:SUB: Crawford FOR Wall": 6,
+      "1610612738:inconsistent_period:event=116:MISS Harangody 20' Jump Shot": 5,
+      "1610612744:ambiguous_period": 5,
+      "1610612764:ambiguous_period": 5,
+      "1610612740:ambiguous_period": 5,
+      "1610612765:ambiguous_period": 5,
+      "1610612762:ambiguous_period": 5,
+      "1610612763:ambiguous_period": 4,
+      "1610612763:inconsistent_period:event=463:SUB: Carroll FOR Henry": 4,
+      "1610612758:inconsistent_period:event=547:SUB: Jeter FOR Cousins": 4
+    },
+    "seconds": 18.2
+  },
+  "2011-12": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 990,
+    "valid_time": 0.9956998225654942,
+    "valid_segments": 0.9963542031830611,
+    "invalid_games": 29,
+    "errors": {
+      "1610612762:ambiguous_period": 11,
+      "1610612754:inconsistent_period:event=300:MISS George 12' Jump Shot": 8,
+      "1610612753:ambiguous_period": 8,
+      "1610612748:ambiguous_period": 5,
+      "1610612766:ambiguous_period": 5,
+      "1610612743:ambiguous_period": 5,
+      "1610612761:ambiguous_period": 5,
+      "1610612756:ambiguous_period": 5,
+      "1610612737:ambiguous_period": 5,
+      "1610612762:inconsistent_period:event=358:Kanter P.FOUL (P2.T3)": 4,
+      "1610612742:ambiguous_period; 1610612757:ambiguous_period": 4,
+      "1610612750:ambiguous_period": 4,
+      "1610612742:ambiguous_period": 4,
+      "1610612746:inconsistent_period:event=439:Jordan REBOUND (Off:3 Def:4)": 4,
+      "1610612745:inconsistent_period:event=112:Budinger REBOUND (Off:0 Def:1)": 4
+    },
+    "seconds": 16.1
+  },
+  "2012-13": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1229,
+    "valid_time": 0.9960477119675228,
+    "valid_segments": 0.9961680426023499,
+    "invalid_games": 30,
+    "errors": {
+      "1610612752:ambiguous_period": 10,
+      "1610612765:inconsistent_period:event=574:SUB: Drummond FOR Singler": 10,
+      "1610612764:inconsistent_period:event=558:Wall BLOCK (2 BLK)": 10,
+      "1610612765:inconsistent_period:event=494:SUB: Villanueva FOR Monroe": 10,
+      "1610612751:ambiguous_period": 9,
+      "1610612759:inconsistent_period:event=225:Ginobili REBOUND (Off:0 Def:1)": 9,
+      "1610612756:ambiguous_period": 9,
+      "1610612739:ambiguous_period": 8,
+      "1610612748:ambiguous_period": 8,
+      "1610612766:ambiguous_period": 6,
+      "1610612743:inconsistent_period:event=58:MISS Brewer 3PT Jump Shot": 6,
+      "1610612741:ambiguous_period": 5,
+      "1610612761:ambiguous_period": 5,
+      "1610612738:ambiguous_period": 5,
+      "1610612763:ambiguous_period": 4
+    },
+    "seconds": 20.6
+  },
+  "2013-14": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9975096886200716,
+    "valid_segments": 0.9968939793116837,
+    "invalid_games": 33,
+    "errors": {
+      "1610612766:ambiguous_period": 17,
+      "1610612750:ambiguous_period": 14,
+      "1610612755:ambiguous_period": 13,
+      "1610612741:ambiguous_period": 10,
+      "1610612749:ambiguous_period": 9,
+      "1610612763:ambiguous_period": 6,
+      "1610612761:ambiguous_period": 6,
+      "1610612744:ambiguous_period": 6,
+      "1610612744:inconsistent_period:event=160:Bogut REBOUND (Off:0 Def:3)": 6,
+      "1610612753:ambiguous_period": 4,
+      "1610612751:ambiguous_period": 4,
+      "1610612739:inconsistent_period:event=506:Jack Free Throw Flagrant 1 of 1 (5 PTS)": 4,
+      "1610612747:inconsistent_period:event=198:W. Johnson Free Throw Flagrant 1 of 2 (8 PTS)": 3,
+      "1610612746:ambiguous_period": 3,
+      "1610612740:ambiguous_period": 3
+    },
+    "seconds": 20.1
+  },
+  "2014-15": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9968291890681004,
+    "valid_segments": 0.9967070917998554,
+    "invalid_games": 33,
+    "errors": {
+      "1610612741:ambiguous_period": 12,
+      "1610612757:ambiguous_period": 12,
+      "1610612756:ambiguous_period": 11,
+      "1610612763:ambiguous_period": 9,
+      "1610612764:ambiguous_period": 9,
+      "1610612755:ambiguous_period": 8,
+      "1610612754:ambiguous_period": 7,
+      "1610612761:ambiguous_period": 7,
+      "1610612751:inconsistent_period:event=395:SUB: Lopez FOR Plumlee": 6,
+      "1610612740:ambiguous_period": 6,
+      "1610612755:inconsistent_period:event=583:SUB: Smith FOR Sampson": 6,
+      "1610612743:inconsistent_period:event=544:Chandler REBOUND (Off:3 Def:4)": 5,
+      "1610612749:ambiguous_period": 5,
+      "1610612744:ambiguous_period": 4,
+      "1610612746:ambiguous_period": 3
+    },
+    "seconds": 21.2
+  },
+  "2015-16": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9961338040006724,
+    "valid_segments": 0.9959267344656834,
+    "invalid_games": 29,
+    "errors": {
+      "1610612765:ambiguous_period": 17,
+      "1610612742:ambiguous_period": 15,
+      "1610612748:ambiguous_period": 11,
+      "1610612739:ambiguous_period": 10,
+      "1610612758:ambiguous_period": 8,
+      "1610612745:inconsistent_period:event=560:SUB: Terry FOR Capela": 7,
+      "1610612745:inconsistent_period:event=190:Jones BLOCK (2 BLK)": 7,
+      "1610612745:inconsistent_period:event=41:Jones 5' Floating Jump Shot (2 PTS) (Harden 1 AST)": 6,
+      "1610612756:inconsistent_period:event=485:Tucker REBOUND (Off:0 Def:4)": 6,
+      "1610612753:ambiguous_period": 6,
+      "1610612744:inconsistent_period:event=419:SUB: Barnes FOR Barbosa": 6,
+      "1610612745:inconsistent_period:event=360:Jones Personal Take Foul (P1.T4) (J.Williams)": 5,
+      "1610612766:ambiguous_period": 5,
+      "1610612755:ambiguous_period": 5,
+      "1610612744:ambiguous_period": 4
+    },
+    "seconds": 21.6
+  },
+  "2016-17": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9975269179004038,
+    "valid_segments": 0.9975318578135479,
+    "invalid_games": 20,
+    "errors": {
+      "1610612757:ambiguous_period": 14,
+      "1610612749:ambiguous_period": 14,
+      "1610612758:ambiguous_period": 13,
+      "1610612740:ambiguous_period": 13,
+      "1610612746:inconsistent_period:event=427:Jordan REBOUND (Off:3 Def:10)": 8,
+      "1610612754:ambiguous_period": 6,
+      "1610612760:ambiguous_period; 1610612764:ambiguous_period": 5,
+      "1610612745:inconsistent_period:event=198:Harden REBOUND (Off:0 Def:6)": 5,
+      "1610612744:ambiguous_period": 4,
+      "1610612744:inconsistent_period:event=407:SUB: McCaw FOR Thompson": 4,
+      "1610612766:ambiguous_period": 2,
+      "1610612737:ambiguous_period": 2,
+      "1610612748:ambiguous_period; 1610612758:ambiguous_period": 1,
+      "1610612760:ambiguous_period": 1
+    },
+    "seconds": 21.6
+  },
+  "2017-18": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9957641099042969,
+    "valid_segments": 0.9964260572913847,
+    "invalid_games": 32,
+    "errors": {
+      "1610612740:ambiguous_period": 19,
+      "1610612756:inconsistent_period:event=730:Chandler REBOUND (Off:4 Def:5)": 8,
+      "1610612737:inconsistent_period:event=251:Collins REBOUND (Off:0 Def:1)": 6,
+      "1610612761:ambiguous_period": 6,
+      "1610612760:ambiguous_period": 6,
+      "1610612760:inconsistent_period:event=225:Westbrook REBOUND (Off:0 Def:2)": 6,
+      "1610612745:ambiguous_period": 6,
+      "1610612747:inconsistent_period:event=238:Randle REBOUND (Off:0 Def:1)": 5,
+      "1610612749:ambiguous_period": 5,
+      "1610612762:inconsistent_period:event=128:Favors REBOUND (Off:1 Def:2)": 5,
+      "1610612747:ambiguous_period": 5,
+      "1610612751:inconsistent_period:event=404:Acy REBOUND (Off:0 Def:3)": 5,
+      "1610612737:inconsistent_period:event=731:Muscala REBOUND (Off:0 Def:1)": 5,
+      "1610612744:inconsistent_period:event=139:Casspi REBOUND (Off:1 Def:3)": 5,
+      "1610612751:ambiguous_period": 4
+    },
+    "seconds": 18.7
+  },
+  "2018-19": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9968205904617714,
+    "valid_segments": 0.9971343663765655,
+    "invalid_games": 27,
+    "errors": {
+      "1610612765:ambiguous_period": 10,
+      "1610612745:ambiguous_period": 8,
+      "1610612766:ambiguous_period": 8,
+      "1610612761:inconsistent_period:event=103:Ibaka Lost Ball Turnover (P1.T3)": 8,
+      "1610612764:ambiguous_period": 8,
+      "1610612743:inconsistent_period:event=620:Millsap REBOUND (Off:5 Def:5)": 8,
+      "1610612743:ambiguous_period": 7,
+      "1610612744:inconsistent_period:event=299:McKinnie REBOUND (Off:2 Def:2)": 6,
+      "1610612752:inconsistent_period:event=627:Kornet REBOUND (Off:0 Def:1)": 6,
+      "1610612741:ambiguous_period": 6,
+      "1610612749:ambiguous_period": 4,
+      "1610612738:ambiguous_period": 4,
+      "1610612738:inconsistent_period:event=521:Horford REBOUND (Off:0 Def:5)": 4,
+      "1610612762:ambiguous_period": 4,
+      "1610612744:ambiguous_period": 4
+    },
+    "seconds": 19.1
+  },
+  "2019-20": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1059,
+    "valid_time": 0.9969498636254158,
+    "valid_segments": 0.9969884906673028,
+    "invalid_games": 26,
+    "errors": {
+      "1610612743:ambiguous_period": 12,
+      "1610612738:ambiguous_period": 11,
+      "1610612737:ambiguous_period": 9,
+      "1610612762:inconsistent_period:event=475:SUB: Gobert FOR Bradley": 8,
+      "1610612748:inconsistent_period:event=124:Olynyk REBOUND (Off:0 Def:1)": 7,
+      "1610612750:ambiguous_period": 6,
+      "1610612748:inconsistent_period:event=282:Leonard REBOUND (Off:0 Def:3)": 6,
+      "1610612748:inconsistent_period:event=331:Silva REBOUND (Off:1 Def:1)": 6,
+      "1610612738:inconsistent_period:event=121:Theis REBOUND (Off:0 Def:1)": 5,
+      "1610612744:ambiguous_period": 5,
+      "1610612758:ambiguous_period": 5,
+      "1610612764:ambiguous_period": 4,
+      "1610612739:inconsistent_period:event=538:Henson Free Throw 2 of 2 (8 PTS)": 4,
+      "1610612752:inconsistent_period:event=530:Randle REBOUND (Off:3 Def:5)": 4,
+      "1610612745:ambiguous_period": 3
+    },
+    "seconds": 16.5
+  },
+  "2020-21": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1080,
+    "valid_time": 0.9962639821029082,
+    "valid_segments": 0.9967592159795581,
+    "invalid_games": 30,
+    "errors": {
+      "1610612738:ambiguous_period": 12,
+      "1610612754:ambiguous_period": 8,
+      "1610612748:ambiguous_period": 7,
+      "1610612764:ambiguous_period": 6,
+      "1610612738:inconsistent_period:event=502:Tatum REBOUND (Off:1 Def:5)": 6,
+      "1610612765:ambiguous_period; 1610612739:ambiguous_period": 5,
+      "1610612764:inconsistent_period:event=113:Smith REBOUND (Off:0 Def:1)": 5,
+      "1610612740:inconsistent_period:event=455:SUB: Louzada Silva FOR Johnson": 5,
+      "1610612757:inconsistent_period:event=371:SUB: Anthony FOR Jones Jr.": 5,
+      "1610612745:inconsistent_period:event=128:Tate REBOUND (Off:0 Def:1)": 5,
+      "1610612760:inconsistent_period:event=491:Maledon S.FOUL (P2.T4) (N.Buchert)": 5,
+      "1610612753:inconsistent_period:event=472:Vucevic REBOUND (Off:2 Def:12)": 5,
+      "1610612740:ambiguous_period": 4,
+      "1610612755:ambiguous_period": 4,
+      "1610612752:ambiguous_period": 4
+    },
+    "seconds": 18.4
+  },
+  "2021-22": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9974887578947369,
+    "valid_segments": 0.9981882098431585,
+    "invalid_games": 25,
+    "errors": {
+      "1610612755:ambiguous_period": 8,
+      "1610612738:ambiguous_period": 7,
+      "1610612760:ambiguous_period": 6,
+      "1610612756:inconsistent_period:event=239:Bridges REBOUND (Off:0 Def:3)": 5,
+      "1610612737:inconsistent_period:event=117:Okongwu REBOUND (Off:0 Def:1)": 4,
+      "1610612760:inconsistent_period:event=733:Giddey REBOUND (Off:5 Def:7)": 4,
+      "1610612737:inconsistent_period:event=121:Dieng REBOUND (Off:0 Def:1)": 4,
+      "1610612737:inconsistent_period:event=547:SUB: Huerter FOR Williams": 4,
+      "1610612762:ambiguous_period": 4,
+      "1610612743:ambiguous_period": 3,
+      "1610612759:ambiguous_period": 3,
+      "1610612742:ambiguous_period": 3,
+      "1610612741:ambiguous_period": 3,
+      "1610612761:ambiguous_period": 2,
+      "1610612766:ambiguous_period": 2
+    },
+    "seconds": 19.8
+  },
+  "2022-23": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1230,
+    "valid_time": 0.9960393656664144,
+    "valid_segments": 0.9962382614814214,
+    "invalid_games": 38,
+    "errors": {
+      "1610612738:ambiguous_period": 15,
+      "1610612759:ambiguous_period": 11,
+      "1610612761:ambiguous_period": 10,
+      "1610612747:ambiguous_period": 10,
+      "1610612741:ambiguous_period": 9,
+      "1610612737:ambiguous_period": 8,
+      "1610612752:inconsistent_period:event=329:Hartenstein REBOUND (Off:2 Def:5)": 8,
+      "1610612742:ambiguous_period": 8,
+      "1610612762:ambiguous_period": 6,
+      "1610612747:inconsistent_period:event=248:SUB: Nunn FOR Schroder": 6,
+      "1610612738:inconsistent_period:event=497:Hauser REBOUND (Off:0 Def:2)": 6,
+      "1610612742:inconsistent_period:event=689:SUB: Bullock FOR Wood": 5,
+      "1610612754:inconsistent_period:event=651:Jackson REBOUND (Off:3 Def:3)": 5,
+      "1610612756:inconsistent_period:event=150:Craig REBOUND (Off:0 Def:3)": 5,
+      "1610612760:ambiguous_period": 4
+    },
+    "seconds": 19.4
+  },
+  "2023-24": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1231,
+    "valid_time": 0.9971754202918062,
+    "valid_segments": 0.9976322889708716,
+    "invalid_games": 29,
+    "errors": {
+      "1610612766:ambiguous_period": 11,
+      "1610612739:inconsistent_period:event=716:SUB: Okoro FOR Thompson": 8,
+      "1610612758:inconsistent_period:event=233:Duarte REBOUND (Off:0 Def:1)": 7,
+      "1610612745:ambiguous_period": 6,
+      "1610612745:inconsistent_period:event=455:Ja. Green REBOUND (Off:0 Def:4)": 6,
+      "1610612738:ambiguous_period": 5,
+      "1610612763:ambiguous_period": 5,
+      "1610612757:ambiguous_period": 5,
+      "1610612749:ambiguous_period": 4,
+      "1610612760:inconsistent_period:event=304:Holmgren REBOUND (Off:0 Def:7)": 4,
+      "1610612765:inconsistent_period:event=382:Livers REBOUND (Off:1 Def:0)": 4,
+      "1610612764:inconsistent_period:event=598:Poole Non-Unsportsmanlike (P2.T1) (S.Corbin)": 4,
+      "1610612760:ambiguous_period; 1610612761:ambiguous_period": 4,
+      "1610612756:ambiguous_period": 4,
+      "1610612744:inconsistent_period:event=468:SUB: Podziemski FOR Kuminga": 4
+    },
+    "seconds": 21.5
+  },
+  "2024-25": {
+    "code_sha256": {
+      "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1231,
+    "valid_time": 0.9974354464045248,
+    "valid_segments": 0.9972030228868031,
+    "invalid_games": 23,
+    "errors": {
+      "1610612766:ambiguous_period": 13,
+      "1610612765:ambiguous_period": 11,
+      "1610612739:inconsistent_period:event=265:LeVert REBOUND (Off:0 Def:1)": 8,
+      "1610612765:inconsistent_period:event=358:Cunningham Bad Pass Turnover (P2.T8)": 7,
+      "1610612745:ambiguous_period": 6,
+      "1610612740:ambiguous_period": 6,
+      "1610612751:inconsistent_period:event=287:Williams REBOUND (Off:0 Def:1)": 6,
+      "1610612748:inconsistent_period:event=340:MISS Ware 2' Layup": 6,
+      "1610612758:ambiguous_period": 6,
+      "1610612754:inconsistent_period:event=456:Nesmith P.FOUL (P3.T4) (K.Lane)": 5,
+      "1610612748:ambiguous_period; 1610612749:ambiguous_period": 5,
+      "1610612747:ambiguous_period": 5,
+      "1610612764:ambiguous_period": 4,
+      "1610612761:ambiguous_period": 3,
+      "1610612746:ambiguous_period": 3
+    },
+    "seconds": 19.3
+  },
+  "2025-26": {
+    "code_sha256": {
+      "lineups.py": "f894c7536d88bdddb80be452cb1ec0a0526313da8261381e22cee72b8d0ffdd7",
+      "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+      "stints.py": "3e6d9df6a60c143b5e644ba6ad29f91f7eae45ba74332ffa029e10d66270aa7f",
+      "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+    },
+    "games": 1231,
+    "valid_time": 0.9963199097612715,
+    "valid_segments": 0.9970169628637157,
+    "invalid_games": 27,
+    "errors": {
+      "1610612753:ambiguous_period": 12,
+      "1610612738:ambiguous_period": 12,
+      "1610612745:inconsistent_period:event=797:SUB out: S. Adams": 9,
+      "1610612749:inconsistent_period:event=305:G. Trent Jr. shooting personal FOUL (1 PF) (Barnes 1 FT)": 8,
+      "1610612750:ambiguous_period": 7,
+      "1610612742:ambiguous_period": 7,
+      "1610612752:inconsistent_period:event=218:Jump Ball K. Towns vs. P. Reed: Tip to L. Shamet": 7,
+      "1610612756:ambiguous_period": 6,
+      "1610612763:inconsistent_period:event=347:J. Small personal FOUL (1 PF)": 6,
+      "1610612748:inconsistent_period:event=688:Goldin REBOUND (Off:0 Def:1)": 5,
+      "1610612738:inconsistent_period:event=227:H. Gonz\u00e1lez REBOUND (Off:0 Def:2)": 5,
+      "1610612763:inconsistent_period:event=157:T. Jerome step out-of-bounds TURNOVER (2 TO)": 5,
+      "1610612756:inconsistent_period:event=193:R. Fleming REBOUND (Off:0 Def:1)": 5,
+      "1610612748:inconsistent_period:event=113:K. Johnson Free Throw 1 of 2 (1 PTS)": 4,
+      "1610612738:inconsistent_period:event=560:J. Walsh REBOUND (Off:2 Def:4)": 4
+    },
+    "seconds": 20.9
+  }
+}

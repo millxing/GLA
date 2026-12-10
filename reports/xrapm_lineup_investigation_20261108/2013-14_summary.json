@@ -1,0 +1,218 @@
+{
+  "baseline": {
+    "games": 1230,
+    "segments": 36063,
+    "valid_segments": 0.8845353963896514,
+    "valid_time": 0.907013188844086,
+    "invalid_games": 466,
+    "unresolved_events": 1311,
+    "unresolved": [
+      [
+        "SUB: Mark Morris FOR Plumlee",
+        86
+      ],
+      [
+        "SUB: Kanter FOR Favors",
+        81
+      ],
+      [
+        "SUB: Mark Morris FOR Frye",
+        78
+      ],
+      [
+        "SUB: Marc Morris FOR Tucker",
+        53
+      ],
+      [
+        "SUB: Nene FOR Booker",
+        44
+      ],
+      [
+        "SUB: Williams FOR Anderson",
+        39
+      ],
+      [
+        "SUB: Mbah a Moute FOR Brewer",
+        38
+      ],
+      [
+        "SUB: Marc Morris FOR Frye",
+        37
+      ],
+      [
+        "SUB: Kanter FOR Williams",
+        36
+      ],
+      [
+        "SUB: Williams FOR Carter-Williams",
+        32
+      ],
+      [
+        "SUB: Marc Morris FOR Plumlee",
+        30
+      ],
+      [
+        "SUB: Williams FOR Turner",
+        30
+      ],
+      [
+        "SUB: Williams FOR Thompson",
+        28
+      ],
+      [
+        "SUB: Shaw. Williams FOR Hill",
+        26
+      ],
+      [
+        "SUB: Porter FOR Ariza",
+        25
+      ],
+      [
+        "SUB: Butler FOR Dunleavy",
+        23
+      ],
+      [
+        "SUB: Nene FOR Gortat",
+        22
+      ],
+      [
+        "SUB: Bullock FOR Dudley",
+        21
+      ],
+      [
+        "SUB: Kanter FOR Gobert",
+        19
+      ],
+      [
+        "SUB: Butler FOR Snell",
+        19
+      ],
+      [
+        "SUB: Porter FOR Beal",
+        19
+      ],
+      [
+        "SUB: Williams FOR Wroten",
+        18
+      ],
+      [
+        "SUB: Jones FOR Durant",
+        17
+      ],
+      [
+        "SUB: Jones FOR Ibaka",
+        17
+      ],
+      [
+        "SUB: Butler FOR Augustin",
+        16
+      ],
+      [
+        "SUB: Shaw. Williams FOR W. Johnson",
+        14
+      ],
+      [
+        "SUB: Jones FOR Sefolosha",
+        14
+      ],
+      [
+        "SUB: Marc Morris FOR Dragic",
+        14
+      ],
+      [
+        "SUB: Butler FOR Deng",
+        13
+      ],
+      [
+        "SUB: Nene FOR Seraphin",
+        13
+      ]
+    ]
+  },
+  "candidate": {
+    "games": 1230,
+    "segments": 36063,
+    "valid_segments": 0.9757091756093503,
+    "valid_time": 0.9823344534050179,
+    "invalid_games": 109,
+    "unresolved_events": 194,
+    "unresolved": [
+      [
+        "SUB: Williams FOR Anderson",
+        39
+      ],
+      [
+        "SUB: Williams FOR Carter-Williams",
+        32
+      ],
+      [
+        "SUB: Williams FOR Turner",
+        30
+      ],
+      [
+        "SUB: Williams FOR Thompson",
+        28
+      ],
+      [
+        "SUB: Williams FOR Wroten",
+        18
+      ],
+      [
+        "SUB: Morris FOR Frye",
+        13
+      ],
+      [
+        "SUB: Williams FOR Young",
+        9
+      ],
+      [
+        "SUB: Williams FOR Hawes",
+        6
+      ],
+      [
+        "SUB: Williams FOR Davies",
+        4
+      ],
+      [
+        "SUB: Williams FOR Brown",
+        3
+      ],
+      [
+        "SUB: Williams FOR Allen",
+        3
+      ],
+      [
+        "SUB: Williams FOR Sims",
+        2
+      ],
+      [
+        "SUB: Williams FOR Orton",
+        1
+      ],
+      [
+        "SUB: Morris FOR Tucker",
+        1
+      ],
+      [
+        "SUB: Morris FOR Goodwin",
+        1
+      ],
+      [
+        "SUB: Morris FOR Plumlee",
+        1
+      ],
+      [
+        "SUB: Williams FOR Varnado",
+        1
+      ],
+      [
+        "SUB: Williams FOR Mullens",
+        1
+      ],
+      [
+        "SUB: Williams FOR Thomas",
+        1
+      ]
+    ]
+  }
+}

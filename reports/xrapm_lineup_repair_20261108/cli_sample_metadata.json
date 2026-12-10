@@ -1,0 +1,28 @@
+{
+  "season": "2014-15",
+  "phase": "regular",
+  "generated_at_utc": "2026-11-08T19:15:09.511223+00:00",
+  "lineup_reconstruction_version": "2",
+  "scoring_version": "2",
+  "pbp_source": "nbastatsv3",
+  "pbp_path": "/Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/nbastatsv3/regular/nbastatsv3_2014.parquet",
+  "game_count": 80,
+  "scoring_quality": {
+    "game_count": 80,
+    "exact_match_share": 1.0,
+    "margin_correlation": 1.0,
+    "mismatched_game_ids": [],
+    "possession_mismatched_game_ids": [
+      "0021400024",
+      "0021400041",
+      "0021400073"
+    ]
+  },
+  "lineup_total_seconds": 232800.0,
+  "lineup_valid_seconds": 231060.0,
+  "lineup_valid_time_share": 0.9925257731958763,
+  "lineup_segments": 4058,
+  "invalid_lineup_segments": 17,
+  "possessions": 16241,
+  "stints": 4058
+}

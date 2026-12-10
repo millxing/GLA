@@ -1,0 +1,30 @@
+{
+  "code_sha256": {
+    "lineups.py": "7c9205e52fb119e08c3affc31d9ce42e9a747be57279a4ed3a0c007e308ddbb4",
+    "possessions.py": "113bef8344ec3a4a1eac40632bbd2bf160e492c76ee474c3348db124aa43cd1b",
+    "stints.py": "cf8bfc23f9baf3d24e4d83189e152287d28f2c87a54a5e8c0f6a3997398cf2ca",
+    "design_matrix.py": "f10b8924b9297c24062180718b9f5e7cc29d4d361b21b9204ddd61a1cba2f075"
+  },
+  "games": 1230,
+  "valid_time": 0.9968205904617714,
+  "valid_segments": 0.9971343663765655,
+  "invalid_games": 27,
+  "errors": {
+    "1610612765:ambiguous_period": 10,
+    "1610612745:ambiguous_period": 8,
+    "1610612766:ambiguous_period": 8,
+    "1610612761:inconsistent_period:event=103:Ibaka Lost Ball Turnover (P1.T3)": 8,
+    "1610612764:ambiguous_period": 8,
+    "1610612743:inconsistent_period:event=620:Millsap REBOUND (Off:5 Def:5)": 8,
+    "1610612743:ambiguous_period": 7,
+    "1610612744:inconsistent_period:event=299:McKinnie REBOUND (Off:2 Def:2)": 6,
+    "1610612752:inconsistent_period:event=627:Kornet REBOUND (Off:0 Def:1)": 6,
+    "1610612741:ambiguous_period": 6,
+    "1610612749:ambiguous_period": 4,
+    "1610612738:ambiguous_period": 4,
+    "1610612738:inconsistent_period:event=521:Horford REBOUND (Off:0 Def:5)": 4,
+    "1610612762:ambiguous_period": 4,
+    "1610612744:ambiguous_period": 4
+  },
+  "seconds": 19.1
+}
