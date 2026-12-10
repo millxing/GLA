@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PROJECT_DIR="${PROJECT_DIR:-/Users/robschoen/Dropbox/CC/GLA}"
-REPO_DIR="${REPO_DIR:-/Users/robschoen/Dropbox/CC/NBA_Data}"
+REPO_DIR="${REPO_DIR:-/Users/robschoen/Data/NBA_Data}"
 PYTHON_BIN="${PYTHON_BIN:-/opt/miniconda3/envs/gla_admin/bin/python}"
 DOWNLOADER="$PROJECT_DIR/backend/admin/download_boxscore_traditional_v3.py"
 

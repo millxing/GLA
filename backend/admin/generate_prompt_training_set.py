@@ -140,7 +140,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate prompt training set for LLM interpretation testing")
     parser.add_argument("--season", required=True, help="Season (e.g., 2025-26)")
     parser.add_argument("--count", type=int, default=50, help="Number of most recent games to include")
-    parser.add_argument("--repo-dir", default="/Users/robschoen/Dropbox/CC/NBA_Data", help="Path to NBA_Data repo")
+    parser.add_argument("--repo-dir", default="/Users/robschoen/Data/NBA_Data", help="Path to NBA_Data repo")
     parser.add_argument("--output", default="prompt_training_set.json", help="Output file name")
     parser.add_argument("--factor-type", choices=["eight_factors", "four_factors", "both"], default="eight_factors",
                         help="Factor type for prompts")

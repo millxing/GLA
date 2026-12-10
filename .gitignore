@@ -53,3 +53,9 @@ Thumbs.db
 .env.*.local
 backend/.env
 frontend/.env.local
+
+# Local agent worktrees
+.claude/worktrees/
+
+# Nightly update logs (local only)
+reports/update*.txt

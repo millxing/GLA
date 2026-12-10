@@ -23,9 +23,16 @@ DATA_FAMILY_DIRECTORIES = {
 }
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-# Default: ../NBA_Data relative to project root (sibling directory).
+# Default: ../NBA_Data relative to project root (sibling directory) if it exists.
+# Otherwise ~/Data/NBA_Data (the data repo moved out of Dropbox on 2026-12-10).
 # Override with NBA_DATA_REPO_DIR env var for other machines/deployments.
-DEFAULT_NBA_DATA_REPO_DIR = (PROJECT_ROOT / ".." / "NBA_Data").resolve()
+_SIBLING_NBA_DATA_REPO_DIR = (PROJECT_ROOT / ".." / "NBA_Data").resolve()
+_HOME_NBA_DATA_REPO_DIR = (Path.home() / "Data" / "NBA_Data").resolve()
+DEFAULT_NBA_DATA_REPO_DIR = (
+    _HOME_NBA_DATA_REPO_DIR
+    if _HOME_NBA_DATA_REPO_DIR.exists() and not _SIBLING_NBA_DATA_REPO_DIR.exists()
+    else _SIBLING_NBA_DATA_REPO_DIR
+)
 NBA_DATA_REPO_DIR = Path(
     os.getenv("NBA_DATA_REPO_DIR", str(DEFAULT_NBA_DATA_REPO_DIR))
 ).expanduser().resolve()

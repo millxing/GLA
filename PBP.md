@@ -5,8 +5,8 @@ This document defines the canonical Play-By-Play (PBP) data layout and operation
 
 ## Canonical Locations
 - GLA code: `/Users/robschoen/Dropbox/CC/GLA`
-- NBA data repo: `/Users/robschoen/Dropbox/CC/NBA_Data`
-- Canonical PBP root (raw + processed): `/Users/robschoen/Dropbox/CC/NBA_Data/PBPdata`
+- NBA data repo: `/Users/robschoen/Data/NBA_Data`
+- Canonical PBP root (raw + processed): `/Users/robschoen/Data/NBA_Data/PBPdata`
 - Scheduler script: `/Users/robschoen/Dropbox/CC/GLA/backend/admin/scripts/update_and_push.sh`
 
 ## Runtime Standard (Critical)
@@ -20,7 +20,7 @@ This document defines the canonical Play-By-Play (PBP) data layout and operation
 - Win-probability batch prediction wrappers filter known non-fatal sklearn parallel `UserWarning` messages; this does not change WP outputs.
 
 ## PBPdata Layout
-Under `/Users/robschoen/Dropbox/CC/NBA_Data/PBPdata`:
+Under `/Users/robschoen/Data/NBA_Data/PBPdata`:
 
 - Raw:
   - `nbastatsv3/regular/nbastatsv3_YYYY.parquet`
@@ -62,7 +62,7 @@ Run from `/Users/robschoen/Dropbox/CC/GLA`.
 Historical backfill:
 ```bash
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
-  --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data \
+  --repo-dir /Users/robschoen/Data/NBA_Data \
   backfill-pbp-raw \
   --start 2000-01 \
   --end 2025-26 \
@@ -72,7 +72,7 @@ Historical backfill:
 Incremental raw update:
 ```bash
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
-  --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data \
+  --repo-dir /Users/robschoen/Data/NBA_Data \
   update-pbp-raw \
   --season 2025-26 \
   --phase regular \
@@ -84,21 +84,21 @@ Incremental raw update:
 Build timeline game states (writes to NBA_Data/PBPdata):
 ```bash
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
-  --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data \
+  --repo-dir /Users/robschoen/Data/NBA_Data \
   build-pbp-game-states \
   --season 2025-26 \
   --phase regular \
-  --output-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states
+  --output-root /Users/robschoen/Data/NBA_Data/PBPdata/game_states
 ```
 
 Pack game states to parquet and remove per-game JSON:
 ```bash
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
-  --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data \
+  --repo-dir /Users/robschoen/Data/NBA_Data \
   pack-pbp-game-states \
   --season 2025-26 \
   --phase regular \
-  --input-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states \
+  --input-root /Users/robschoen/Data/NBA_Data/PBPdata/game_states \
   --compression zstd \
   --overwrite \
   --delete-json
@@ -107,24 +107,24 @@ Pack game states to parquet and remove per-game JSON:
 Build timeline excitement/comeback metrics:
 ```bash
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
-  --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data \
+  --repo-dir /Users/robschoen/Data/NBA_Data \
   build-pbp-timeline-metrics \
   --season 2025-26 \
   --phase regular \
-  --input-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states \
-  --output-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states \
+  --input-root /Users/robschoen/Data/NBA_Data/PBPdata/game_states \
+  --output-root /Users/robschoen/Data/NBA_Data/PBPdata/game_states \
   --overwrite
 ```
 
 Build winprob base:
 ```bash
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
-  --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data \
+  --repo-dir /Users/robschoen/Data/NBA_Data \
   build-pbp-winprob-base \
   --season 2025-26 \
   --phase regular \
-  --input-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states \
-  --output-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/winprob_base
+  --input-root /Users/robschoen/Data/NBA_Data/PBPdata/game_states \
+  --output-root /Users/robschoen/Data/NBA_Data/PBPdata/winprob_base
 ```
 
 Build/rebuild winprob model artifacts:
@@ -132,7 +132,7 @@ Build/rebuild winprob model artifacts:
 /opt/miniconda3/envs/gla_admin/bin/python backend/admin/cli.py \
   build-pbp-winprob-models \
   --phase regular \
-  --output-root /Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/winprob_models \
+  --output-root /Users/robschoen/Data/NBA_Data/PBPdata/winprob_models \
   --overwrite
 ```
 
@@ -140,11 +140,11 @@ Build/rebuild winprob model artifacts:
 - Daily launch target is 6:00 AM local via LaunchAgent.
 - Scheduler updates raw PBP, rebuilds regular/playoff timeline states, packs parquet, builds per-game timeline metrics, updates index files, and commits through NBA_Data `commit-and-push`.
 - Timeline artifacts now write to:
-  - `/Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states`
+  - `/Users/robschoen/Data/NBA_Data/PBPdata/game_states`
 - Daily scheduler guardrails:
   - Packed game-state parquet must include `home_win_prob_by_event_json`.
   - Timeline metrics JSON must be written for each processed phase:
-    - `/Users/robschoen/Dropbox/CC/NBA_Data/PBPdata/game_states/<phase>/<season>/_timeline_metrics_<season>_<phase>.json`
+    - `/Users/robschoen/Data/NBA_Data/PBPdata/game_states/<phase>/<season>/_timeline_metrics_<season>_<phase>.json`
 
 ## Timeline Metric Definitions
 - Event WP:
@@ -212,9 +212,9 @@ Build/rebuild winprob model artifacts:
   - `contributions/contributions_clutch_<season>.json`
 - Builder commands:
   - Incremental daily update:
-    - `/opt/miniconda3/envs/gla_admin/bin/python backend/admin/build_situational_gamelogs.py --season <season> --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data --incremental --scope-state-mode pre --garbage-wp-on 0.95 --garbage-wp-off 0.90`
+    - `/opt/miniconda3/envs/gla_admin/bin/python backend/admin/build_situational_gamelogs.py --season <season> --repo-dir /Users/robschoen/Data/NBA_Data --incremental --scope-state-mode pre --garbage-wp-on 0.95 --garbage-wp-off 0.90`
   - Rule-change historical rebuild (non-incremental):
-    - `/opt/miniconda3/envs/gla_admin/bin/python backend/admin/build_situational_gamelogs.py --season <season> --repo-dir /Users/robschoen/Dropbox/CC/NBA_Data --scope-state-mode pre --garbage-wp-on 0.95 --garbage-wp-off 0.90`
+    - `/opt/miniconda3/envs/gla_admin/bin/python backend/admin/build_situational_gamelogs.py --season <season> --repo-dir /Users/robschoen/Data/NBA_Data --scope-state-mode pre --garbage-wp-on 0.95 --garbage-wp-off 0.90`
 - API/UX contract (data scope):
   - Use data-scope values `all`, `garbage_filtered`, and `clutch` for backend endpoint selection and frontend module toggles.
 

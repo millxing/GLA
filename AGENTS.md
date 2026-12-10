@@ -20,9 +20,10 @@ Pages and abbreviations:
 ## Repositories and paths
 
 - This repo (app code): `/Users/robschoen/Dropbox/CC/GLA`
-- Data repo: `/Users/robschoen/Dropbox/CC/NBA_Data` (GitHub: `millxing/NBA_Data`). It is a sibling folder. `backend/config.py` finds it by default; set `NBA_DATA_REPO_DIR` to override.
+- Data repo: `/Users/robschoen/Data/NBA_Data` (GitHub: `millxing/NBA_Data`). It is **not** in Dropbox (moved out of `Dropbox/CC/` on 2026-12-10, so that Dropbox does not sync the large git history). `backend/config.py` uses a sibling `../NBA_Data` folder if one exists, otherwise `~/Data/NBA_Data`; set `NBA_DATA_REPO_DIR` to override. `update_and_push.sh` uses `/Users/robschoen/Data/NBA_Data` and exports `NBA_DATA_REPO_DIR`. Do not put it back in Dropbox.
 - Admin Python environment: `/opt/miniconda3/envs/gla_admin/bin/python` (has `nba_api==1.11.4`, `scikit-learn==1.8.0`)
-- `NBA_Data/PBPdata/` must stay git-ignored. Raw PBP files are large and can exceed GitHub file-size limits, which blocks `commit-and-push`.
+- `NBA_Data/PBPdata/`: git tracks `game_states/`, `nbastatsv3/`, `api_pbpv3/`, `raw_backfill*/`, `winprob_models/` and `manifest.csv`. Git ignores `cdnnba/`, `nbastatsv3_csv_archive/` and `winprob_base/` (`NBA_Data/.gitignore`). GitHub blocks files over 100 MB, which would block `commit-and-push`. The website downloads the game-state parquet and timeline-metrics files from GitHub raw (`PBP_GITHUB_RAW_BASE_URL`).
+- **`NBA_Data` repo size (2026-12-10):** `.git` is 5.0 GB. Most of it is old versions of game-state files (2.9 GB): the first PBP import (Feb 2026) and the full rebuild of 2026-12-09 (1.3 GB). Nightly updates add very little, because git stores only the small change. Plan (agreed with the user): move the game-state files to GitHub Release files, stop tracking them in git, then rewrite the history to remove old versions. See `reports/PLAN_OUTSTANDING_ISSUES_20261210.md`. Until then: **do not do full game-state rebuilds**; rebuild only the seasons that a fix affects.
 
 ## Run the app
 
@@ -109,8 +110,8 @@ Data flow:
 - **2025-26 regular-season PBP had two formats. The file is fixed (2026-12-07).** In `NBA_Data/PBPdata/nbastatsv3/regular/nbastatsv3_2025.parquet`, 818 of 1,231 games were stored in the NBA CDN liveData format (`actionType` values like `2pt`, `foul`, `turnover`; `shotValue` 0; no `location`). They were refetched from PlayByPlayV3, and now all 1,231 games use the standard format. Backup of the old file: `nbastatsv3_2025_pre_cdn_refetch_20261207_114701.parquet` (same folder). Details: `reports/PBP_2025-26_MIXED_FORMAT_20261207.md`.
   - **Downstream rebuild (2026-12-08):** 2025-26 regular game states (pack, index, timeline metrics), all situational game logs (garbage_filtered, clutch, q1–q4, ot, h1, h2) and the garbage_filtered and clutch contributions were rebuilt locally in `NBA_Data`. All 1,231 game states match the box score. Pushed to `NBA_Data` on 2026-12-08 (commit `9130c97`), and the site cache was cleared. LLM interpretations for 2025-26 were not regenerated.
   - **Note:** the nightly `commit-and-push` runs `git add .`. It pushes every changed file in `NBA_Data`, so do not leave work-in-progress files there.
-  - **All game states rebuilt with the current code (2026-12-09):** the state builder fix of 2026-11-08 (commit `ac985c78`) puts late-numbered events back in their correct period (example: a Q3 turnover had been moved into the Q4 clutch window). A second fix, `_is_buzzer_player_free_throw()` in `admin/pbp_game_states.py`, stops the "event after period end" rule from removing a player's free throw at 0:00. All game states (2000-01 to 2026-27, regular and playoffs), all situational logs, and the garbage/clutch contributions were rebuilt with both fixes and pushed to `NBA_Data` (commit `961932b`). Matches 2000-01 to 2025-26: 31,996 → 32,002 of 32,219 games. The rebuild script is `/Users/robschoen/gla_rebuild/run_rebuild.py` (builds into a staging folder; `compare.py` writes `REPORT.md`). Details: `reports/PBP_GAME_STATES_REBUILD_20261209.md`. Open problems (for example, made shots at the buzzer are still quarantined in 4 games): `reports/OUTSTANDING_ISSUES_20261209.md`.
-  - **`PBPdata` is tracked in git, contrary to the rule above:** `NBA_Data` git tracks the game states and the raw `nbastatsv3` files. Each full game-state rebuild adds about 1.3 GB to the repo history (`.git` was 3.8 GB before the 2026-12-09 push). See `OUTSTANDING_ISSUES_20261209.md`, item B1.
+  - **All game states rebuilt with the current code (2026-12-09):** the state builder fix of 2026-11-08 (commit `ac985c78`) puts late-numbered events back in their correct period (example: a Q3 turnover had been moved into the Q4 clutch window). A second fix, `_is_buzzer_player_free_throw()` in `admin/pbp_game_states.py`, stops the "event after period end" rule from removing a player's free throw at 0:00. All game states (2000-01 to 2026-27, regular and playoffs), all situational logs, and the garbage/clutch contributions were rebuilt with both fixes and pushed to `NBA_Data` (commit `961932b`). Matches 2000-01 to 2025-26: 31,996 → 32,002 of 32,219 games. The rebuild scripts are in `backend/admin/scripts/rebuild/` (`run_rebuild.py` builds into a staging folder; `compare.py` writes `REPORT.md`). Details: `reports/PBP_GAME_STATES_REBUILD_20261209.md`. Open problems (for example, made shots at the buzzer are still quarantined in 4 games): `reports/OUTSTANDING_ISSUES_20261209.md`.
+  - Each full game-state rebuild adds about 1.3 GB to the `NBA_Data` repo history (see "Repositories and paths").
   - **Prevention:** the nightly PBP update still uses the CDN feed as a fallback when PlayByPlayV3 fails. Now each run also finds stored CDN-format games and refetches them from PlayByPlayV3 (up to 100 games per run). It replaces their rows only when the highest score matches the game log (`_cdn_format_game_ids`, `_pbp_max_score_mismatch` in `admin/cli.py`; tests in `test_pbp_cdn_repair.py`).
   - **Small difference left:** in 53 older standard-format 2025-26 games, steal and block rows have `actionType` = null instead of `''`. Filter with `actionType.isna() | (actionType == '')`.
   - **Score check note:** the last scored row of a PBP game can show an old score, because corrected events are sometimes appended with stale scores. To check a completed game, compare the highest scores (`_pbp_max_score_mismatch`), not the last row.
@@ -162,7 +163,7 @@ cd backend
 /opt/miniconda3/envs/gla_admin/bin/python admin/generate_contributions.py --season 2026-27   # one season
 /opt/miniconda3/envs/gla_admin/bin/python admin/generate_contributions.py                    # all seasons
 ```
-(`--repo-dir` is optional. The default is the sibling `NBA_Data` folder.)
+(`--repo-dir` is optional. The default is the `NBA_Data` folder from `backend/config.py`, see "Repositories and paths".)
 
 Training window:
 - 2001-02 onward: current-season games before the game date, plus up to 7 prior seasons.
@@ -178,7 +179,7 @@ When to regenerate:
 Backend (`backend/.env`):
 - `ALLOWED_ORIGINS` – CORS origins (default: localhost:5173, localhost:3000)
 - `PORT` – server port (default: 8000)
-- `NBA_DATA_REPO_DIR` – path to the data repo (default: sibling `NBA_Data`)
+- `NBA_DATA_REPO_DIR` – path to the data repo (default: sibling `../NBA_Data` if it exists, else `~/Data/NBA_Data`)
 - `GITHUB_TOKEN`, `ADMIN_SECRET_KEY` – see `config.py`
 
 Frontend (`frontend/.env`):

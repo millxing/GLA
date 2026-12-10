@@ -3,7 +3,9 @@ set -euo pipefail
 
 # --------- CONFIG ---------
 PROJECT_DIR="/Users/robschoen/Dropbox/CC/GLA"
-REPO_DIR="/Users/robschoen/Dropbox/CC/NBA_Data"
+REPO_DIR="${NBA_DATA_REPO_DIR:-/Users/robschoen/Data/NBA_Data}"
+# Python steps that use backend/config.py defaults must see the same folder.
+export NBA_DATA_REPO_DIR="$REPO_DIR"
 SEASON="${SEASON:-}"
 ENV_NAME="gla_admin"
 CONDA_PATH="/opt/miniconda3"
