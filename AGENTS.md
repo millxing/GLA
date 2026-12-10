@@ -118,7 +118,7 @@ Data flow:
   - `PBPdata/api_pbpv3/regular/api_pbpv3_2025.csv` still has 796 CDN-format games. It is only a fallback source.
 - **xRAPM (player ratings; not on the website or in the nightly update).** Status on 2026-12-07:
   - The scoring bugs (threes counted as 2, possessions given to the fouling team, half-scale units) and the lineup bugs were fixed in code on 2026-11-08. See `XRAPM_SCORING_REPAIR_REPORT.md` and `reports/XRAPM_LINEUP_REPAIR_20261108.md`.
-  - `backend/admin/xrapm/` is **not committed to git**.
+  - `backend/admin/xrapm/`, its tests and `research/xrapm_v2/` are committed (2026-12-10, `1eeedbf6`).
   - **No valid outputs exist.** Outputs made before 2026-11-08 are invalid. A full 26-season rebuild on 2026-11-10 went to a temporary folder that is now deleted. The models and rolling snapshots were not retrained.
   - The improved v2 model in `research/xrapm_v2/` (see its `README.md`) is not in the pipeline. Its scripts point to the deleted temporary folder (`S` in `xr_lib.py`).
   - Open: ratings are spread about 18% too wide (cause unknown). 8 games do not match official scores and are excluded from training (`XRAPM_SCORING_MISMATCH_GAMES.md`).

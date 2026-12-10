@@ -4,6 +4,8 @@ This list is from 2026-12-09, after the rebuilt game states, situational logs an
 
 Labels: **[verified]** = checked in the data or code. **[assumption]** = not checked yet.
 
+**Update 2026-12-10:** the plan and the decisions for these items are in `reports/PLAN_OUTSTANDING_ISSUES_20261210.md`. Status changes are marked **Update 2026-12-10** below.
+
 ## A. Data quality (game states and contributions)
 
 ### A1. Made shots at the buzzer can be removed (4 games)
@@ -13,6 +15,7 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 - **Be careful:** in `0021001101` and `0021600871` the shot comes with an "Overturn Ruling" replay row, so the basket was possibly cancelled. A fix must not count overturned shots. A possible check: count the shot only when the score on the "End of Period" row includes its points.
 - Do not use actionId order to keep plays before the end row. That would also keep about 7,300 junk team rebounds and 2,200 replay rows, and many games that match now would break **[verified]**.
 - After a fix, only these 4 seasons need new game states. Situational logs and contributions are small, so all seasons can be rebuilt.
+- **Update 2026-12-10:** do this fix after the game-state files have left git (B1), so that the rebuild does not add to the repo history.
 
 ### A2. Very large changes in some clutch contributions
 - **[verified]** Compared with the old files, one 2016-17 clutch game changed by 109.4 points. Other large changes: 77.3 (2014-15), 71.0 (2018-19), 55.0 (2019-20), 44.6 (2001-02). In total, 13,798 of 15,620 clutch games changed.
@@ -42,9 +45,12 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 - **[verified]** `NBA_Data/.git` was 3.8 GB before this push. This push adds about 1.3 GB, because 52 game-state parquet files (up to 53 MB each) changed and git stores each one again.
 - **[verified]** `AGENTS.md` says that `NBA_Data/PBPdata/` must stay git-ignored. This is not true: git tracks the game states and the raw `nbastatsv3` files. Correct the text, or change the setup.
 - GitHub recommends repos smaller than about 5 GB, and each full rebuild adds about 1.3 GB more. Before the next full rebuild, decide if the game states must stay in git (for example: Git LFS, a separate storage location, or no full rebuilds).
+- **Update 2026-12-10 [verified]:** `.git` is now 5.0 GB (also on GitHub). Old game-state versions are 2.9 GB of it, and most came from the first PBP import (Feb 2026). Nightly updates add almost nothing. The `AGENTS.md` text is corrected. `NBA_Data` moved out of Dropbox to `/Users/robschoen/Data/NBA_Data`.
+- **Decided:** move the game-state files to GitHub Release files and stop tracking them in git (Phase A). Then rewrite the history to remove all game-state files and the old raw PBP versions (Phase B), with a backup on the OWC drive first. No full rebuilds until then.
 
 ### B2. The nightly push includes every changed file
 - **[verified]** The nightly `commit-and-push` runs `git add .`. Do not leave unfinished files in `NBA_Data`.
+- **Update 2026-12-10 [verified]:** this already happened. 8 backup files (`*_pre_*.parquet` in `PBPdata/nbastatsv3/`) are tracked and pushed. Planned with Phase A: stop tracking them, ignore `*_pre_*`, and replace `git add .` with a list of known folders.
 
 ### B3. Smaller 2025-26 PBP problems (from 2026-12-07)
 - 53 standard-format 2025-26 games have `actionType` = null (not `''`) on steal and block rows.
@@ -59,9 +65,11 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 ### C1. GLA changes that are not committed
 - **[verified]** These GLA files have changes that are not committed: `backend/admin/cli.py` (includes the CDN-format repair of 2026-12-07 that the nightly update uses), `backend/config.py`, `backend/services/llm.py`, `backend/test_data_paths.py`, `README.md` and `GLA Data Inventory.md`. Many new files are also not committed: xRAPM, player bios, their tests, `test_pbp_cdn_repair.py`, research scripts and reports.
 - The nightly update runs from the working folder, so it uses these changes now. They are not on GitHub, so they are not backed up there.
+- **Update 2026-12-10: done.** Committed and pushed in `d043adc5` to `42d4d028` (CDN repair, player bios, `NBA_Data` move and rebuild scripts, LLM prompt, xRAPM, reports and research). Render deployed without errors. Left out on purpose (public repo): `promo/`, `outputs/`, `reports/REDDIT_POST_IDEAS_20261209.md`, the two Celtics reports.
 
 ### C2. xRAPM
-- No valid outputs exist. The ratings are spread about 18% too wide (cause unknown). 8 games are excluded from training. `backend/admin/xrapm/` is not committed. See `AGENTS.md`.
+- No valid outputs exist. The ratings are spread about 18% too wide (cause unknown). 8 games are excluded from training. See `AGENTS.md`.
+- **Update 2026-12-10:** `backend/admin/xrapm/`, its tests and `research/xrapm_v2/` are now committed (`1eeedbf6`).
 
 ### C3. Celtics turnovers report
 - On 2026-12-07, the fact-check found 3 number errors in `reports/celtics_defensive_turnovers_2026-12-05.html`. A newer file `reports/celtics_defensive_turnovers_2026-12-08.html` exists. **[assumption]** It possibly contains the corrections. Not checked.
@@ -69,3 +77,5 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 ## D. Cleanup
 
 - `/Users/robschoen/gla_rebuild/` contains the staging folders (`NBA_Data_stage`, `run_2026-27/NBA_Data_stage`), the run 1 report (`run1_20261208/`) and a backup of the old game states (`backup_game_states_pre_install_20261209/`). The old game states are also in the `NBA_Data` git history, so the backup is not necessary. The folders are APFS clones, so they use less disk space than `du` shows. Delete them when you no longer need them.
+- **Update 2026-12-10:** `run_rebuild.py` and `compare.py` are now in `backend/admin/scripts/rebuild/`. Delete the folder after the A1 fix.
+- **Update 2026-12-10, more local folders (not in git):** `PBPdata/nbastatsv3_csv_archive` (2.2 GB, old CSV copies of the raw PBP): check against the parquet files, then delete. `PBPdata/cdnnba` (1.0 GB): move to the OWC drive. `PBPdata/winprob_base` (1.0 GB, can be rebuilt): delete. Do this after a successful nightly run with the new path.
