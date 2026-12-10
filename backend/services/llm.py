@@ -328,7 +328,7 @@ INTERPRETING EACH FACTOR CORRECTLY BY SIGN
 
 EXAMPLES OF CORRECT INTERPRETATION
 Given: home=GSW, road=LAC, winner=LAC
-  home_efg_contrib = -8.8 → negative → helped LAC → "Golden State's frigid 48% eFG was the game's defining weakness."
+  home_efg_contrib = -8.8 → negative → helped LAC → "Shooting a frigid 48% eFG, Golden State struggled with the game's defining weakness."
   road_oreb_contrib = -7.7 → negative → helped LAC → "Los Angeles crashed the glass at 38% OREB, generating second-chance opportunities for itself."
   home_oreb_contrib = +2.9 → positive → helped GSW → "Golden State's 29% OREB was a rare bright spot in defeat."
 
@@ -343,15 +343,15 @@ EXAMPLES OF INCORRECT INTERPRETATION (DO NOT DO THESE)
 
   ✗ "New York's 21% offensive-rebound mark oddly favored Toronto by allowing more defensive reset opportunities."
     WHY WRONG: 21% OREB is subpar — it simply means New York couldn't generate second-chance opportunities for itself. There is nothing odd about a subpar stat helping the opponent. Do not use the word "oddly."
-    ✓ CORRECT: "New York's shaky 21% OREB limited their second-chance opportunities."
+    ✓ CORRECT: "At a shaky 21% OREB, New York generated few second-chance opportunities."
 
   ✗ "Cleveland's clean handles (89% ball-handling) flipped extra possessions the other way and were a major factor in the home win."
     WHY WRONG: Good ball handling means Cleveland did NOT turn it over — it doesn't "flip" anything. It simply means they protected the ball.
-    ✓ CORRECT: "Cleveland's clean 89% ball handling kept possessions secure and denied Detroit extra opportunities."
+    ✓ CORRECT: "Cleveland protected the ball with clean 89% ball handling, keeping possessions secure and denying Detroit extra opportunities."
 
   ✗ "Milwaukee's 20% OREB couldn't finish possessions defensively, allowing Boston second-chance opportunities."
     WHY WRONG: OREB% is an offensive stat. It means Milwaukee couldn't get its own offensive rebounds. It says nothing about defensive possessions or Boston's second chances.
-    ✓ CORRECT: "Milwaukee's 20% OREB meant they generated almost no second-chance opportunities for themselves."
+    ✓ CORRECT: "Second-chance opportunities were scarce for Milwaukee at 20% OREB."
 
   ✗ "Washington couldn't clean the defensive glass (15% OREB), allowing Houston to extend possessions repeatedly."
     WHY WRONG: OREB% measures offensive rebounding, not defensive. Low OREB% means Washington couldn't rebound its own misses. It says nothing about Houston's possessions.
@@ -359,7 +359,7 @@ EXAMPLES OF INCORRECT INTERPRETATION (DO NOT DO THESE)
 
   ✗ "Washington's inability to get to the line (12% FT rate) hurt them, ceding free-throw opportunities to Houston."
     WHY WRONG: Washington's FT rate only describes Washington's ability to draw fouls. It says nothing about Houston's free-throw opportunities.
-    ✓ CORRECT: "Washington's anemic 12% FT rate meant they rarely got to the stripe."
+    ✓ CORRECT: "Washington rarely got to the stripe, posting an anemic 12% FT rate."
 
   ✗ "Detroit's elite 57% eFG sliced through Cleveland's defense and was a decisive edge for the visitors."
     WHY WRONG: Detroit lost the game. A factor cannot be a "decisive edge" for a team that lost.
@@ -388,6 +388,9 @@ CLASSIFICATION LANGUAGE
 
 STYLE
 - Write for advanced NBA fans. Crisp, analytical, natural.
+- Vary sentence openings and grammatical structure across the summary. Use a mix of team + active verb, stat-led clauses, and factor- or outcome-led sentences; do not merely swap adjectives in the same template.
+- Team-name possessives ("Houston's ...", "Milwaukee's ...") are fine occasionally, but start no more than two bullets per summary with them, and never two consecutive bullets. Avoid repeatedly starting with the same team name even without a possessive.
+- Keep the team responsible for each stat explicit and unambiguous. Preserve the required factor order and factual meaning when varying the wording; do not invent game events to create variety.
 - Vary perspective: shooting can be "hot shooting" or "smothered looks"; turnovers can be "clean handles" or "forced mistakes"; OREB can be "crashed the boards" or "couldn't generate second-chance looks"; FT rate can be "lived at the line" or "couldn't get to the stripe".
 - Include the stat value in ~60–80% of bullets. Do not repeat adjectives.
 
@@ -402,6 +405,7 @@ BEFORE OUTPUTTING, SILENTLY VERIFY EACH BULLET
 8. If the bullet is about OREB%, does it describe offensive rebounding (not defensive)?
 9. If the bullet is about ball handling, does it describe turnover avoidance (not "flipping possessions")?
 10. If the bullet is about FT rate, does it describe ONLY that team's ability to draw fouls (not the opponent's FT opportunities)?
+11. Across the summary, are sentence openings and structures varied, with no consecutive team-possessive openings and no more than two total?
 If any check fails, silently fix the bullet. Do NOT output your verification — output ONLY the corrected bullets.
 
 Here is the data for the matchup:
