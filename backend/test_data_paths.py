@@ -32,6 +32,10 @@ class ConfigDataPathTest(unittest.TestCase):
             config.build_box_score_traditional_filename("players", "2025-26"),
             "box_score_traditional_v3_players_2025-26.csv",
         )
+        self.assertEqual(
+            config.build_player_bios_filename(),
+            "player_bios_all_time.csv",
+        )
 
     def test_resolve_data_file_path_prefers_nested_then_legacy(self):
         filename = config.build_data_filename("team_game_logs", "2025-26")
@@ -62,6 +66,18 @@ class ConfigDataPathTest(unittest.TestCase):
             )
         )
 
+    def test_player_bios_path_targets_family_directory(self):
+        filename = config.build_player_bios_filename()
+        repo_dir = Path("/tmp/nba-data")
+        self.assertEqual(
+            config.get_canonical_data_relative_path(filename),
+            Path("player_bios") / filename,
+        )
+        self.assertEqual(
+            config.get_canonical_data_file_path(filename, repo_dir=repo_dir),
+            repo_dir / "player_bios" / filename,
+        )
+
 
 class DataLoaderPathResolutionTest(unittest.TestCase):
     def test_resolve_local_path_from_url_prefers_nested_file(self):
@@ -90,6 +106,20 @@ class DataLoaderPathResolutionTest(unittest.TestCase):
                 resolved = data_loader._resolve_local_path_from_url(url)
 
             self.assertEqual(resolved, legacy.resolve())
+
+    def test_resolve_local_path_from_url_supports_player_bios(self):
+        filename = config.build_player_bios_filename()
+        url = config.build_data_file_url(filename)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo_dir = Path(tmpdir)
+            nested = config.get_canonical_data_file_path(filename, repo_dir=repo_dir)
+            nested.parent.mkdir(parents=True, exist_ok=True)
+            nested.write_text("person_id\n203507\n", encoding="utf-8")
+
+            with mock.patch.object(data_loader, "NBA_DATA_REPO_DIR", repo_dir):
+                resolved = data_loader._resolve_local_path_from_url(url)
+
+            self.assertEqual(resolved, nested.resolve())
 
 
 class AdminCliDataPathTest(unittest.TestCase):

@@ -28,6 +28,19 @@ Same schema as above, filtered by game situation:
 | `contributions/contributions_{SEASON}.json` (+ scoped variants) | Per-game eight-factor decomposition: factor values, contributions, ratings, linescore, model metadata |
 | `interpretations/gamesummaries_{SEASON}_2018-25.json` | LLM-generated game summaries keyed by game_id, for both four_factors and eight_factors |
 
+### Player Biodata
+
+| File | Key Columns | Purpose |
+|------|-------------|---------|
+| `player_bios/player_bios_all_time.csv` | person_id, display_first_last, birthdate, height, height_inches, weight_lbs, from_year, to_year, first_gla_season, last_gla_season, gla_seasons, gla_appearance_rows, fetch_status | Canonical all-time player biodata for every NBA `person_id` appearing in GLA player boxscore data |
+
+- Source: `nba_api.stats.endpoints.CommonPlayerInfo`
+- Secondary backfill source: Basketball-Reference player index pages, used only for confident name/year/birthdate matches when `CommonPlayerInfo` is incomplete
+- Manual audited fallback: a small set of Wikipedia-sourced overrides for named players still missing birthdate/height/weight after the API and Basketball-Reference passes
+- Join key: `person_id` in `box_score_traditional_v3_players_*`; services may expose this as `player_id`
+- Failed or missing API responses are retained as rows with `fetch_status != "ok"` so coverage gaps are auditable and resumable
+- Current unresolved gaps are anonymous/statless source boxscore artifacts: no player name, no minutes, and no nonzero stat columns
+
 ### Play-by-Play Data
 - `PBPdata/PBP_nbastatsv3_{SEASON}_{phase}.csv` — raw event-level PBP
 - `PBPdata/game_states/{phase}/{SEASON}/_states_{SEASON}_{phase}.parquet` — packed game-state snapshots with win probability
@@ -87,6 +100,7 @@ Per-team over filtered date range:
 | In-memory cache | `cachetools.TTLCache` (50 entries, 30 min TTL) | CSV fetches, normalized DataFrames, JSON fetches |
 | NBA_Data repo (GitHub) | Git-versioned CSVs + JSONs | Updated nightly by `update_and_push.sh` |
 | Local NBA_Data clone | Same files on disk | Used when `NBA_DATA_REPO_DIR` is set |
+| Player biodata table | `player_bios/player_bios_all_time.csv` | Updated by standalone resumable admin downloader |
 | Reports | `reports/updateYYYYMMDD.txt` | Nightly pipeline run logs |
 
 ---
@@ -157,6 +171,25 @@ Per-team over filtered date range:
 9. `cli.py generate-interpretations` → LLM game summaries (optional)
 10. Commit & push interpretations
 11. Clear Render API cache
+
+### Player Biodata Backfill
+
+Standalone workflow:
+
+```bash
+/opt/miniconda3/envs/gla_admin/bin/python backend/admin/download_player_bios.py --repo-dir /Users/robschoen/Data/NBA_Data
+```
+
+This derives the player universe from `box_score_traditional_v3_players_*.csv`, fetches `CommonPlayerInfo` for missing/non-OK `person_id`s, and writes progress to `player_bios/player_bios_all_time.csv`.
+
+Follow-up gap fills:
+
+```bash
+/opt/miniconda3/envs/gla_admin/bin/python backend/admin/backfill_player_bios_basketball_reference.py --repo-dir /Users/robschoen/Data/NBA_Data
+/opt/miniconda3/envs/gla_admin/bin/python backend/admin/backfill_player_bios_manual_overrides.py --repo-dir /Users/robschoen/Data/NBA_Data
+```
+
+The Basketball-Reference pass fills only confident matches. The manual override pass is intentionally small and audited; it should be extended only when a remaining named player has a verified external source.
 
 ---
 

@@ -26,4 +26,16 @@ Eight-factor team profile at a glance<br>
 Positive and negative contributions separated cleanly<br>
 Top contributing factors with game-by-game mini charts<br>
 
+## Data
+GLA reads the versioned NBA data repo at [`millxing/NBA_Data`](https://github.com/millxing/NBA_Data), covering seasons from 2000-01 through the current season.
+
+The database now includes a canonical all-time player biodata table:
+
+- `player_bios/player_bios_all_time.csv`
+- One row per NBA `person_id` found in GLA traditional player boxscores
+- Includes birthdate, listed height, normalized `height_inches`, `weight_lbs`, source/status metadata, and GLA appearance metadata
+- Joins to existing player-level files on `person_id`; backend helpers can also join from a `player_id` column
+- Primary source is `nba_api` `CommonPlayerInfo`, with audited Basketball-Reference and manual fallback backfills for missing fields
+- Remaining unresolved rows are retained for auditability and are anonymous/statless source boxscore artifacts
+
 This project is licensed under the MIT License.

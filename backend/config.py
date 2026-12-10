@@ -19,6 +19,7 @@ DATA_FAMILY_DIRECTORIES = {
     "linescores": "linescores",
     "box_score_advanced": "box_score_advanced",
     "box_score_traditional": "box_score_traditional",
+    "player_bios": "player_bios",
 }
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +110,10 @@ def build_box_score_traditional_filename(kind: str, season: str) -> str:
     if kind_norm not in valid_kinds:
         raise ValueError(f"Unsupported box_score_traditional kind: {kind}")
     return f"box_score_traditional_v3_{kind_norm}_{season}.csv"
+
+
+def build_player_bios_filename() -> str:
+    return "player_bios_all_time.csv"
 
 
 def get_legacy_data_relative_path(filename: str | Path) -> Path:
