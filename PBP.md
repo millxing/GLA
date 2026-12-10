@@ -43,17 +43,18 @@ Under `/Users/robschoen/Data/NBA_Data/PBPdata`:
 
 ## Git Tracking Policy
 - Track in git:
-  - `PBPdata/game_states/**`
   - `PBPdata/winprob_models/**`
-- Do not track in git (rebuildable intermediates):
-  - `PBPdata/winprob_base/**`
+- Do not track in git:
+  - `PBPdata/game_states/**` (since 2026-12-10). The website reads `_states_*.parquet` and `_timeline_metrics_*.json` from the GitHub release `game-states` in `millxing/NBA_Data`. Upload with `admin/cli.py publish-game-states`. See `AGENTS.md`.
+  - `PBPdata/winprob_base/**` (rebuildable intermediates)
 - Keep existing ignores:
   - `PBPdata/cdnnba/**`
   - `PBPdata/nbastatsv3_csv_archive/**`
+- Local state (2026-12-10): `winprob_base/` and `nbastatsv3_csv_archive/` were deleted. `cdnnba/` was moved to `/Volumes/OWC Express 1M2 001/NBA_Data_archive/PBPdata/cdnnba`. `build-pbp-winprob-base` (below) makes `winprob_base/` again when it is needed.
 
 ## Staged Cutover Note
 - Temporary staged behavior is enabled via `PBP_ENABLE_LEGACY_GLA_FALLBACK=1`:
-  - Read order is `NBA_Data/PBPdata` first, then legacy `GLA/data/pbp/processed`, then GitHub raw fallback for deploy environments.
+  - Read order is `NBA_Data/PBPdata` first, then legacy `GLA/data/pbp/processed`, then the remote fallback for deploy environments (GitHub release for game-state files, GitHub raw for other files).
 - After the first successful post-cutover scheduler verification window, disable legacy fallback and remove remaining legacy references.
 
 ## Update Commands

@@ -47,10 +47,15 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 - GitHub recommends repos smaller than about 5 GB, and each full rebuild adds about 1.3 GB more. Before the next full rebuild, decide if the game states must stay in git (for example: Git LFS, a separate storage location, or no full rebuilds).
 - **Update 2026-12-10 [verified]:** `.git` is now 5.0 GB (also on GitHub). Old game-state versions are 2.9 GB of it, and most came from the first PBP import (Feb 2026). Nightly updates add almost nothing. The `AGENTS.md` text is corrected. `NBA_Data` moved out of Dropbox to `/Users/robschoen/Data/NBA_Data`.
 - **Decided:** move the game-state files to GitHub Release files and stop tracking them in git (Phase A). Then rewrite the history to remove all game-state files and the old raw PBP versions (Phase B), with a backup on the OWC drive first. No full rebuilds until then.
+- **Update 2026-12-10: Phase A done.** Game states are GitHub Release files (tag `game-states`), not git files. The git history stops growing from game states. Phase B (history rewrite) is next. Details: `reports/PLAN_OUTSTANDING_ISSUES_20261210.md`.
 
 ### B2. The nightly push includes every changed file
 - **[verified]** The nightly `commit-and-push` runs `git add .`. Do not leave unfinished files in `NBA_Data`.
 - **Update 2026-12-10 [verified]:** this already happened. 8 backup files (`*_pre_*.parquet` in `PBPdata/nbastatsv3/`) are tracked and pushed. Planned with Phase A: stop tracking them, ignore `*_pre_*`, and replace `git add .` with a list of known folders.
+- **Fixed 2026-12-10:** `commit-and-push` adds only the pipeline folders (`NBA_DATA_COMMIT_PATHS` in `backend/admin/cli.py`) and lists other changes without committing them. The 8 backups and `.DS_Store` are no longer tracked; `PBPdata/**/*_pre_*.parquet` is git-ignored (NBA_Data `4c4a207`).
+
+### B2a. Nightly update reorders rows (small)
+- **[verified 2026-12-10]** On a night with no games, the 6am run committed 20 changed CSV files (`team_game_logs`, `box_score_advanced` and their situational versions for 2026-27). The values did not change. Only the order of games on the same date changed, so the sort is not stable. Git stores this in a few bytes, but it makes commits with no real change. Fix: sort by `game_date` and then `game_id` before writing.
 
 ### B3. Smaller 2025-26 PBP problems (from 2026-12-07)
 - 53 standard-format 2025-26 games have `actionType` = null (not `''`) on steal and block rows.
@@ -79,3 +84,4 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 - `/Users/robschoen/gla_rebuild/` contains the staging folders (`NBA_Data_stage`, `run_2026-27/NBA_Data_stage`), the run 1 report (`run1_20261208/`) and a backup of the old game states (`backup_game_states_pre_install_20261209/`). The old game states are also in the `NBA_Data` git history, so the backup is not necessary. The folders are APFS clones, so they use less disk space than `du` shows. Delete them when you no longer need them.
 - **Update 2026-12-10:** `run_rebuild.py` and `compare.py` are now in `backend/admin/scripts/rebuild/`. Delete the folder after the A1 fix.
 - **Update 2026-12-10, more local folders (not in git):** `PBPdata/nbastatsv3_csv_archive` (2.2 GB, old CSV copies of the raw PBP): check against the parquet files, then delete. `PBPdata/cdnnba` (1.0 GB): move to the OWC drive. `PBPdata/winprob_base` (1.0 GB, can be rebuilt): delete. Do this after a successful nightly run with the new path.
+- **Done 2026-12-10:** all 3 folders removed; `cdnnba` is on the OWC drive (`NBA_Data_archive/PBPdata/cdnnba`). Details: `reports/PLAN_OUTSTANDING_ISSUES_20261210.md`.
