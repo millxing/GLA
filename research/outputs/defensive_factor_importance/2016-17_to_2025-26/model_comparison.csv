@@ -1,0 +1,7 @@
+level,model,fitted_numbers,r2,rmse_pts_per_100
+Team-season,"Linear, 4 factors",4,0.982419697760929,0.363275579917407
+Team-season,Linear + 2 interaction terms,6,0.9829829754172396,0.35740847733312153
+Team-season,Arithmetic formula,2,0.9814803619807644,0.3728544090628688
+Game,"Linear, 4 factors",4,0.9279659987614101,3.073806102140892
+Game,Linear + 2 interaction terms,6,0.9295736153388805,3.0393127793814285
+Game,Arithmetic formula,2,0.9298935087124063,3.0324022827548847

@@ -1,0 +1,41 @@
+{
+  "data": {
+    "team_game_rows": 62508,
+    "team_seasons": 776,
+    "seasons": "2000-01 to 2025-26",
+    "max_error_of_exact_points_identity": 5.684341886080802e-14
+  },
+  "structural_params": {
+    "game": {
+      "miss_scale": 0.9663155774247649,
+      "ft_weight": 0.39120444620002254
+    },
+    "team_season": {
+      "miss_scale": 0.9856694568913261,
+      "ft_weight": 0.39728475483083586
+    }
+  },
+  "interactions": {
+    "sd_of_all_interaction_effects_pts_per_100": 0.06016469518898481,
+    "sd_of_team_season_drtg_pts_per_100": 2.900737831811292
+  },
+  "game_level": {
+    "sd_of_game_drtg": 10.913582061295765,
+    "share_of_game_variance_between_teams_pct": 7.055072008663165
+  },
+  "persistence_n": {
+    "team_seasons": 776,
+    "year_pairs": 745
+  },
+  "predictive": {
+    "r2_in_sample_four_factors": 0.42902420833035304,
+    "r2_leave_one_season_out_four_factors": 0.42371564487038815,
+    "r2_leave_one_season_out_first_half_drtg_only": 0.39890181720260764
+  },
+  "fit": {
+    "season_level_r2": 0.9821340454832247,
+    "season_level_rmse": 0.38747312176859844,
+    "game_level_r2": 0.9338189328528321,
+    "game_level_rmse": 2.8930412846551676
+  }
+}

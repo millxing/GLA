@@ -1,0 +1,40 @@
+[
+  {
+    "model": "Conference finals+ ~ dominant_peak + win_pct",
+    "n": 400,
+    "positive_rate": 0.25,
+    "intercept": -13.942718669580355,
+    "features": {
+      "dominant_peak_numeric": {
+        "coef": -0.5741290628424693,
+        "odds_ratio": 0.5631951628625868
+      },
+      "win_pct_per_10_points": {
+        "coef": 2.0683604131413045,
+        "odds_ratio": 7.911840328122098
+      }
+    },
+    "auc": 0.8504666666666666,
+    "log_loss": 0.4122969360757905,
+    "mean_predicted_probability": 0.250002079531302
+  },
+  {
+    "model": "Conference finals+ ~ best_window_adj_net + win_pct",
+    "n": 400,
+    "positive_rate": 0.25,
+    "intercept": -12.532878727592257,
+    "features": {
+      "best_window_adj_net_per_5": {
+        "coef": 0.06311707702482665,
+        "odds_ratio": 1.0651515367044653
+      },
+      "win_pct_per_10_points": {
+        "coef": 1.785337849931188,
+        "odds_ratio": 5.961593731416998
+      }
+    },
+    "auc": 0.8477666666666667,
+    "log_loss": 0.4159284685020607,
+    "mean_predicted_probability": 0.24999730227939487
+  }
+]

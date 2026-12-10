@@ -32,6 +32,7 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 - Recommended first step in that report: re-center the CA and League Top Contributors values on the current season's league averages (`services/calculations.py`, no data rebuild). Not started.
 
 ### A6. LLM interpretations not regenerated
+- **Closed (2026-12-10) [verified]:** `generate_interpretations()` in `backend/admin/cli.py` reads only `team_game_logs`, `box_score_advanced` and the standard `contributions_XXXX-XX.json`. The rebuild did not change these files. No regeneration is necessary.
 - **[verified]** The garbage-filtered and clutch contributions changed for all seasons (and the 2025-26 game states on 2026-12-08), but the LLM post-game interpretations were not regenerated.
 - **[assumption]** The interpretations use the standard contributions, which did not change, so the effect is probably small. Check which data the interpretations use before you regenerate.
 
