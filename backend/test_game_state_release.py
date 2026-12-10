@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -133,6 +134,40 @@ class PublishTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             gsr.publish_game_states(self.repo, seasons=["2026-27"], phases=("regular",), release=release)
         self.assertEqual(release.files["_states_2026-27_regular.parquet"], b"S26-old")
+
+
+class GhRetryTests(unittest.TestCase):
+    def _run(self, args, results):
+        calls = []
+
+        def fake_run(cmd, **kwargs):
+            calls.append(cmd)
+            code, err = results[len(calls) - 1]
+            return subprocess.CompletedProcess(cmd, code, stdout="ok" if code == 0 else "", stderr=err)
+
+        sleeps = []
+        with mock.patch.object(gsr.subprocess, "run", fake_run), mock.patch.object(gsr, "_find_gh", return_value="gh"):
+            try:
+                out = gsr.run_gh(args, sleep=sleeps.append)
+            except RuntimeError as e:
+                out = e
+        return out, calls, sleeps
+
+    def test_read_only_call_retries_after_504(self):
+        out, calls, sleeps = self._run(["api", "repos/o/r/releases"], [(1, "HTTP 504"), (0, "")])
+        self.assertEqual(out, "ok")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [5])
+
+    def test_404_is_not_retried(self):
+        out, calls, _ = self._run(["api", "repos/o/r/releases/tags/x"], [(1, "HTTP 404: Not Found")])
+        self.assertIsInstance(out, RuntimeError)
+        self.assertEqual(len(calls), 1)
+
+    def test_changing_call_is_not_retried(self):
+        out, calls, _ = self._run(["api", "-X", "DELETE", "repos/o/r/releases/assets/1"], [(1, "HTTP 504")])
+        self.assertIsInstance(out, RuntimeError)
+        self.assertEqual(len(calls), 1)
 
 
 class GhPaginationTests(unittest.TestCase):

@@ -17,7 +17,16 @@ Labels: **[verified]** = checked on 2026-12-10 in the data or code. **[assumptio
   - NBA_Data `4c4a207`: git no longer tracks `PBPdata/game_states/`, the 8 `*_pre_*.parquet` backups and `.DS_Store` (they are git-ignored; the local files stay). GitHub raw now returns 404 for game-state files.
   - After a cache clear, live timelines work for 2000-01, 2012-13, 2025-26, 2026-27 and 2024-25 playoffs. `gh` works from launchd (tested with a temporary job). A dry run of the nightly script passed. Full backend tests: 115 ran, only the known `test_nba_endpoints` error.
   - Not yet tested: a real nightly run with new games (first one after the next game night).
-- **Note for Phase B:** the release tag `game-states` points to an old `main` commit that contains game-state files. `git filter-repo` rewrites the tag locally. Push the rewritten tag too (`git push --force --tags`), or the old commit stays on GitHub. The release itself stays attached to the tag name. After the rewrite, check that the release files still download.
+- **Done (2026-12-10): Phase B.** All verified:
+  - Backup: `git clone --mirror` of GitHub (13 refs: 6 branches, 1 tag, 6 pull-request refs) on the OWC drive: `/Volumes/OWC Express 1M2 001/NBA_Data_archive/NBA_Data_mirror_20261210.git` (4.8 GB, connectivity check OK).
+  - Rewrite with `git filter-repo` 2.47.0 (installed in the session scratch folder only): removed `PBPdata/game_states/`, `.DS_Store`, and 247 old raw PBP file versions (`nbastatsv3`, `api_pbpv3`, includes the 8 `*_pre_*` backups). 3.75 GB of file data removed. Result 391 MB.
+  - Checks: the newest tree is identical (same tree ID). All 568 kept commits have exactly the old files minus the removed ones. 5 commits became empty and were dropped. `git fsck` OK.
+  - The 3 old Codex pull requests (March 2026) kept the old history on GitHub, and closing them would not remove them. So, with the user's decision, the user deleted the GitHub repo, and it was created again (same name, description, homepage, topics; it had no stars, forks, issues, webhooks, secrets or workflows). Pushed `main` and tag `game-states` only. The 2 `backup_2025*` branches and 3 `codex/*` branches were not pushed again (user decision; they are in the backup).
+  - The release was uploaded again (106 files, SHA-256 verified). One GitHub HTTP 504 stopped the first upload; a second run finished it. `run_gh` now tries read-only GitHub requests again after a failure (3 more tries).
+  - Local `NBA_Data/.git` replaced with a fresh clone: 392 MB (was 5 GB). `git status` clean. Internal drive free space: 59 GB.
+  - Website after a cache clear: timelines and box scores OK for 2000-01, 2008-09, 2016-17, 2023-24, 2025-26, 2026-27, 2010-11 playoffs and 2024-25 playoffs. Scheduler paused during the work and resumed after it.
+  - The NBA_Ratings GitHub Action checks out `millxing/NBA_Data` by name, so it works with the new repo.
+- **Note for Phase B (done; kept for reference):** the release tag `game-states` points to an old `main` commit that contains game-state files. `git filter-repo` rewrites the tag locally. Push the rewritten tag too (`git push --force --tags`), or the old commit stays on GitHub. The release itself stays attached to the tag name. After the rewrite, check that the release files still download.
 - **New order:** Step 1 (commit) → local folder cleanup → Phase A → Phase B → A1 fix and partial rebuild → A5 → investigations.
 
 ## New facts found while making this plan

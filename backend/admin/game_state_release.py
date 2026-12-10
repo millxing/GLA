@@ -23,6 +23,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
@@ -52,11 +53,27 @@ def _find_gh() -> str:
     raise FileNotFoundError("GitHub CLI 'gh' not found. Install it and run 'gh auth login'.")
 
 
-def run_gh(args: list[str]) -> str:
-    result = subprocess.run([_find_gh(), *args], text=True, capture_output=True)
-    if result.returncode != 0:
-        raise RuntimeError(f"gh {' '.join(args[:3])} failed: {result.stderr.strip() or result.stdout.strip()}")
-    return result.stdout
+READ_RETRY_DELAYS_SECONDS = (5, 20, 60)
+
+
+def _is_read_only(args: list[str]) -> bool:
+    return bool(args) and args[0] == "api" and "-X" not in args
+
+
+def run_gh(args: list[str], sleep: Callable[[float], None] = time.sleep) -> str:
+    """Run gh. Read-only API calls are tried again after a failure (GitHub
+    sometimes answers HTTP 502/504). A 404 is not tried again."""
+    delays = READ_RETRY_DELAYS_SECONDS if _is_read_only(args) else ()
+    for attempt in range(len(delays) + 1):
+        result = subprocess.run([_find_gh(), *args], text=True, capture_output=True)
+        if result.returncode == 0:
+            return result.stdout
+        message = result.stderr.strip() or result.stdout.strip()
+        if attempt == len(delays) or "404" in message or "Not Found" in message:
+            raise RuntimeError(f"gh {' '.join(args[:3])} failed: {message}")
+        print(f"[release] gh request failed, trying again in {delays[attempt]} s: {message[:200]}")
+        sleep(delays[attempt])
+    raise AssertionError("unreachable")
 
 
 def sha256_digest(path: Path) -> str:

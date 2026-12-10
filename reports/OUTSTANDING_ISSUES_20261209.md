@@ -48,6 +48,7 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 - **Update 2026-12-10 [verified]:** `.git` is now 5.0 GB (also on GitHub). Old game-state versions are 2.9 GB of it, and most came from the first PBP import (Feb 2026). Nightly updates add almost nothing. The `AGENTS.md` text is corrected. `NBA_Data` moved out of Dropbox to `/Users/robschoen/Data/NBA_Data`.
 - **Decided:** move the game-state files to GitHub Release files and stop tracking them in git (Phase A). Then rewrite the history to remove all game-state files and the old raw PBP versions (Phase B), with a backup on the OWC drive first. No full rebuilds until then.
 - **Update 2026-12-10: Phase A done.** Game states are GitHub Release files (tag `game-states`), not git files. The git history stops growing from game states. Phase B (history rewrite) is next. Details: `reports/PLAN_OUTSTANDING_ISSUES_20261210.md`.
+- **Closed 2026-12-10: Phase B done.** `NBA_Data` history rewritten and the GitHub repo created again: 0.4 GB (was 5.0 GB), locally and on GitHub. Backup of the old repo on the OWC drive.
 
 ### B2. The nightly push includes every changed file
 - **[verified]** The nightly `commit-and-push` runs `git add .`. Do not leave unfinished files in `NBA_Data`.
