@@ -88,6 +88,14 @@ PBP_FETCH_TIMEOUT_SECONDS = 12.0
 PBP_FETCH_RETRIES = 2
 PBP_FETCH_MAX_WORKERS = 6
 PBP_FETCH_BACKOFF_BASE_SECONDS = 0.5
+# Max stored CDN-format games re-fetched from PlayByPlayV3 per nightly run.
+PBP_CDN_REPAIR_MAX_PER_RUN = 100
+# actionType values used only by the cdn.nba.com liveData feed (standard
+# PlayByPlayV3 uses "Made Shot", "Foul", "Turnover", ...; both use "period").
+CDN_LIVEDATA_ACTION_TYPES = frozenset({
+    "2pt", "3pt", "freethrow", "foul", "turnover", "substitution", "rebound",
+    "steal", "block", "jumpball", "game", "timeout", "violation",
+})
 PBPV3_CANONICAL_COLUMNS = [
     "actionNumber",
     "clock",
@@ -1682,6 +1690,29 @@ def _pbp_final_score_mismatch(pbp_df: pd.DataFrame, meta: Dict[str, Any]) -> Opt
     return None
 
 
+def _pbp_max_score_mismatch(pbp_df: pd.DataFrame, meta: Dict[str, Any]) -> Optional[str]:
+    """Like _pbp_final_score_mismatch, but compare each side's highest score.
+
+    Use for completed games: corrected actions are sometimes appended with
+    stale score snapshots, so the last scored row can show an old score even
+    when the feed is complete. Scores never go down, so the maximum is the final.
+    """
+    try:
+        logged = sorted([int(meta["PTS_HOME"]), int(meta["PTS_ROAD"])])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if pbp_df.empty or "scoreHome" not in pbp_df.columns or "scoreAway" not in pbp_df.columns:
+        return "PBP has no score columns"
+    home = pd.to_numeric(pbp_df["scoreHome"], errors="coerce")
+    away = pd.to_numeric(pbp_df["scoreAway"], errors="coerce")
+    if home.isna().all() or away.isna().all():
+        return "PBP has no scores yet"
+    max_home, max_away = int(home.max()), int(away.max())
+    if sorted([max_home, max_away]) != logged:
+        return f"PBP max score {max_home}-{max_away} does not match gamelog final {logged[1]}-{logged[0]}"
+    return None
+
+
 def _normalize_api_pbpv3_df(df: pd.DataFrame) -> pd.DataFrame:
     """Enforce canonical column structure compatible with backfilled nbastatsv3 files."""
     d = df.copy()
@@ -1757,13 +1788,32 @@ def _fetch_pbp_from_cdnnba(game_id: str, request_timeout: float) -> pd.DataFrame
     return _normalize_api_pbpv3_df(df)
 
 
+def _cdn_format_game_ids(df: pd.DataFrame) -> set[str]:
+    """Return game IDs whose stored rows use the CDN liveData vocabulary.
+
+    The CDN fallback keeps its own actionType names (2pt, foul, turnover, ...)
+    and lacks shotValue/location, so these games are not standard PlayByPlayV3.
+    """
+    if df.empty or "actionType" not in df.columns:
+        return set()
+    game_col = _guess_game_id_column(list(df.columns))
+    if not game_col:
+        return set()
+    mask = df["actionType"].isin(CDN_LIVEDATA_ACTION_TYPES)
+    return {gid for gid in df.loc[mask, game_col].map(_normalize_game_id) if gid}
+
+
 def _fetch_single_game_pbp(
     game_id: str,
     playbyplayv3_module: Any,
     request_timeout: float,
     retries: int,
+    allow_cdn_fallback: bool = True,
 ) -> tuple[str, Optional[pd.DataFrame], str, str]:
     """Fetch one game's PBP with fast retries and source fallback.
+
+    With allow_cdn_fallback=False only PlayByPlayV3 is tried (used to repair
+    games that were stored from the CDN fallback).
 
     Returns:
       (game_id, dataframe_or_none, source_name, error_message)
@@ -1784,13 +1834,14 @@ def _fetch_single_game_pbp(
         except Exception as e:
             errors.append(f"nba_api attempt {attempt}: {_short_error(e)}")
 
-        try:
-            cdn_df = _fetch_pbp_from_cdnnba(game_id, request_timeout=request_timeout)
-            if cdn_df is not None and not cdn_df.empty:
-                return game_id, cdn_df, "cdnnba", ""
-            errors.append(f"cdnnba attempt {attempt}: empty response")
-        except Exception as e:
-            errors.append(f"cdnnba attempt {attempt}: {_short_error(e)}")
+        if allow_cdn_fallback:
+            try:
+                cdn_df = _fetch_pbp_from_cdnnba(game_id, request_timeout=request_timeout)
+                if cdn_df is not None and not cdn_df.empty:
+                    return game_id, cdn_df, "cdnnba", ""
+                errors.append(f"cdnnba attempt {attempt}: empty response")
+            except Exception as e:
+                errors.append(f"cdnnba attempt {attempt}: {_short_error(e)}")
 
         if attempt < attempt_count:
             # Jittered backoff to reduce synchronized retry storms.
@@ -2073,6 +2124,25 @@ def _update_pbp_for_season_type(
     if max_games is not None and max_games > 0:
         missing_game_ids = missing_game_ids[:max_games]
 
+    # Games stored from the CDN fallback are re-fetched from PlayByPlayV3 only,
+    # and their rows are replaced when that succeeds.
+    repair_game_ids: list[str] = []
+    if output_source == "nbastatsv3" and not overwrite_existing and out_path.exists():
+        try:
+            stored_cdn_ids = _cdn_format_game_ids(_read_pbp_table(out_path))
+        except Exception as e:
+            print(f"[pbp] Warning: could not scan for CDN-format games: {_short_error(e)}")
+            stored_cdn_ids = set()
+        candidate_set = set(candidate_game_ids)
+        repair_game_ids = sorted(gid for gid in stored_cdn_ids if gid in candidate_set)
+        if len(repair_game_ids) > PBP_CDN_REPAIR_MAX_PER_RUN:
+            repair_game_ids = repair_game_ids[:PBP_CDN_REPAIR_MAX_PER_RUN]
+        if stored_cdn_ids:
+            print(
+                f"[pbp] CDN-format games stored: {len(stored_cdn_ids)}; "
+                f"repair attempts this run: {len(repair_game_ids)}"
+            )
+
     print(f"[pbp] Season {season} ({season_type})")
     print(f"[pbp] Output: {out_path}")
     print(f"[pbp] Candidate games: {len(candidate_game_ids)}")
@@ -2081,7 +2151,7 @@ def _update_pbp_for_season_type(
     if overwrite_existing:
         print("[pbp] Overwrite mode: replacing existing rows for selected game_ids")
 
-    if not missing_game_ids:
+    if not missing_game_ids and not repair_game_ids:
         if out_path.exists():
             # Still rewrite/normalize existing output so field defaults stay consistent.
             try:
@@ -2105,10 +2175,14 @@ def _update_pbp_for_season_type(
     ok = 0
     failed = 0
     pending = 0
+    repaired_ids: set[str] = set()
+    repair_kept = 0
     workers = max(1, int(max_workers))
     timeout_s = float(request_timeout)
     retry_count = max(1, int(retries))
-    total = len(missing_game_ids)
+    repair_set = set(repair_game_ids)
+    fetch_ids = list(missing_game_ids) + [gid for gid in repair_game_ids if gid not in set(missing_game_ids)]
+    total = len(fetch_ids)
 
     print(f"[pbp] Fetch config: workers={workers}, timeout={timeout_s:.1f}s, retries={retry_count}")
 
@@ -2120,8 +2194,9 @@ def _update_pbp_for_season_type(
                 playbyplayv3,
                 timeout_s,
                 retry_count,
+                gid not in repair_set,
             ): gid
-            for gid in missing_game_ids
+            for gid in fetch_ids
         }
 
         for idx, future in enumerate(as_completed(future_map), 1):
@@ -2132,6 +2207,25 @@ def _update_pbp_for_season_type(
                 pbp_df = None
                 source_name = ""
                 err_msg = _short_error(e)
+
+            if gid in repair_set:
+                # Replace stored CDN rows only with a complete standard copy.
+                problem = err_msg or "empty response"
+                if pbp_df is not None and not pbp_df.empty:
+                    if _cdn_format_game_ids(pbp_df):
+                        problem = "response is still CDN format"
+                    elif gid in game_meta:
+                        problem = _pbp_max_score_mismatch(pbp_df, game_meta[gid]) or ""
+                    else:
+                        problem = ""
+                if problem:
+                    repair_kept += 1
+                    print(f"[pbp]   [{idx}/{total}] {gid} REPAIR SKIPPED ({problem}); CDN rows kept")
+                else:
+                    fetched_frames.append(pbp_df)
+                    repaired_ids.add(gid)
+                    print(f"[pbp]   [{idx}/{total}] {gid} REPAIRED ({source_name}, rows={len(pbp_df)})")
+                continue
 
             # Raw PBP is append-only by game_id, so a just-finished game whose feed
             # hasn't caught up must not be saved; it's refetched next run.
@@ -2165,10 +2259,12 @@ def _update_pbp_for_season_type(
 
     if not existing_df.empty:
         existing_df = _normalize_api_pbpv3_df(existing_df)
+        refresh_set = set(repaired_ids)
         if overwrite_existing:
+            refresh_set |= set(missing_game_ids)
+        if refresh_set:
             game_col = _guess_game_id_column(list(existing_df.columns))
             if game_col:
-                refresh_set = set(missing_game_ids)
                 existing_df = existing_df[
                     ~existing_df[game_col].map(_normalize_game_id).isin(refresh_set)
                 ].copy()
@@ -2185,6 +2281,8 @@ def _update_pbp_for_season_type(
 
     print(f"[pbp] Wrote {out_path.name}: rows {existing_rows} -> {len(combined)}")
     print(f"[pbp] Fetch summary: success={ok}, failed={failed}, pending={pending}")
+    if repair_set:
+        print(f"[pbp] CDN repair summary: repaired={len(repaired_ids)}, kept_cdn={repair_kept}")
     return 1 if failed else 0
 
 
