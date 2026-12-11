@@ -2,10 +2,11 @@
 title: "This is not your typical Celtics defense"
 date: 2026-12-10
 label: Statistical Analysis
-summary: "Through 24 games, Boston ranks fifth in opponent turnover rate. The biggest increase comes from turnovers without a steal."
 tags: celtics, defense, turnovers, reddit
 visible: true
 ---
+
+[Read the original Reddit post](https://www.reddit.com/r/nbadiscussion/comments/1ygrkc8/this_is_not_your_typical_celtics_defense/).
 
 In the Tatum era, the Celtics have consistently been one of the best defenses in the league. With the exception of Brad Stevens’ last season, the Celtics have been in the top 6 every year in Defensive Rating (points allowed per 100 possessions). In the 2026-27 season they are currently 2nd in defense, but this year they are doing it a little differently (with the caveat that we’re only 30% through the season).
 
@@ -50,5 +51,3 @@ I wouldn’t be surprised if Baylor Scheierman leads the league in drawing offen
 I’m curious if others have thoughts on why the Celtics are getting more turnovers this season. Is it related to the Paul George / Jaylen Brown trade? Has Mazzulla been on the record that this is a renewed point of emphasis? I think it’s probably attributable to the way they’ve been rotating and trapping this year, which is a more risky defensive scheme, but hasn’t seemed to negatively impact their shooting defense.
 
 **Sources:** NBA API game logs, advanced box scores, and play-by-play data (through Dec. 8, 2026).
-
-This post first appeared in [r/nbadiscussion](https://www.reddit.com/r/nbadiscussion/comments/1ygrkc8/this_is_not_your_typical_celtics_defense/).
