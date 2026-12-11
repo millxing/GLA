@@ -19,7 +19,8 @@ Pages and abbreviations:
 
 ## Repositories and paths
 
-- This repo (app code): `/Users/robschoen/Dropbox/CC/GLA`
+- This repo (app code): `/Users/robschoen/Dropbox/CC/GLA`. **The GitHub repo (`millxing/GLA`) is public.**
+- **Public vs private folders.** `reports/` is in git, so it is public: put only technical reports there (data checks, rebuilds, plans). Article drafts, blog or Reddit post ideas, chart previews and other unpublished writing go in `drafts/`. `drafts/`, `outputs/` and `promo/` are git-ignored: they stay on this Mac and in Dropbox only. Do not commit or push them, and do not put new drafts in `reports/`.
 - Data repo: `/Users/robschoen/Data/NBA_Data` (GitHub: `millxing/NBA_Data`). It is **not** in Dropbox (moved out of `Dropbox/CC/` on 2026-12-10, so that Dropbox does not sync the large git history). `backend/config.py` uses a sibling `../NBA_Data` folder if one exists, otherwise `~/Data/NBA_Data`; set `NBA_DATA_REPO_DIR` to override. `update_and_push.sh` uses `/Users/robschoen/Data/NBA_Data` and exports `NBA_DATA_REPO_DIR`. Do not put it back in Dropbox.
 - Admin Python environment: `/opt/miniconda3/envs/gla_admin/bin/python` (has `nba_api==1.11.4`, `scikit-learn==1.8.0`)
 - `NBA_Data/PBPdata/`: git tracks `nbastatsv3/`, `api_pbpv3/`, `raw_backfill*/`, `winprob_models/` and `manifest.csv`. Git ignores `game_states/` (see the next item), `cdnnba/`, `nbastatsv3_csv_archive/` and `winprob_base/` (`NBA_Data/.gitignore`). On 2026-12-10 these 3 local folders were removed: `nbastatsv3_csv_archive/` was deleted (checked: every game in it is also in the parquet files), `winprob_base/` was deleted (it can be rebuilt with `build-pbp-winprob-base`), and `cdnnba/` was moved to the OWC drive (`/Volumes/OWC Express 1M2 001/NBA_Data_archive/PBPdata/cdnnba`). The nightly update does not use them. GitHub blocks files over 100 MB, which would block `commit-and-push`.

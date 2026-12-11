@@ -59,3 +59,9 @@ frontend/.env.local
 
 # Nightly update logs (local only)
 reports/update*.txt
+
+# Private work, never published (the GitHub repo is public). Kept on this Mac
+# and in Dropbox only. Article drafts, post ideas and chart previews go in drafts/.
+/drafts/
+/outputs/
+/promo/

@@ -71,14 +71,14 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 ### C1. GLA changes that are not committed
 - **[verified]** These GLA files have changes that are not committed: `backend/admin/cli.py` (includes the CDN-format repair of 2026-12-07 that the nightly update uses), `backend/config.py`, `backend/services/llm.py`, `backend/test_data_paths.py`, `README.md` and `GLA Data Inventory.md`. Many new files are also not committed: xRAPM, player bios, their tests, `test_pbp_cdn_repair.py`, research scripts and reports.
 - The nightly update runs from the working folder, so it uses these changes now. They are not on GitHub, so they are not backed up there.
-- **Update 2026-12-10: done.** Committed and pushed in `d043adc5` to `42d4d028` (CDN repair, player bios, `NBA_Data` move and rebuild scripts, LLM prompt, xRAPM, reports and research). Render deployed without errors. Left out on purpose (public repo): `promo/`, `outputs/`, `reports/REDDIT_POST_IDEAS_20261209.md`, the two Celtics reports.
+- **Update 2026-12-10: done.** Committed and pushed in `d043adc5` to `42d4d028` (CDN repair, player bios, `NBA_Data` move and rebuild scripts, LLM prompt, xRAPM, reports and research). Render deployed without errors. Left out on purpose (public repo): `promo/`, `outputs/`, `reports/REDDIT_POST_IDEAS_20261209.md`, the two Celtics reports. (2026-12-11: these 4 drafts moved to the git-ignored `drafts/` folder; `outputs/` and `promo/` are git-ignored.)
 
 ### C2. xRAPM
 - No valid outputs exist. The ratings are spread about 18% too wide (cause unknown). 8 games are excluded from training. See `AGENTS.md`.
 - **Update 2026-12-10:** `backend/admin/xrapm/`, its tests and `research/xrapm_v2/` are now committed (`1eeedbf6`).
 
 ### C3. Celtics turnovers report
-- On 2026-12-07, the fact-check found 3 number errors in `reports/celtics_defensive_turnovers_2026-12-05.html`. A newer file `reports/celtics_defensive_turnovers_2026-12-08.html` exists. **[assumption]** It possibly contains the corrections. Not checked.
+- On 2026-12-07, the fact-check found 3 number errors in `drafts/celtics_defensive_turnovers_2026-12-05.html`. A newer file `drafts/celtics_defensive_turnovers_2026-12-08.html` exists. **[assumption]** It possibly contains the corrections. Not checked.
 
 ## D. Cleanup
 
