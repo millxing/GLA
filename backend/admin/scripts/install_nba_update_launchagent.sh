@@ -6,6 +6,10 @@ PLIST="$HOME/Library/LaunchAgents/${LABEL}.plist"
 PROJECT_DIR="/Users/robschoen/Dropbox/CC/GLA"
 WRAPPER="$PROJECT_DIR/backend/admin/scripts/run_daily_update_if_due.sh"
 LOG_FILE="$HOME/Library/Logs/nba-data-update.log"
+# Retry interval: the wrapper runs the updater again only when today's run failed
+# or left games not complete. Keep in sync with RETRY_INTERVAL_MINUTES in
+# update_and_push.sh.
+RETRY_INTERVAL_SECONDS=900
 
 if [ ! -x "$WRAPPER" ]; then
     chmod +x "$WRAPPER"
@@ -45,6 +49,9 @@ cat > "$PLIST" <<PLIST
             <integer>20</integer>
         </dict>
     </array>
+
+    <key>StartInterval</key>
+    <integer>$RETRY_INTERVAL_SECONDS</integer>
 
     <key>StandardOutPath</key>
     <string>$LOG_FILE</string>

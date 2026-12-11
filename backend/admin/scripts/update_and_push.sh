@@ -29,6 +29,14 @@ MIN_PBP_STATE_FREE_GB="${MIN_PBP_STATE_FREE_GB:-8}"
 # the day as done, or the scheduled run would skip games still in progress.
 RUN_HOUR="${RUN_HOUR:-6}"
 START_HOUR="$(date +%H)"
+# Automatic retries (see run_daily_update_if_due.sh). Python steps add games they
+# could not finish to INCOMPLETE_GAMES_FILE. At the end of the run, the
+# script writes RETRY_MARKER if any game is not complete, and removes it if all
+# games are complete. Keep these paths and the interval in sync with the wrapper.
+UPDATE_STATE_DIR="${GLA_UPDATE_STATE_DIR:-$HOME/Library/Application Support/GLA/nba-data-update}"
+RETRY_MARKER="$UPDATE_STATE_DIR/retry_needed"
+INCOMPLETE_GAMES_FILE="$UPDATE_STATE_DIR/incomplete_games.tsv"
+RETRY_INTERVAL_MINUTES="${RETRY_INTERVAL_MINUTES:-15}"
 # --------------------------
 
 cd "$PROJECT_DIR"
@@ -37,6 +45,13 @@ mkdir -p "$REPORTS_DIR"
 REPORT_DATE="$(date +%Y%m%d)"
 REPORT_FILE="$REPORTS_DIR/update${REPORT_DATE}.txt"
 CURRENT_STEP="startup"
+PBP_EXIT=0
+
+if [ "$DRY_RUN" != "1" ]; then
+    mkdir -p "$UPDATE_STATE_DIR"
+    : > "$INCOMPLETE_GAMES_FILE"
+    export GLA_INCOMPLETE_GAMES_FILE="$INCOMPLETE_GAMES_FILE"
+fi
 
 report_line() {
     local status="$1"
@@ -708,6 +723,20 @@ else
     echo "[run] Interpretation generation disabled; skipping interpretation update steps"
     report_line "SKIPPED" "Generate LLM interpretations skipped (ENABLE_INTERPRETATIONS=$ENABLE_INTERPRETATIONS)"
     report_line "SKIPPED" "Commit and push interpretation updates skipped (ENABLE_INTERPRETATIONS=$ENABLE_INTERPRETATIONS)"
+fi
+
+# Tell the scheduler whether to run again soon (see the CONFIG section).
+if [ "$DRY_RUN" != "1" ]; then
+    INCOMPLETE_IDS=""
+    if [ -s "$INCOMPLETE_GAMES_FILE" ]; then
+        INCOMPLETE_IDS="$(cut -f2 "$INCOMPLETE_GAMES_FILE" | sort -u | tr '\n' ' ' | sed 's/ *$//')"
+    fi
+    if [ -n "$INCOMPLETE_IDS" ] || [ "$PBP_EXIT" -ne 0 ]; then
+        printf "%s\n" "$REPORT_DATE" > "$RETRY_MARKER"
+        report_line "WARN" "Data not complete yet (games: ${INCOMPLETE_IDS:-none listed}; raw PBP exit=${PBP_EXIT}). Automatic retry about every ${RETRY_INTERVAL_MINUTES} minutes until complete. Details: $INCOMPLETE_GAMES_FILE"
+    else
+        rm -f "$RETRY_MARKER"
+    fi
 fi
 
 if [ "$INTERP_EXIT" -ne 0 ] || [ "$INTERP_COMMIT_EXIT" -ne 0 ]; then

@@ -30,6 +30,7 @@ import csv
 import hashlib
 import httpx
 import json
+import os
 import random
 import re
 import shutil
@@ -733,6 +734,26 @@ def _teamlogs_to_gamelogs(team_df: pd.DataFrame, season: str, game_type: str = "
 # today or yesterday (local time) are checked against the NBA scoreboard; older
 # games are assumed final.
 FINAL_CHECK_LOOKBACK_DAYS = 1
+
+# update_and_push.sh sets this to a file path. Games that a run could not finish
+# (not final yet, PBP behind the final score, PBP fetch failed) are added to it,
+# and the scheduler then runs the update again soon (run_daily_update_if_due.sh).
+INCOMPLETE_GAMES_FILE_ENV = "GLA_INCOMPLETE_GAMES_FILE"
+
+
+def _record_incomplete_game(stage: str, game_id: str, reason: str) -> None:
+    """Add a game this run could not finish to the incomplete-games file, if one is set."""
+    path = os.environ.get(INCOMPLETE_GAMES_FILE_ENV, "").strip()
+    if not path:
+        return
+    reason = " ".join(str(reason).split())
+    try:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(f"{stage}\t{game_id}\t{reason}\n")
+    except OSError as exc:
+        print(f"[warn] Could not record incomplete game {game_id} in {path}: {exc}")
+
+
 # If the scoreboard can't be read, yesterday's games are trusted only after this
 # local hour (late west-coast games can run past midnight Eastern).
 UNVERIFIED_GAMES_SAFE_HOUR = 4
@@ -810,6 +831,10 @@ def _hold_back_unfinished_games(fresh: pd.DataFrame, existing_ids: set[str]) -> 
             if reason:
                 held.add(gid)
                 print(f"[pending] Holding back {label}: {reason}; will retry next run")
+                # A game from an earlier day should be final by now; retry soon.
+                # A game from today can still be in progress, so it does not count.
+                if game_date < today_str:
+                    _record_incomplete_game("game_log", gid, reason)
 
     if not held:
         return fresh
@@ -1667,35 +1692,17 @@ def _build_game_metadata_from_local_gamelog(
     return out
 
 
-def _pbp_final_score_mismatch(pbp_df: pd.DataFrame, meta: Dict[str, Any]) -> Optional[str]:
-    """Describe a mismatch between PBP's last score and the gamelog final, else None.
+def _pbp_max_score_mismatch(pbp_df: pd.DataFrame, meta: Dict[str, Any]) -> Optional[str]:
+    """Describe a mismatch between PBP's highest scores and the gamelog final, else None.
+
+    Do not use the last scored row: corrected actions (for example an
+    "Instant Replay" row) are sometimes appended with stale score snapshots, so
+    the last row can show an old score even when the feed is complete. Scores
+    never go down, so each side's maximum is its final score; a feed that has
+    not caught up yet has a lower maximum.
 
     Scores are compared as an unordered pair because PBP and the gamelog can
     disagree on home/road designation (e.g. neutral-site games).
-    """
-    try:
-        logged = sorted([int(meta["PTS_HOME"]), int(meta["PTS_ROAD"])])
-    except (KeyError, TypeError, ValueError):
-        return None
-    if pbp_df.empty or "scoreHome" not in pbp_df.columns or "scoreAway" not in pbp_df.columns:
-        return "PBP has no score columns"
-    home = pd.to_numeric(pbp_df["scoreHome"], errors="coerce")
-    away = pd.to_numeric(pbp_df["scoreAway"], errors="coerce")
-    scored = home.notna() & away.notna()
-    if not scored.any():
-        return "PBP has no scores yet"
-    last_home, last_away = int(home[scored].iloc[-1]), int(away[scored].iloc[-1])
-    if sorted([last_home, last_away]) != logged:
-        return f"PBP last score {last_home}-{last_away} does not match gamelog final {logged[1]}-{logged[0]}"
-    return None
-
-
-def _pbp_max_score_mismatch(pbp_df: pd.DataFrame, meta: Dict[str, Any]) -> Optional[str]:
-    """Like _pbp_final_score_mismatch, but compare each side's highest score.
-
-    Use for completed games: corrected actions are sometimes appended with
-    stale score snapshots, so the last scored row can show an old score even
-    when the feed is complete. Scores never go down, so the maximum is the final.
     """
     try:
         logged = sorted([int(meta["PTS_HOME"]), int(meta["PTS_ROAD"])])
@@ -2231,9 +2238,10 @@ def _update_pbp_for_season_type(
             # hasn't caught up must not be saved; it's refetched next run.
             mismatch = None
             if pbp_df is not None and not pbp_df.empty and game_meta.get(gid, {}).get("GAME_DATE", "") >= recent_cutoff:
-                mismatch = _pbp_final_score_mismatch(pbp_df, game_meta[gid])
+                mismatch = _pbp_max_score_mismatch(pbp_df, game_meta[gid])
             if mismatch:
                 pending += 1
+                _record_incomplete_game("pbp", gid, mismatch)
                 print(f"[pbp]   [{idx}/{total}] {gid} PENDING ({mismatch}); will retry next run")
             elif pbp_df is not None and not pbp_df.empty:
                 fetched_frames.append(pbp_df)
@@ -2241,6 +2249,7 @@ def _update_pbp_for_season_type(
                 print(f"[pbp]   [{idx}/{total}] {gid} OK ({source_name}, rows={len(pbp_df)})")
             else:
                 failed += 1
+                _record_incomplete_game("pbp", gid, f"fetch failed: {err_msg}")
                 print(f"[pbp]   [{idx}/{total}] {gid} FAIL ({err_msg})")
 
     if not fetched_frames:

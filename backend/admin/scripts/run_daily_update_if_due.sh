@@ -8,6 +8,16 @@ LOG_FILE="/Users/robschoen/Library/Logs/nba-data-update.log"
 RUN_HOUR="${RUN_HOUR:-6}"
 LOCK_DIR="/tmp/gla-nba-data-update.lock"
 LOCK_PID_FILE="$LOCK_DIR/pid"
+# launchd starts this wrapper at 6:00 and 6:20 and every RETRY_INTERVAL_MINUTES
+# (install_nba_update_launchagent.sh). It starts the updater only when:
+#   - today has no "Daily update finished successfully" yet, or
+#   - the last run left games not complete (update_and_push.sh writes
+#     RETRY_MARKER with today's date).
+# MAX_AUTO_RUNS_PER_DAY stops endless retries (for example, when the NBA never
+# fixes a feed); the 6:00 run on the next day tries again.
+UPDATE_STATE_DIR="${GLA_UPDATE_STATE_DIR:-$HOME/Library/Application Support/GLA/nba-data-update}"
+RETRY_MARKER="$UPDATE_STATE_DIR/retry_needed"
+MAX_AUTO_RUNS_PER_DAY="${MAX_AUTO_RUNS_PER_DAY:-48}"
 
 now_hour="$(date +%H)"
 today="$(date +%Y%m%d)"
@@ -40,15 +50,37 @@ cleanup_lock() {
 trap cleanup_lock EXIT
 
 if [ "${FORCE_RUN:-0}" != "1" ]; then
+    # Quiet exits below: launchd calls this wrapper often, so log only real decisions.
     if [ "$now_hour" -lt "$RUN_HOUR" ]; then
-        log_line "Skipping daily updater wrapper; before ${RUN_HOUR}:00 and RunAtLoad fired early"
         exit 0
     fi
 
-    if [ -f "$report_file" ] && grep -q "Daily update finished successfully" "$report_file"; then
-        log_line "Skipping daily updater wrapper; successful report already exists for $today"
+    reason=""
+    if ! { [ -f "$report_file" ] && grep -q "Daily update finished successfully" "$report_file"; }; then
+        reason="no successful run yet today"
+    elif [ -f "$RETRY_MARKER" ] && [ "$(cat "$RETRY_MARKER" 2>/dev/null)" = "$today" ]; then
+        reason="retry: games not complete in the last run"
+    else
         exit 0
     fi
+
+    mkdir -p "$UPDATE_STATE_DIR"
+    runs_file="$UPDATE_STATE_DIR/auto_runs_${today}"
+    find "$UPDATE_STATE_DIR" -maxdepth 1 -name 'auto_runs_*' ! -name "auto_runs_${today}*" -delete 2>/dev/null || true
+    runs="$(cat "$runs_file" 2>/dev/null || echo 0)"
+    case "$runs" in ''|*[!0-9]*) runs=0 ;; esac
+    if [ "$runs" -ge "$MAX_AUTO_RUNS_PER_DAY" ]; then
+        if [ ! -f "${runs_file}.stopped" ]; then
+            : > "${runs_file}.stopped"
+            log_line "WARNING: stopped automatic runs for $today after $runs runs ($reason). The 6:00 run tomorrow tries again; FORCE_RUN=1 runs now."
+            printf "%s | WARN | Stopped automatic runs after %s runs today (%s). The 6:00 run tomorrow tries again.\n" \
+                "$(date '+%Y-%m-%d %H:%M:%S')" "$runs" "$reason" >> "$report_file" 2>/dev/null || true
+        fi
+        exit 0
+    fi
+    runs=$((runs + 1))
+    printf "%s\n" "$runs" > "$runs_file"
+    log_line "Starting updater ($reason; automatic run $runs of max $MAX_AUTO_RUNS_PER_DAY today)"
 fi
 
 /bin/bash "$UPDATER"

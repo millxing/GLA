@@ -106,13 +106,60 @@ class CdnRepairTests(unittest.TestCase):
         rc, calls, result = self._run(pd.concat([fetched, stale], ignore_index=True))
         self.assertEqual(rc, 0)
         self.assertEqual(admin_cli._cdn_format_game_ids(result), set())
-        self.assertIsNotNone(admin_cli._pbp_final_score_mismatch(result[result.gameId == CDN_GAME], self.meta[CDN_GAME]))
+        self.assertIsNone(admin_cli._pbp_max_score_mismatch(result[result.gameId == CDN_GAME], self.meta[CDN_GAME]))
 
     def test_cdn_rows_kept_when_score_does_not_match(self):
         rc, calls, result = self._run(_frame(CDN_GAME, ["period", "Made Shot"], (2, 0)))
         self.assertEqual(rc, 0)
         self.assertEqual(admin_cli._cdn_format_game_ids(result), {CDN_GAME})
         self.assertEqual(len(result[result.gameId == CDN_GAME]), 3)
+
+
+NEW_GAME = "0022500003"
+
+
+class RecentGameFinalCheckTests(unittest.TestCase):
+    """A just-played game is saved only when its PBP reaches the final score."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+        out_dir = self.repo / "PBPdata" / "nbastatsv3" / "regular"
+        out_dir.mkdir(parents=True)
+        self.out_path = out_dir / "nbastatsv3_2025.parquet"
+        admin_cli._write_pbp_table(_frame(STD_GAME, ["period", "Made Shot", "Free Throw"], (3, 0)), self.out_path)
+        today = admin_cli.datetime.now().strftime("%Y-%m-%d")
+        self.meta = {STD_GAME: _meta(3, 0), NEW_GAME: dict(_meta(4, 2), GAME_DATE=today)}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _run(self, fetch_result: pd.DataFrame):
+        def fake_fetch(gid, module, timeout, retries, allow_cdn_fallback=True):
+            return gid, fetch_result, "nba_api", ""
+
+        with mock.patch.object(admin_cli, "_build_game_metadata_from_local_gamelog", return_value=self.meta), \
+                mock.patch.object(admin_cli, "_fetch_single_game_pbp", side_effect=fake_fetch):
+            rc = admin_cli._update_pbp_for_season_type(
+                season="2025-26", repo_dir=self.repo, season_type="regular", backup_existing=False)
+        stored = admin_cli._read_pbp_table(self.out_path)
+        return rc, set(stored.gameId.map(admin_cli._normalize_game_id))
+
+    def test_complete_feed_with_stale_appended_row_is_saved(self):
+        # Real case 0022601227 (2026-12-11): the feed ended at the final score,
+        # then had an "Instant Replay" row from Q3 with the old score 51-78.
+        complete = _frame(NEW_GAME, ["period", "Made Shot", "Made Shot"], (4, 2))
+        stale = _frame(NEW_GAME, ["Instant Replay"], (2, 0))
+        stale["actionNumber"] = 99
+        stale["actionId"] = 99
+        rc, ids = self._run(pd.concat([complete, stale], ignore_index=True))
+        self.assertEqual(rc, 0)
+        self.assertIn(NEW_GAME, ids)
+
+    def test_incomplete_feed_is_held_back(self):
+        rc, ids = self._run(_frame(NEW_GAME, ["period", "Made Shot"], (2, 2)))
+        self.assertEqual(rc, 0)
+        self.assertNotIn(NEW_GAME, ids)
 
 
 if __name__ == "__main__":
