@@ -32,11 +32,11 @@ Is it explained by changes in 3-point shooting distance or location? Do more cor
 
 ![Corners accounted for 24.2% of all threes in 2020-21 and 27.8% in 2026-27. Over the same period, the share of non-corner threes from 27 feet or more fell from 24.2% of all threes to 20.7%.](/images/oreb-locations-20261210.png)
 
-Deeper three attempts (27-ft +) have increased significantly (although off their highs recently), but offensive rebounding rates do not look significantly different for deeper threes than for all other non-corner 3-point attempts.
+Deeper three attempts (27+ feet) have increased significantly (although off their highs recently), but offensive rebounding rates do not look significantly different for deeper threes than for all other non-corner 3-point attempts.
 
 ![From 2020-21 to 2026-27, offensive rebound rates rose from 20.1% to 27.2% on missed corner threes, from 18.0% to 26.6% on other threes under 27 feet and from 18.1% to 25.9% on deeper threes.](/images/oreb-zones-20261210.png)
 
-Is it then explained by changes in strategy? Are more perimeter players crashing the boards on threes or are big men just reasserting themselves on the glass? The evidence suggests everyone is crashing the boards more, but especially guards. Since the low in offensive rebounding rate in 2020-21, guards have gone from 4.1% of player rebounds on 3-point misses to 7.8%.
+Is it then explained by changes in strategy? Are more perimeter players crashing the boards on threes or are big men just reasserting themselves on the glass? The evidence suggests everyone is crashing the boards more, but especially guards. Since the low in the offensive rebounding rate in 2020-21, guards have gone from 4.1% of player rebounds on 3-point misses to 7.8%.
 
 ![Guards accounted for 46% of the increase in offensive rebounds per 100 player rebounds on missed threes from 2020-21 to 2026-27.](/images/oreb-guards-20261210.png)
 
@@ -51,7 +51,7 @@ Offensive rebound rate on missed threes by position
 
 Why did the strategy change? In December 2025, Fred Katz of The Athletic wrote an [excellent article](https://www.nytimes.com/athletic/6859085/2025/12/09/nba-offensive-rebounding-new-zealand-coaching/) that highlighted the increase in offensive rebounding rates. He reported that NBA teams were sending 3+ players to the offensive glass twice as often as three years earlier.
 
-The conventional wisdom has been that crashing the boards makes teams vulnerable in transition. But the Katz article described how crashing forces defenders to stay behind and box out, limiting their ability to run out in transition. Mike Brown credited this strategy to New Zealand national team coach Paul Henare, with whom Brown consulted with in 2021.
+The conventional wisdom has been that crashing the boards makes teams vulnerable in transition. But the Katz article described how crashing forces defenders to stay behind and box out, limiting their ability to run out in transition. Mike Brown credited this strategy to former New Zealand national team coach Paul Henare, with whom Brown consulted in 2021.
 
 Joe Mazzulla is quoted in the article:
 
@@ -72,4 +72,4 @@ I’m curious what others think. Were teams wrong about the relationship between
 
 — Extra Pass Analytics —
 
-**Sources and definitions:** NBA API game logs, advanced box scores, traditional player box scores, player bios, and play-by-play data covering 30,420 regular-season games from 2001–02 through December 10, 2026.
+**Sources and definitions:** NBA API game logs, advanced box scores, traditional player box scores, player bios, and play-by-play data covering 30,420 regular-season games from 2001-02 through December 10, 2026.
