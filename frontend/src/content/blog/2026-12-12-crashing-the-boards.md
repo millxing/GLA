@@ -1,5 +1,5 @@
 ---
-title: "Crashing: The recovery in offensive rebounding"
+title: "Crashed: The recovery in offensive rebounding"
 date: 2026-12-12
 label: Statistical Analysis
 tags: offensive-rebounding, three-pointers
