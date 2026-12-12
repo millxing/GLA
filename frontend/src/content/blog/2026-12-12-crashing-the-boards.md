@@ -70,6 +70,4 @@ Comparison of top 2 offensive rebounding teams in 2026-27
 
 I’m curious what others think. Were teams wrong about the relationship between crashing and transition defense? Did rule changes or style changes lower the cost of crashing? How will teams adjust to this trend? What can teams try to do more to punish crashers? Is this the new normal, or will offensive rebounding rates continue to rise?
 
-— Extra Pass Analytics —
-
 **Sources and definitions:** NBA API game logs, advanced box scores, traditional player box scores, player bios, and play-by-play data covering 30,420 regular-season games from 2001-02 through December 10, 2026.
