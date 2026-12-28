@@ -55,7 +55,7 @@ const DATA_SCOPE_ALIASES = {
 
 const GLOSSARY_ITEMS = [
   { term: 'Net Rating', definition: 'Offensive Rating minus Defensive Rating. Measures overall point differential per 100 possessions.' },
-  { term: 'Contribution', definition: 'How much each factor contributed to the team\'s net rating relative to league average. Positive = above average performance in that area.' },
+  { term: 'Contribution', definition: 'How much each factor contributed to the team\'s net rating relative to the league average over the same period (the same average as in League Summary). Positive = above average performance in that area.' },
   { term: 'eFG%', definition: 'Effective Field Goal Percentage - Adjusts FG% for the added value of 3-pointers. Formula: (FGM + 0.5 x 3PM) / FGA x 100' },
   { term: 'BH (Ball Handling)', definition: 'Measures ability to take care of the ball. Calculated as 100 - TOV%. Higher is better.' },
   { term: 'OREB%', definition: 'Offensive Rebounding Percentage - Percentage of available offensive rebounds grabbed.' },

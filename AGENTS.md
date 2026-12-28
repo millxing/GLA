@@ -107,6 +107,9 @@ Data flow:
 **Contributions**
 - Files: `NBA_Data/contributions/contributions_XXXX-XX.json` and `contributions_garbage_filtered_XXXX-XX.json`.
 - All contributions use the home team's net-rating view. Road contributions are negated for display.
+- **CA and League Top Contributors do not use the stored contribution values (since 2026-12-28).** They use the stored factor values and coefficients, and measure each factor from the league average over the selected games (same games as LS; `_compute_contribution_baselines` in `services/calculations.py`, tests in `test_contribution_baseline.py`). The stored values are measured from the average of the multi-season training window, which gave wrong signs when the league changed (example: NYK Opp Off Rebounding, last 15 games through 2026-12-25, -0.88 instead of about +1.1). The predicted net rating does not depend on this average.
+- **GA and the LLM interpretations still use the stored values**, so a team's GA values do not average to its CA values. Fix both together (Option B in `reports/CONTRIBUTION_BASELINE_DRIFT_20261209.md`).
+- **Clutch CA is less reliable (open).** The per-game average gives each game equal weight (median about 7 possessions), and a game with no rebound chance or no shot counts as 0%. In about 22% of clutch team-factor values the sign clearly disagrees with LS (32% before the change). Clutch rebounding became slightly worse (about 21% to 27%).
 
 ## Known data problems
 

@@ -33,6 +33,7 @@ Labels: **[verified]** = checked in the data or code. **[assumption]** = not che
 ### A5. Contribution baseline drift (offense/defense split)
 - See `reports/CONTRIBUTION_BASELINE_DRIFT_20261209.md`. The league average used to split each factor into offense and defense comes from the 7-season training window, not from the current season. In 2026-27 this makes, for example, Boston's Ball Handling look worse than its rank.
 - Recommended first step in that report: re-center the CA and League Top Contributors values on the current season's league averages (`services/calculations.py`, no data rebuild). Not started.
+- **Update 2026-12-28:** first step done in code for CA and League Top Contributors (tests: `backend/test_contribution_baseline.py`). Still open: Game Analysis, the LLM interpretations, and clutch CA (see `AGENTS.md`, Contributions).
 
 ### A6. LLM interpretations not regenerated
 - **Closed (2026-12-10) [verified]:** `generate_interpretations()` in `backend/admin/cli.py` reads only `team_game_logs`, `box_score_advanced` and the standard `contributions_XXXX-XX.json`. The rebuild did not change these files. No regeneration is necessary.

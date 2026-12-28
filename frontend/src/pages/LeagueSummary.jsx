@@ -329,7 +329,7 @@ const GLOSSARY_ITEMS = [
   { term: 'Adj NRtg', definition: 'Adjusted Net Rating = NRtg + SOS.' },
   { term: 'Adj ORtg', definition: 'Adjusted Offensive Rating = ORtg - Def SOS.' },
   { term: 'Adj DRtg', definition: 'Adjusted Defensive Rating = DRtg - Off SOS.' },
-  { term: 'Contribution', definition: 'How much a factor contributed to a team\'s net rating relative to league average. Calculated as: (Team Value - League Avg) × Model Coefficient. Positive contributions help the team; negative contributions hurt.' },
+  { term: 'Contribution', definition: 'How much a factor contributed to a team\'s net rating relative to the league average over the selected period. Calculated as: (Team Value - League Avg) × Model Coefficient. Positive contributions help the team; negative contributions hurt.' },
 ]
 
 const GLOSSARY_DEFINITIONS = Object.fromEntries(
