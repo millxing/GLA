@@ -1,4 +1,4 @@
-"""Contributions must be measured from the league average of the games shown."""
+"""Contributions must use the same team values and league averages as League Summary."""
 import sys
 import unittest
 from pathlib import Path
@@ -159,6 +159,72 @@ class ContributionBaselineTest(unittest.TestCase):
         self.assertTrue(items)
         for item in items:
             self.assertEqual(item["contribution"], by_team[item["team"]][item["factor"]])
+
+    def test_top_contributor_values_match_contribution_analysis(self):
+        top = compute_league_top_contributors(self.df, self.contributions, top_n=50)
+        for item in top["top_positive"] + top["top_negative"]:
+            values = self._analyze(item["team"])["factor_values"]
+            self.assertAlmostEqual(item["value"], values[item["factor"]], delta=0.06)
+
+    def test_league_games_counts_each_game_once(self):
+        self.assertEqual(self._analyze("AAA")["league_games"], 5)
+        self.assertEqual(self._analyze("AAA", exclude_playoffs=True)["league_games"], 4)
+        top = compute_league_top_contributors(self.df, self.contributions, exclude_playoffs=True)
+        self.assertEqual(top["league_games"], 4)
+
+
+class ClutchSampleTest(unittest.TestCase):
+    """Clutch games are tiny and can have no chances for a factor."""
+
+    def setUp(self):
+        self.df, self.contributions = _fixture()
+        # AAA's first game: 1 of 1 shooting, and no rebound chance for either team.
+        small = {
+            "fgm": 1, "fga": 1, "fg3m": 0, "fg3a": 0, "ftm": 0, "fta": 0, "oreb": 0, "dreb": 0, "tov": 0,
+            "pts": 2, "actual_poss": 1.0,
+        }
+        self._set_game("0022600001", {**small, **{f"opp_{k}": v for k, v in small.items() if k != "actual_poss"},
+                                      "opp_actual_poss": 1.0})
+
+    def _set_game(self, game_id, values):
+        for column, value in values.items():
+            self.df.loc[self.df["game_id"] == game_id, column] = value
+
+    def _analyze(self, team, **kwargs):
+        return compute_contribution_analysis(
+            self.df[self.df["team"] == team], self.df, self.contributions, **kwargs
+        )
+
+    def test_small_game_has_small_weight(self):
+        # 1 of 1 shooting adds one shot to about 270. A per-game average would add 100% x 1/4.
+        rows = self.df[self.df["team"] == "AAA"]
+        expected = (rows["fgm"].sum() + 0.5 * rows["fg3m"].sum()) / rows["fga"].sum() * 100
+        self.assertAlmostEqual(self._analyze("AAA")["factor_values"]["shooting"], expected, places=2)
+
+    def test_game_without_chances_is_not_zero_percent(self):
+        rows = self.df[(self.df["team"] == "AAA") & (self.df["game_id"] != "0022600001")]
+        expected = rows["oreb"].sum() / (rows["oreb"].sum() + rows["opp_dreb"].sum()) * 100
+        result = self._analyze("AAA")
+        self.assertAlmostEqual(result["factor_values"]["orebounding"], expected, places=2)
+        for item in result["top_contributors"]:
+            if item["factor"] in ("orebounding", "opp_orebounding"):
+                self.assertIsNone(item["trend_data"][0]["value"])
+                self.assertIsNone(item["trend_data"][0]["ma_5"])
+                self.assertIsNotNone(item["trend_data"][1]["value"])
+
+    def test_game_without_contribution_record_is_counted(self):
+        # Stored contributions skip clutch games in which only one team had a possession.
+        before = self._analyze("AAA")
+        self.contributions["games"] = self.contributions["games"][1:]
+        after = self._analyze("AAA")
+        self.assertEqual(after["games_analyzed"], before["games_analyzed"])
+        self.assertEqual(after["contributions"], before["contributions"])
+
+    def test_period_without_chances_has_no_contribution(self):
+        result = self._analyze("AAA", start_date="2026-10-20", end_date="2026-10-22")
+        self.assertEqual(result["contributions"]["orebounding"], 0.0)
+        self.assertNotIn("orebounding", result["factor_values"])
+        self.assertNotIn("orebounding", [item["factor"] for item in result["top_contributors"]])
 
 
 if __name__ == "__main__":

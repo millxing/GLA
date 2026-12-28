@@ -57,6 +57,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.ca-page .ca-sample-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .ca-page .ca-summary-range {
   display: grid;
   gap: 4px;

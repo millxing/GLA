@@ -854,23 +854,28 @@ def _normalize_contrib_game_id(game_id: Any) -> str:
 
 
 def _compute_factor_trend_from_snapshots(factor_snapshots: list, factor_key: str) -> list:
-    """Build mini-chart trend series from per-game JSON factor values."""
+    """Build mini-chart trend series from per-game factor values.
+
+    A game with no chances for this factor (for example, no rebound chance in
+    clutch time) has the value None. The 5-game average skips it.
+    """
     ordered = sorted(factor_snapshots, key=lambda s: s["game_date"])
     running_values = []
     trend_data = []
 
     for snap in ordered:
-        value = float(snap["factor_values"].get(factor_key, 0) or 0)
-        running_values.append(value)
-        ma_5 = sum(running_values[-5:]) / min(5, len(running_values))
+        value = snap["factor_values"].get(factor_key)
+        if value is not None:
+            running_values.append(value)
+        recent = running_values[-5:]
 
         trend_data.append({
             "game_id": snap["game_id"],
             "game_date": snap["game_date"].strftime("%Y-%m-%d") if pd.notna(snap["game_date"]) else "",
             "opponent": snap["opponent"],
             "home_away": snap["home_away"],
-            "value": round(value, 1),
-            "ma_5": round(ma_5, 1),
+            "value": round(value, 1) if value is not None else None,
+            "ma_5": round(sum(recent) / len(recent), 1) if recent else None,
             "wl": snap["wl"],
         })
 
@@ -881,6 +886,47 @@ CONTRIBUTION_BASE_FACTORS = ["shooting", "ball_handling", "orebounding", "free_t
 CONTRIBUTION_ALL_FACTORS = CONTRIBUTION_BASE_FACTORS + [f"opp_{f}" for f in CONTRIBUTION_BASE_FACTORS]
 
 
+_FACTOR_TOTAL_COLUMNS = ["fgm", "fga", "fg3m", "ftm", "oreb", "dreb", "tov"]
+
+
+def _factor_totals(df: pd.DataFrame) -> pd.DataFrame:
+    """Return the columns needed for the 8 factors, with possessions, as numbers."""
+    columns = _FACTOR_TOTAL_COLUMNS + [f"opp_{col}" for col in _FACTOR_TOTAL_COLUMNS]
+    totals = df[columns].apply(pd.to_numeric, errors="coerce")
+    # Estimate possessions only when they are missing. In clutch time, 0 is a real value.
+    for column, actual_column, estimate in (
+        ("poss", "actual_poss", _estimated_team_possessions),
+        ("opp_poss", "opp_actual_poss", _estimated_opp_possessions),
+    ):
+        if actual_column in df.columns:
+            totals[column] = pd.to_numeric(df[actual_column], errors="coerce").fillna(estimate(df))
+        else:
+            totals[column] = estimate(df)
+    return totals.fillna(0.0)
+
+
+def _factor_values_from_totals(totals: Any) -> Dict[str, float]:
+    """Compute the 8 factors (0-100 scale) from summed totals, as League Summary does.
+
+    A factor with no chances (for example, no shots or no rebounds) is left out,
+    because 0 out of 0 is not 0%.
+    """
+    values: Dict[str, float] = {}
+    for prefix, other in (("", "opp_"), ("opp_", "")):
+        fga = totals[f"{prefix}fga"]
+        poss = totals[f"{prefix}poss"]
+        rebound_chances = totals[f"{prefix}oreb"] + totals[f"{other}dreb"]
+        if fga > 0:
+            made = totals[f"{prefix}fgm"] + 0.5 * totals[f"{prefix}fg3m"]
+            values[f"{prefix}shooting"] = float(made / fga * 100)
+            values[f"{prefix}free_throws"] = float(totals[f"{prefix}ftm"] / fga * 100)
+        if poss > 0:
+            values[f"{prefix}ball_handling"] = float(100 - totals[f"{prefix}tov"] / poss * 100)
+        if rebound_chances > 0:
+            values[f"{prefix}orebounding"] = float(totals[f"{prefix}oreb"] / rebound_chances * 100)
+    return values
+
+
 def _compute_contribution_baselines(league_window_df: pd.DataFrame) -> Dict[str, float]:
     """League average of each factor (0-100 scale) over the games being analyzed.
 
@@ -889,54 +935,68 @@ def _compute_contribution_baselines(league_window_df: pd.DataFrame) -> Dict[str,
     With "last N games" the two sides can differ slightly (the games are not the
     same for both teams), so use the midpoint.
     """
-    avgs = _compute_league_period_averages(league_window_df)
+    avgs = _factor_values_from_totals(_factor_totals(league_window_df).sum())
     baselines: Dict[str, float] = {}
     for factor in CONTRIBUTION_BASE_FACTORS:
-        midpoint = (avgs.get(factor, 0.0) + avgs.get(f"opp_{factor}", 0.0)) / 2
-        baselines[factor] = midpoint
-        baselines[f"opp_{factor}"] = midpoint
+        opp_factor = f"opp_{factor}"
+        if factor in avgs and opp_factor in avgs:
+            baselines[factor] = baselines[opp_factor] = (avgs[factor] + avgs[opp_factor]) / 2
     return baselines
 
 
-def _compute_game_factor_contributions(
-    game_entry: Dict[str, Any],
-    home_away: str,
-    baselines: Dict[str, float],
-) -> Optional[Dict[str, Dict[str, float]]]:
-    """Get one game's 8 factor values and contributions from the team's perspective.
+def _average_model_coefficients(
+    league_window_df: pd.DataFrame,
+    contributions_data: Dict[str, Any],
+) -> Optional[Dict[str, float]]:
+    """Average the stored model coefficients over the games being analyzed.
 
-    The coefficients come from the game's stored multi-season model. The stored
-    contributions are not used, because they are measured from the average of the
-    multi-season training window, not from the league average of the games shown.
+    Each game has the coefficients of the multi-season model trained up to its
+    date. Some games have no record (for example, a clutch game in which only one
+    team had a possession), so use one set of coefficients for the whole period.
     """
-    factors = game_entry.get("factors", {})
-    home_factors = factors.get("home", []) if isinstance(factors, dict) else []
-    road_factors = factors.get("road", []) if isinstance(factors, dict) else []
-    if len(home_factors) < 4 or len(road_factors) < 4:
+    window_ids = set(league_window_df["game_id"].map(_normalize_contrib_game_id))
+    contrib_games = contributions_data.get("games", []) if isinstance(contributions_data, dict) else []
+
+    game_coefficients = []
+    for game in contrib_games:
+        if not isinstance(game, dict) or _normalize_contrib_game_id(game.get("game_id")) not in window_ids:
+            continue
+        model_info = game.get("model")
+        coefficients = model_info.get("coefficients") if isinstance(model_info, dict) else None
+        if not isinstance(coefficients, dict):
+            continue
+        if all(coefficients.get(factor) is not None for factor in CONTRIBUTION_BASE_FACTORS):
+            game_coefficients.append(coefficients)
+
+    if not game_coefficients:
         return None
+    return {
+        factor: sum(float(coefs[factor]) for coefs in game_coefficients) / len(game_coefficients)
+        for factor in CONTRIBUTION_BASE_FACTORS
+    }
 
-    team_factors = home_factors if home_away == "home" else road_factors
-    opp_factors = road_factors if home_away == "home" else home_factors
 
-    model_info = game_entry.get("model", {})
-    model_coefficients = model_info.get("coefficients", {}) if isinstance(model_info, dict) else {}
+def _compute_factor_contributions(
+    values: Dict[str, float],
+    coefficients: Dict[str, float],
+    baselines: Dict[str, float],
+) -> Dict[str, float]:
+    """Contribution = coefficient x (team value - league average); opponent factors are negated.
 
-    values: Dict[str, float] = {}
-    coefficients: Dict[str, float] = {}
+    The stored per-game contributions are not used. They are measured from the
+    average of the multi-season training window, and averaging them gives a game
+    with 3 clutch possessions the same weight as a game with 20.
+    """
     contributions: Dict[str, float] = {}
-
-    for i, factor in enumerate(CONTRIBUTION_BASE_FACTORS):
-        opp_factor = f"opp_{factor}"
-        coef = float(model_coefficients.get(factor, 0) or 0)
-        values[factor] = float(team_factors[i].get("value", 0) or 0)
-        values[opp_factor] = float(opp_factors[i].get("value", 0) or 0)
-        coefficients[factor] = coef
-        coefficients[opp_factor] = coef
+    for factor in CONTRIBUTION_ALL_FACTORS:
+        if factor not in values or factor not in baselines:
+            contributions[factor] = 0.0
+            continue
+        sign = -1 if factor.startswith("opp_") else 1
         # Coefficients are per 1.0 (0-1 scale); values and baselines are percentages.
-        contributions[factor] = coef / 100 * (values[factor] - baselines[factor])
-        contributions[opp_factor] = -coef / 100 * (values[opp_factor] - baselines[opp_factor])
-
-    return {"values": values, "coefficients": coefficients, "contributions": contributions}
+        coef = coefficients[factor.removeprefix("opp_")] / 100
+        contributions[factor] = sign * coef * (values[factor] - baselines[factor])
+    return contributions
 
 
 def compute_contribution_analysis(
@@ -948,21 +1008,22 @@ def compute_contribution_analysis(
     exclude_playoffs: bool = False,
     last_n_games: Optional[int] = None,
 ) -> Dict[str, Any]:
-    """Compute contribution analysis from per-game contribution JSON values.
+    """Compute contribution analysis for one team over a period.
 
-    Each game's factor values are compared with the league average over the same
-    period that League Summary uses (same dates, or each team's last N games),
-    then the 8 factor contributions are averaged over the team's games.
+    The team's 8 factor values come from its totals over the period, and are
+    compared with the league average over the same period (same dates, or each
+    team's last N games). Both are the same as in League Summary. Only the model
+    coefficients come from the contribution JSON.
     """
-    baselines = _compute_contribution_baselines(
-        _apply_league_filters(
-            df=league_df,
-            start_date=start_date,
-            end_date=end_date,
-            exclude_playoffs=exclude_playoffs,
-            last_n_games=last_n_games,
-        )
+    league_window_df = _apply_league_filters(
+        df=league_df,
+        start_date=start_date,
+        end_date=end_date,
+        exclude_playoffs=exclude_playoffs,
+        last_n_games=last_n_games,
     )
+    baselines = _compute_contribution_baselines(league_window_df)
+    coefficients = _average_model_coefficients(league_window_df, contributions_data)
 
     filtered_team = team_df.copy()
 
@@ -985,72 +1046,52 @@ def compute_contribution_analysis(
     if filtered_team.empty:
         raise ValueError("No games found for the specified team and date range")
 
-    contrib_games = contributions_data.get("games", []) if isinstance(contributions_data, dict) else []
-    contrib_by_game_id = {
-        _normalize_contrib_game_id(g.get("game_id")): g
-        for g in contrib_games
-        if isinstance(g, dict)
-    }
+    if coefficients is None:
+        raise ValueError("No contribution records found for the specified date range")
 
     factor_snapshots = []
-    usable_game_ids = set()
+    filtered_team = filtered_team.reset_index(drop=True)
+    game_totals = _factor_totals(filtered_team)
 
-    for _, row in filtered_team.iterrows():
-        gid = _normalize_contrib_game_id(row.get("game_id"))
-        game_entry = contrib_by_game_id.get(gid)
-        if not game_entry:
-            continue
-
-        home_away = str(row.get("home_away", "home") or "home")
-        game = _compute_game_factor_contributions(game_entry, home_away, baselines)
-        if game is None:
-            continue
-
+    for index, row in filtered_team.iterrows():
         wl_value = row.get("wl")
         if pd.isna(wl_value) or wl_value not in ["W", "L"]:
             wl_value = "W" if float(row.get("pts", 0) or 0) > float(row.get("opp_pts", 0) or 0) else "L"
 
         factor_snapshots.append({
-            "game_id": gid,
+            "game_id": _normalize_contrib_game_id(row.get("game_id")),
             "game_date": pd.to_datetime(row.get("game_date"), errors="coerce"),
             "opponent": str(row.get("opponent", "")),
-            "home_away": home_away,
+            "home_away": str(row.get("home_away", "home") or "home"),
             "wl": str(wl_value),
-            "contributions": game["contributions"],
-            "factor_values": game["values"],
+            "factor_values": _factor_values_from_totals(game_totals.loc[index]),
         })
-        usable_game_ids.add(gid)
 
-    if not factor_snapshots:
-        raise ValueError("No contribution records found for the specified team and date range")
-
-    games_mask = filtered_team["game_id"].map(_normalize_contrib_game_id).isin(usable_game_ids)
-    filtered_team_with_contrib = filtered_team[games_mask].copy()
-    filtered_team_with_contrib = filtered_team_with_contrib.sort_values("game_date")
-
-    games_analyzed = len(filtered_team_with_contrib)
-    wins = int((filtered_team_with_contrib["pts"] > filtered_team_with_contrib["opp_pts"]).sum())
+    games_analyzed = len(filtered_team)
+    wins = int((filtered_team["pts"] > filtered_team["opp_pts"]).sum())
     losses = games_analyzed - wins
     win_pct = round(wins / games_analyzed, 3) if games_analyzed > 0 else 0.0
 
-    team_stats = _compute_team_period_stats(filtered_team_with_contrib)
+    team_stats = _compute_team_period_stats(filtered_team)
     actual_net_rating = team_stats.get("net_rating", 0.0)
 
-    contributions: Dict[str, float] = {}
-    factor_values: Dict[str, float] = {}
-    league_avgs_out: Dict[str, float] = {}
-
-    for factor in CONTRIBUTION_ALL_FACTORS:
-        contribution_vals = [snap["contributions"].get(factor, 0) for snap in factor_snapshots]
-        value_vals = [snap["factor_values"].get(factor, 0) for snap in factor_snapshots]
-
-        contributions[factor] = round(sum(contribution_vals) / len(contribution_vals), 2)
-        factor_values[factor] = round(sum(value_vals) / len(value_vals), 2)
-        league_avgs_out[factor] = round(baselines[factor], 2)
+    team_values = _factor_values_from_totals(game_totals.sum())
+    contributions = {
+        factor: round(value, 2)
+        for factor, value in _compute_factor_contributions(
+            team_values, coefficients, baselines
+        ).items()
+    }
+    factor_values = {factor: round(value, 2) for factor, value in team_values.items()}
+    league_avgs_out = {factor: round(value, 2) for factor, value in baselines.items()}
 
     predicted_net_rating = round(sum(contributions.values()), 1)
 
-    sorted_factors = sorted(contributions.items(), key=lambda x: abs(x[1]), reverse=True)
+    sorted_factors = sorted(
+        ((factor, value) for factor, value in contributions.items() if factor in factor_values),
+        key=lambda x: abs(x[1]),
+        reverse=True,
+    )
     top_4 = sorted_factors[:4]
 
     top_contributors = []
@@ -1065,11 +1106,12 @@ def compute_contribution_analysis(
             "trend_data": trend_data,
         })
 
-    first_date = filtered_team_with_contrib["game_date"].min()
-    last_date = filtered_team_with_contrib["game_date"].max()
+    first_date = filtered_team["game_date"].min()
+    last_date = filtered_team["game_date"].max()
 
     return {
         "games_analyzed": games_analyzed,
+        "league_games": int(league_window_df["game_id"].nunique()),
         "wins": wins,
         "losses": losses,
         "win_pct": win_pct,
@@ -1198,100 +1240,6 @@ def _compute_team_period_stats(team_df: pd.DataFrame) -> Dict[str, float]:
     return {k: round(v, 1) for k, v in stats.items()}
 
 
-def _compute_league_period_averages(league_df: pd.DataFrame) -> Dict[str, float]:
-    """Compute league-wide averages for the period (all 8 factors)."""
-    if league_df.empty:
-        return {}
-
-    # Use the same aggregation as compute_league_aggregates
-    totals = {
-        "fgm": league_df["fgm"].sum(),
-        "fga": league_df["fga"].sum(),
-        "fg3m": league_df["fg3m"].sum(),
-        "ftm": league_df["ftm"].sum(),
-        "fta": league_df["fta"].sum(),
-        "oreb": league_df["oreb"].sum(),
-        "dreb": league_df["dreb"].sum(),
-        "tov": league_df["tov"].sum(),
-        "opp_fgm": league_df["opp_fgm"].sum(),
-        "opp_fga": league_df["opp_fga"].sum(),
-        "opp_fg3m": league_df["opp_fg3m"].sum(),
-        "opp_ftm": league_df["opp_ftm"].sum(),
-        "opp_fta": league_df["opp_fta"].sum(),
-        "opp_oreb": league_df["opp_oreb"].sum(),
-        "opp_dreb": league_df["opp_dreb"].sum(),
-        "opp_tov": league_df["opp_tov"].sum(),
-    }
-
-    avgs = {}
-
-    # Team factors
-    if totals["fga"] > 0:
-        avgs["shooting"] = (totals["fgm"] + 0.5 * totals["fg3m"]) / totals["fga"] * 100
-    else:
-        avgs["shooting"] = 0
-
-    poss = (
-        pd.to_numeric(league_df["actual_poss"], errors="coerce").where(
-            pd.to_numeric(league_df["actual_poss"], errors="coerce") > 0
-        ).sum()
-        if "actual_poss" in league_df.columns else 0
-    )
-    opp_poss = (
-        pd.to_numeric(league_df["opp_actual_poss"], errors="coerce").where(
-            pd.to_numeric(league_df["opp_actual_poss"], errors="coerce") > 0
-        ).sum()
-        if "opp_actual_poss" in league_df.columns else 0
-    )
-    if poss <= 0:
-        poss = totals["fga"] + 0.32 * totals["fta"] - totals["oreb"] + totals["tov"]
-    if opp_poss <= 0:
-        opp_poss = totals["opp_fga"] + 0.32 * totals["opp_fta"] - totals["opp_oreb"] + totals["opp_tov"]
-
-    if poss > 0:
-        tov_pct = totals["tov"] / poss * 100
-        avgs["ball_handling"] = 100 - tov_pct
-    else:
-        avgs["ball_handling"] = 100
-
-    oreb_denom = totals["oreb"] + totals["opp_dreb"]
-    if oreb_denom > 0:
-        avgs["orebounding"] = totals["oreb"] / oreb_denom * 100
-    else:
-        avgs["orebounding"] = 0
-
-    if totals["fga"] > 0:
-        avgs["free_throws"] = totals["ftm"] / totals["fga"] * 100
-    else:
-        avgs["free_throws"] = 0
-
-    # Opponent factors (for eight-factor model)
-    if totals["opp_fga"] > 0:
-        avgs["opp_shooting"] = (totals["opp_fgm"] + 0.5 * totals["opp_fg3m"]) / totals["opp_fga"] * 100
-    else:
-        avgs["opp_shooting"] = 0
-
-    if opp_poss > 0:
-        opp_tov_pct = totals["opp_tov"] / opp_poss * 100
-        avgs["opp_ball_handling"] = 100 - opp_tov_pct
-    else:
-        avgs["opp_ball_handling"] = 100
-
-    # Opponent OREB% (their offensive rebounds / their offensive rebound opportunities)
-    opp_oreb_denom = totals["opp_oreb"] + totals["dreb"]
-    if opp_oreb_denom > 0:
-        avgs["opp_orebounding"] = totals["opp_oreb"] / opp_oreb_denom * 100
-    else:
-        avgs["opp_orebounding"] = 0
-
-    if totals["opp_fga"] > 0:
-        avgs["opp_free_throws"] = totals["opp_ftm"] / totals["opp_fga"] * 100
-    else:
-        avgs["opp_free_throws"] = 0
-
-    return {k: round(v, 2) for k, v in avgs.items()}
-
-
 def _compute_factor_trend(team_df: pd.DataFrame, stat: str) -> list:
     """Compute trend data for a specific factor/stat."""
     sorted_df = team_df.sort_values("game_date").copy()
@@ -1330,11 +1278,7 @@ def compute_league_top_contributors(
     last_n_games: Optional[int] = None,
     top_n: int = 10,
 ) -> Dict[str, Any]:
-    """Compute league-wide top contributors from per-game contribution JSON.
-
-    Contributions are measured from the league average over the selected games,
-    the same as compute_contribution_analysis().
-    """
+    """Compute league-wide top contributors, with the same method as compute_contribution_analysis()."""
     filtered_df = _apply_league_filters(
         df=league_df,
         start_date=start_date,
@@ -1353,40 +1297,10 @@ def compute_league_top_contributors(
             "end_date": end_date or "",
         }
 
-    contrib_games = contributions_data.get("games", []) if isinstance(contributions_data, dict) else []
-    contrib_by_game_id = {
-        _normalize_contrib_game_id(g.get("game_id")): g
-        for g in contrib_games
-        if isinstance(g, dict)
-    }
-
     baselines = _compute_contribution_baselines(filtered_df)
+    coefficients = _average_model_coefficients(filtered_df, contributions_data)
 
-    snapshots = []
-    usable_game_ids = set()
-
-    for _, row in filtered_df.iterrows():
-        gid = _normalize_contrib_game_id(row.get("game_id"))
-        game_entry = contrib_by_game_id.get(gid)
-        if not game_entry:
-            continue
-
-        home_away = str(row.get("home_away", "home") or "home")
-        game = _compute_game_factor_contributions(game_entry, home_away, baselines)
-        if game is None:
-            continue
-
-        snapshots.append({
-            "team": str(row.get("team", "")),
-            "game_id": gid,
-            "game_date": pd.to_datetime(row.get("game_date"), errors="coerce"),
-            "contributions": game["contributions"],
-            "factor_values": game["values"],
-            "coefficients": game["coefficients"],
-        })
-        usable_game_ids.add(gid)
-
-    if not snapshots:
+    if coefficients is None:
         return {
             "top_positive": [],
             "top_negative": [],
@@ -1396,31 +1310,19 @@ def compute_league_top_contributors(
             "end_date": "",
         }
 
-    filtered_with_contrib = filtered_df[
-        filtered_df["game_id"].map(_normalize_contrib_game_id).isin(usable_game_ids)
-    ].copy()
-
-    teams = sorted({snap["team"] for snap in snapshots if snap["team"]})
     all_contributions = []
 
-    for team in teams:
-        team_snaps = [snap for snap in snapshots if snap["team"] == team]
-        if not team_snaps:
-            continue
+    for team, team_games in filtered_df.groupby("team"):
+        team_values = _factor_values_from_totals(_factor_totals(team_games).sum())
+        team_contributions = _compute_factor_contributions(team_values, coefficients, baselines)
 
-        for factor in CONTRIBUTION_ALL_FACTORS:
-            contribution_vals = [snap["contributions"].get(factor, 0) for snap in team_snaps]
-            value_vals = [snap["factor_values"].get(factor, 0) for snap in team_snaps]
-
-            avg_contribution = sum(contribution_vals) / len(contribution_vals)
-            avg_value = sum(value_vals) / len(value_vals)
-
+        for factor, value in team_values.items():
             all_contributions.append({
-                "team": team,
+                "team": str(team),
                 "factor": factor,
                 "factor_label": CONTRIBUTION_FACTOR_LABELS.get(factor, factor),
-                "value": round(avg_value, 1),
-                "contribution": round(avg_contribution, 2),
+                "value": round(value, 1),
+                "contribution": round(team_contributions[factor], 2),
             })
 
     # Sort by contribution
@@ -1435,17 +1337,17 @@ def compute_league_top_contributors(
         key=lambda x: x["contribution"]
     )[:top_n]
 
-    league_avgs_out: Dict[str, float] = {}
-    coefficients_out: Dict[str, float] = {}
-    for factor in CONTRIBUTION_ALL_FACTORS:
-        coef_vals = [snap["coefficients"].get(factor, 0) for snap in snapshots]
-        league_avgs_out[factor] = round(baselines[factor], 2)
-        coefficients_out[factor] = round(sum(coef_vals) / len(coef_vals), 4)
+    league_avgs_out = {factor: round(value, 2) for factor, value in baselines.items()}
+    coefficients_out = {
+        factor: round(coefficients[factor.removeprefix("opp_")], 4)
+        for factor in CONTRIBUTION_ALL_FACTORS
+    }
 
-    first_date = filtered_with_contrib["game_date"].min()
-    last_date = filtered_with_contrib["game_date"].max()
+    first_date = filtered_df["game_date"].min()
+    last_date = filtered_df["game_date"].max()
 
     return {
+        "league_games": int(filtered_df["game_id"].nunique()),
         "top_positive": sorted_positive,
         "top_negative": sorted_negative,
         "league_averages": league_avgs_out,

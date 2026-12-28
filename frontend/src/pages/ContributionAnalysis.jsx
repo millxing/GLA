@@ -17,6 +17,7 @@ import {
 } from 'recharts'
 import { getSeasons, getTeams, getLeagueSummary, getContributionAnalysis } from '../api'
 import { getTeamName } from '../constants/teams'
+import SmallSampleNote from '../components/SmallSampleNote'
 import useMediaQuery from '../hooks/useMediaQuery'
 import { niceTicks, formatShortDate, TOOLTIP_WRAPPER_STYLE } from '../utils/chart'
 import './ContributionAnalysis.css'
@@ -853,6 +854,8 @@ function ContributionAnalysis() {
             </div>
           </div>
 
+          <SmallSampleNote leagueGames={data.league_games} className="ca-sample-note" />
+
           <div className="ca-decomp card">
             <div className="ca-chart-header">
               <h2 className="card-title">Net Rating Decomposition</h2>
@@ -1131,6 +1134,7 @@ function MiniContributorChart({ contributor, index, team }) {
       return (
         <div className="ca-tooltip ca-tooltip--mini">
           <div>{point.tooltipLabel}</div>
+          {point.value == null && <div className="ca-tooltip-sub">No chances in this game</div>}
           {point.value != null && (
             <div className="ca-tooltip-sub">
               {Number(point.value).toFixed(1)} vs Lg Avg {leagueAvg.toFixed(1)}{' '}

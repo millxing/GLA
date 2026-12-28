@@ -4,6 +4,7 @@ import { usePersistedState } from '../hooks/usePersistedState'
 import { ScatterChart, Scatter, XAxis, YAxis, ReferenceLine, ResponsiveContainer, Tooltip } from 'recharts'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import SegmentedControl from '../components/SegmentedControl'
+import SmallSampleNote from '../components/SmallSampleNote'
 import useMediaQuery from '../hooks/useMediaQuery'
 import './LeagueSummary.css'
 
@@ -2234,6 +2235,10 @@ function LeagueSummary() {
                     {renderContributorsTable(topContributors.top_negative, 'negative')}
                   </div>
                 </div>
+              )}
+
+              {topContributors && (
+                <SmallSampleNote leagueGames={topContributors.league_games} className="ls-contrib-note" />
               )}
 
               {!topContributors && contributorsLoading && (

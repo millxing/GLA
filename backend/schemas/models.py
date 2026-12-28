@@ -401,8 +401,8 @@ class ContributionTrendPoint(BaseModel):
     game_date: str
     opponent: str
     home_away: str
-    value: float
-    ma_5: float
+    value: Optional[float] = None  # None: no chances in this game (for example, in clutch time)
+    ma_5: Optional[float] = None
     wl: str
 
 
@@ -424,6 +424,7 @@ class ContributionAnalysisResponse(BaseModel):
     start_date: str
     end_date: str
     games_analyzed: int
+    league_games: int = 0  # Games in the league average
     wins: int
     losses: int
     win_pct: float
@@ -451,6 +452,7 @@ class LeagueTopContributorsResponse(BaseModel):
     start_date: str
     end_date: str
     model_id: str
+    league_games: int = 0  # Games in the league average
     top_positive: List[LeagueContributorItem]
     top_negative: List[LeagueContributorItem]
     league_averages: Dict[str, float]
