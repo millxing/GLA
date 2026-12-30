@@ -1958,7 +1958,7 @@ function FourFactor() {
                               <strong>Four Factors Mode:</strong> Uses differentials (Home − Road) for each factor.
                             </p>
                             <p>
-                              <strong>Eight Factors Mode:</strong> Analyzes home and road team factors separately, centering each around league averages for more nuanced analysis.
+                              <strong>Eight Factors Mode:</strong> Analyzes home and road team factors separately, measuring each from the league average. Starting in 2026-27, that average is a blend of last season and this season's games before this one, so it is steady early in the season and still keeps up with changes in the league. Earlier seasons use the average of up to seven previous seasons plus that season's earlier games.
                             </p>
                             <p className="ga-model-formula">
                               Formula: <code>Predicted Rating Diff = Intercept + Σ(Coefficient × Factor Differential)</code>

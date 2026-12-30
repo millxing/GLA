@@ -5,6 +5,8 @@ Generate per-season contribution JSON files for LLM game analysis.
 For each season, produces an out-of-sample eight-factor decomposition of every game.
 The model is trained on up to 7 prior seasons (as many as available) + current-season
 games before each game date, ensuring contributions are out-of-sample.
+Factors are measured from a league average that blends last season with this season
+so far (see compute_baseline_averages), not from the multi-season training average.
 
 Output: NBA_Data/contributions/contributions_{season}.json
 
@@ -94,6 +96,12 @@ FACTOR_PERCENTILE_COLS = [
 ]
 
 PRIOR_SEASONS_FOR_TRAINING = 7
+
+# The league average that each factor is measured from is a blend of last season's
+# average and this season's average so far. Last season counts as much as this many
+# team-games (300 team-games = 150 games, about the first 10 days of a season).
+# The coefficients still come from the full multi-season training window.
+BASELINE_PRIOR_TEAM_GAMES = 300
 VALID_DATA_SCOPES = {"all", "garbage_filtered", "clutch"}
 
 
@@ -531,6 +539,41 @@ def compute_league_averages(training_df: pd.DataFrame) -> Dict[str, float]:
     return avgs
 
 
+def compute_baseline_averages(training_df: pd.DataFrame, season: str) -> Dict[str, float]:
+    """League averages to measure one game date's factors from.
+
+    `training_df` holds only games before the game date, so the result uses only
+    what was known at that time. Blend of the previous season's average and this
+    season's average so far:
+
+        (n * this_season + BASELINE_PRIOR_TEAM_GAMES * last_season)
+            / (n + BASELINE_PRIOR_TEAM_GAMES)
+
+    where n is the number of this season's team-games. The multi-season training
+    average is not used, because it lags when the league changes (OREB% rose from
+    about 24 to 27). This season alone is not used, because it is too noisy in the
+    first weeks. The first season has no previous season, so it uses its own average.
+    """
+    prior_seasons = get_prior_seasons(season, max_prior=1)
+    current_rows = training_df[training_df["_season_tag"] == season]
+    last_rows = training_df[training_df["_season_tag"].isin(prior_seasons)]
+    if last_rows.empty:
+        return compute_league_averages(training_df)
+
+    last_avgs = compute_league_averages(last_rows)
+    if current_rows.empty:
+        return last_avgs
+
+    current_avgs = compute_league_averages(current_rows)
+    weight = len(current_rows) / (len(current_rows) + BASELINE_PRIOR_TEAM_GAMES)
+    return {
+        key: weight * current_avgs[key] + (1 - weight) * last_avgs[key]
+        if key in current_avgs and key in last_avgs
+        else current_avgs.get(key, last_avgs.get(key))
+        for key in {**last_avgs, **current_avgs}
+    }
+
+
 def compute_factor_percentiles(training_df: pd.DataFrame) -> Dict[str, float]:
     """Compute requested factor percentiles from training data.
 
@@ -960,7 +1003,7 @@ def process_season(
             "training_start_date": training_start_date,
             "training_end_date": training_end_date,
         }
-        league_avgs = compute_league_averages(training_clean)
+        league_avgs = compute_baseline_averages(training_clean, season)
         factor_percentiles = compute_factor_percentiles(training_clean)
 
         # Get games on this date
