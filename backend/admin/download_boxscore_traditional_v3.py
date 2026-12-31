@@ -739,6 +739,51 @@ def download_season(
     return 0
 
 
+def refresh_games(repo_dir: Path, season: str, game_ids: list[str]) -> list[str]:
+    """Fetch these stored games again and replace their rows. Returns the IDs that failed.
+
+    Used when the NBA corrected a game after the first download.
+    """
+    if not _players_path(repo_dir, season).exists():
+        return []
+    game_meta = _load_game_metadata(repo_dir, season, include_today=True)
+    fetched: list[tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]] = []
+    done: set[str] = set()
+    failed: list[str] = []
+    for game_id in game_ids:
+        try:
+            players, teams, starter_bench = _fetch_boxscoretraditional_v3(
+                game_id, API_TIMEOUT_SECONDS, REQUEST_RETRIES, REQUEST_PAUSE_SECONDS
+            )
+            fetched.append((
+                _normalize_player_rows(players, game_meta),
+                _normalize_team_rows(teams, game_meta),
+                _normalize_starter_bench_rows(starter_bench, game_meta),
+            ))
+            done.add(game_id)
+        except Exception as exc:
+            failed.append(game_id)
+            print(f"[traditional_v3] {game_id} refresh FAILED: {exc}")
+    if not fetched:
+        return failed
+
+    outputs = (
+        (_players_path(repo_dir, season), PLAYER_DEDUPE_KEYS, "person_id"),
+        (_teams_path(repo_dir, season), TEAM_DEDUPE_KEYS, None),
+        (_starter_bench_path(repo_dir, season), STARTER_BENCH_DEDUPE_KEYS, "starters_bench"),
+    )
+    for index, (path, dedupe_keys, last_sort) in enumerate(outputs):
+        existing = _load_existing_output(path)
+        if not existing.empty:
+            existing = existing[~existing["game_id"].map(_normalize_game_id).isin(done)]
+        sort_columns = ["game_date", "game_id", "home_or_road", "team_id"] + ([last_sort] if last_sort else [])
+        _write_combined_output(
+            path, existing, pd.concat([f[index] for f in fetched], ignore_index=True, sort=False), dedupe_keys, sort_columns
+        )
+    print(f"[traditional_v3] refreshed: {', '.join(sorted(done))}")
+    return failed
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Download season-level BoxScoreTraditionalV3 data into NBA_Data CSVs."

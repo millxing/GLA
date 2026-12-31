@@ -71,6 +71,9 @@ SUPPORTED_STATS = [
 ASSIST_RE = re.compile(r"\(([^()]*)\s+\d+\s+AST\)", re.IGNORECASE)
 OFF_DEF_REB_RE = re.compile(r"\(Off:(\d+)\s+Def:(\d+)\)", re.IGNORECASE)
 SUB_RE = re.compile(r"^SUB:\s*(.*?)\s+FOR\s+(.*?)\s*$", re.IGNORECASE)
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+# Plays per team and period that may be logged on the wrong side of a substitution.
+MAX_MISPLACED_LINEUP_EVENTS = 2
 CLOCK_RE = re.compile(r"^PT(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$")
 HOME_WIN_PROB_BY_EVENT_JSON_COLUMN = "home_win_prob_by_event_json"
 VALID_BOX_SCORE_SEGMENTS = {
@@ -608,7 +611,127 @@ def _build_name_registry(
             for alias in _name_aliases(candidate):
                 tokens_by_name[team_id][alias].add(token)
 
+    _add_description_aliases(pbp_df, team_ids, tokens_by_name)
     return display_by_token, tokens_by_name
+
+
+def _add_description_aliases(
+    pbp_df: pd.DataFrame,
+    team_ids: list[int],
+    tokens_by_name: dict[int, dict[str, set[str]]],
+) -> None:
+    """Link the names used in substitution text to player IDs.
+
+    The text can differ from playerName: "K. Williams" and "Jay. Williams" when
+    teammates share a last name, or "Hansen" for Hansen Yang. A substitution row
+    carries the ID of the player going out, so "FOR <name>" gives that player's
+    text name. Players who never go out are found from their own events, which
+    start with the same text name ("K. Williams REBOUND ...").
+    """
+    names_in: dict[int, set[str]] = {team_id: set() for team_id in team_ids}
+    own_events: list[tuple[int, str, str]] = []
+    for _, row in pbp_df.iterrows():
+        team_id = _to_int(row.get("teamId"))
+        if team_id not in team_ids:
+            continue
+        player_id = _to_int(row.get("personId"))
+        description = _safe_str(row.get("description")).strip()
+        if _normalize_text(row.get("actionType")) == "substitution":
+            match = SUB_RE.match(description)
+            if not match:
+                continue
+            names_in[team_id].add(_clean_name(match.group(1)))
+            if player_id > 0:
+                tokens_by_name[team_id][_clean_name(match.group(2))].add(f"{team_id}:{player_id}")
+        elif player_id > 0:
+            text = _clean_name(re.sub(r"^MISS\s+", "", description))
+            own_events.append((team_id, f"{team_id}:{player_id}", f"{text} "))
+
+    for team_id, names in names_in.items():
+        unresolved = {name for name in names if name and not tokens_by_name[team_id].get(name)}
+        for event_team_id, token, text in own_events:
+            if event_team_id != team_id:
+                continue
+            for name in unresolved:
+                # "Jones" must not match "Jones Jr. REBOUND"
+                if text.startswith(f"{name} ") and text[len(name) + 1:].split(" ", 1)[0] not in NAME_SUFFIXES:
+                    tokens_by_name[team_id][name].add(token)
+
+
+def _add_official_name_aliases(
+    season: str,
+    game_id: str,
+    game_df: pd.DataFrame,
+    team_ids: list[int],
+    display_by_token: dict[int, dict[str, str]],
+    tokens_by_name: dict[int, dict[str, set[str]]],
+) -> None:
+    """Use the official box score for players who came in but have no play of their own."""
+    unresolved: dict[int, set[str]] = {team_id: set() for team_id in team_ids}
+    for _, row in game_df.iterrows():
+        team_id = _to_int(row.get("teamId"))
+        if team_id not in unresolved or _normalize_text(row.get("actionType")) != "substitution":
+            continue
+        match = SUB_RE.match(_safe_str(row.get("description")).strip())
+        name = _clean_name(match.group(1)) if match else ""
+        if name and not tokens_by_name[team_id].get(name):
+            unresolved[team_id].add(name)
+    if not any(unresolved.values()):
+        return
+
+    try:
+        players_df = _load_data_csv(
+            build_box_score_traditional_filename("players", season),
+            dtype={"game_id": "string"},
+        )
+        players = players_df[players_df["game_id"].map(_normalize_game_id) == _normalize_game_id(game_id)]
+    except Exception:
+        return
+
+    for team_id, names in unresolved.items():
+        for name in names:
+            matches: dict[str, str] = {}
+            for _, row in players[players["team_id"].map(_to_int) == team_id].iterrows():
+                first, family = _clean_name(row.get("first_name")), _clean_name(row.get("family_name"))
+                initial = name[: -len(family)].strip() if family and name.endswith(f" {family}") else None
+                if name in {family, first} or (initial and first.startswith(initial)):
+                    player_id = _to_int(row.get("person_id"))
+                    if player_id > 0:
+                        matches[f"{team_id}:{player_id}"] = _safe_str(row.get("family_name"))
+            if len(matches) == 1:
+                token, display = next(iter(matches.items()))
+                tokens_by_name[team_id][name].add(token)
+                display_by_token[team_id].setdefault(token, display)
+
+
+def _official_display_names(season: str, game_id: str) -> dict[int, str]:
+    """Names with a first initial ("K. Williams"), or full names when two teammates share both."""
+    try:
+        players_df = _load_data_csv(
+            build_box_score_traditional_filename("players", season),
+            dtype={"game_id": "string"},
+        )
+        players = players_df[players_df["game_id"].map(_normalize_game_id) == _normalize_game_id(game_id)]
+        rows = [
+            (_to_int(row.get("person_id")), _to_int(row.get("team_id")), _safe_str(row.get("name_i")).strip(),
+             f"{_safe_str(row.get('first_name'))} {_safe_str(row.get('family_name'))}".strip())
+            for _, row in players.iterrows()
+        ]
+    except Exception:
+        return {}
+    initials = [(team_id, short) for _, team_id, short, _ in rows]
+    return {
+        player_id: full if initials.count((team_id, short)) > 1 else short
+        for player_id, team_id, short, full in rows
+        if player_id > 0 and short
+    }
+
+
+def _is_bench_possible_event(action_type: str, sub_type: str) -> bool:
+    """Events that a player on the bench can also get, so they do not prove court time."""
+    return action_type in {"timeout", "period", "game", "ejection", "instant replay"} or (
+        action_type == "foul" and "technical" in sub_type
+    )
 
 
 def _resolve_token(
@@ -697,7 +820,7 @@ def _infer_period_start_lineup(
                 tokens_by_name,
                 fallback_prefix="event",
             )
-        if token and action_type not in {"timeout", "period", "game"}:
+        if token and not _is_bench_possible_event(action_type, _normalize_text(row.get("subType"))):
             constraints.append(("on", token, None))
             players.add(token)
 
@@ -705,15 +828,21 @@ def _infer_period_start_lineup(
     if len(player_pool) < 5:
         raise ValueError(f"Unable to infer starting lineup for team_id={team_id}, period={period_df['period'].iloc[0]}")
 
+    # The feed sometimes logs a play just after the player's substitution. Keep the
+    # lineups with the fewest such plays; the substitutions themselves must all fit.
     valid_lineups: list[set[str]] = []
+    fewest_misplaced = MAX_MISPLACED_LINEUP_EVENTS
     for combo in combinations(player_pool, 5):
         lineup = set(combo)
         is_valid = True
+        misplaced = 0
         for kind, first, second in constraints:
             if kind == "on":
                 if first not in lineup:
-                    is_valid = False
-                    break
+                    misplaced += 1
+                    if misplaced > fewest_misplaced:
+                        is_valid = False
+                        break
             else:
                 if first not in lineup or second is None or second in lineup:
                     is_valid = False
@@ -721,6 +850,9 @@ def _infer_period_start_lineup(
                 lineup.remove(first)
                 lineup.add(second)
         if is_valid:
+            if misplaced < fewest_misplaced:
+                fewest_misplaced = misplaced
+                valid_lineups = []
             valid_lineups.append(set(combo))
 
     if not valid_lineups:
@@ -1314,6 +1446,7 @@ def compute_pbp_traditional_boxscore(
 
     game_df = _sort_pbp_events(game_df).reset_index(drop=True)
     display_by_token, tokens_by_name = _build_name_registry(game_df, team_ids=team_ids)
+    _add_official_name_aliases(season, game_id, game_df, team_ids, display_by_token, tokens_by_name)
 
     for _, row in game_df.iterrows():
         if _normalize_text(row.get("actionType")) != "substitution":
@@ -1405,6 +1538,13 @@ def compute_pbp_traditional_boxscore(
 
             for period in periods:
                 period_df = _sort_pbp_events(game_df[game_df["period"] == period])
+                if not any(_raw_row_segment_match(row, segment, include_map) for _, row in period_df.iterrows()):
+                    # Not in this segment: only carry the score forward, so a period with
+                    # an unsolvable lineup cannot remove the minutes of the other periods.
+                    scores = period_df[["scoreHome", "scoreAway"]].apply(pd.to_numeric, errors="coerce").dropna()
+                    if not scores.empty:
+                        score_home, score_road = (int(value) for value in scores.iloc[-1])
+                    continue
                 current_lineups = {
                     team_id: _infer_period_start_lineup(
                         period_df=period_df,
@@ -1511,6 +1651,10 @@ def compute_pbp_traditional_boxscore(
                     starter_info=starter_info,
                 )
             minutes_plus_minus_source = f"pbp_stats_only:{segment}"
+            for team_stats in stats_by_team.values():
+                for stat_line in team_stats.values():
+                    stat_line["seconds"] = 0.0
+                    stat_line["plus_minus"] = 0
 
     for _, row in game_df.iterrows():
         team_id = _to_int(row.get("teamId"))
@@ -1621,6 +1765,8 @@ def compute_pbp_traditional_boxscore(
             elif action_type == "block" or (not action_type and "BLOCK" in description_upper):
                 stat_line["blk"] += 1
 
+    official_names = _official_display_names(season, game_id)
+
     def _serialize_team(team_id: int) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
         for token, stat_line in stats_by_team[team_id].items():
@@ -1637,6 +1783,7 @@ def compute_pbp_traditional_boxscore(
                 token=token,
                 starter_info=starter_info,
             )
+            row["player_name"] = official_names.get(_to_int(stat_line["player_id"]), stat_line["player_name"])
             row["minutes"] = _format_minutes(stat_line["seconds"])
             row["_seconds_sort"] = float(stat_line["seconds"])
             rows.append(row)

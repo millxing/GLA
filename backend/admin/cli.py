@@ -91,6 +91,8 @@ PBP_FETCH_MAX_WORKERS = 6
 PBP_FETCH_BACKOFF_BASE_SECONDS = 0.5
 # Max stored CDN-format games re-fetched from PlayByPlayV3 per nightly run.
 PBP_CDN_REPAIR_MAX_PER_RUN = 100
+# Older seasons have a few single plays without text; a real gap has many.
+PBP_MIN_BLANK_DESCRIPTIONS = 3
 # actionType values used only by the cdn.nba.com liveData feed (standard
 # PlayByPlayV3 uses "Made Shot", "Foul", "Turnover", ...; both use "period").
 CDN_LIVEDATA_ACTION_TYPES = frozenset({
@@ -734,6 +736,10 @@ def _teamlogs_to_gamelogs(team_df: pd.DataFrame, season: str, game_type: str = "
 # today or yesterday (local time) are checked against the NBA scoreboard; older
 # games are assumed final.
 FINAL_CHECK_LOOKBACK_DAYS = 1
+
+# check-game-data: total stat difference (all stats, both teams) that counts as a
+# problem. A few games are off by 1-3 because of small slips in the NBA feed.
+DATA_CHECK_MIN_STAT_DIFF = 5
 
 # update_and_push.sh sets this to a file path. Games that a run could not finish
 # (not final yet, PBP behind the final score, PBP fetch failed) are added to it,
@@ -1810,6 +1816,77 @@ def _cdn_format_game_ids(df: pd.DataFrame) -> set[str]:
     return {gid for gid in df.loc[mask, game_col].map(_normalize_game_id) if gid}
 
 
+def _pbp_feed_gaps(df: pd.DataFrame) -> Dict[str, str]:
+    """Return {game_id: reason} for games whose PlayByPlayV3 copy has gaps.
+
+    The NBA feed is sometimes incomplete right after a game and corrected later:
+    descriptions can be blank or "Unknown" (rebounds, assists, steals, blocks and
+    substitutions are read from that text), or a quarter has no substitutions.
+    Games in the CDN format are found by _cdn_format_game_ids instead.
+    """
+    game_col = _guess_game_id_column(list(df.columns)) if not df.empty else None
+    if not game_col or not {"actionType", "description", "period", "teamTricode"}.issubset(df.columns):
+        return {}
+    action = df["actionType"].fillna("").astype(str)
+    text = df["description"].fillna("").astype(str)
+    is_sub = action.eq("Substitution")
+    no_text = (
+        (is_sub & ~text.str.contains(" FOR ", case=False, regex=False))
+        | (action.eq("Rebound") & df["teamTricode"].fillna("").ne("") & ~text.str.contains("rebound", case=False, regex=False))
+        | (action.eq("Made Shot") & ~text.str.contains("PTS)", regex=False))
+    )
+    game_ids = df[game_col].map(_normalize_game_id)
+    gaps: Dict[str, str] = {}
+    for gid, count in no_text.groupby(game_ids).sum().items():
+        if gid and count >= PBP_MIN_BLANK_DESCRIPTIONS:
+            gaps[gid] = f"{int(count)} plays have no description"
+
+    regulation = pd.to_numeric(df["period"], errors="coerce").isin([1, 2, 3, 4])
+    subs = is_sub[regulation].groupby([game_ids[regulation], df.loc[regulation, "period"]]).sum()
+    subs_in_game = subs.groupby(level=0).transform("sum")
+    for gid, period in subs[(subs == 0) & (subs_in_game > 0)].index:
+        gaps.setdefault(gid, f"no substitutions in Q{int(period)}")
+    return gaps
+
+
+def _drop_derived_game_data(season: str, repo_dir: Path, season_type: str, game_ids: set[str]) -> None:
+    """Remove repaired games from the files built from raw PBP.
+
+    The later update steps add only missing games, so this makes them build these
+    games again from the repaired play-by-play. The standard contributions and the
+    full-game box scores do not use PBP and stay as they are.
+    """
+    if not game_ids:
+        return
+    states = repo_dir / "PBPdata" / "game_states" / season_type / season / f"_states_{season}_{season_type}.parquet"
+    if states.exists():
+        import pyarrow as pa
+        import pyarrow.compute as pc
+        import pyarrow.parquet as pq
+
+        table = pq.read_table(states)
+        kept = table.filter(pc.invert(pc.is_in(table["game_id"], value_set=pa.array(sorted(game_ids), type=table["game_id"].type))))
+        if kept.num_rows < table.num_rows:
+            tmp = states.with_suffix(".parquet.tmp")
+            pq.write_table(kept, tmp, compression="zstd")
+            tmp.replace(states)
+
+    for folder, prefix in (("team_game_logs", "team_game_logs"), ("box_score_advanced", "box_score_advanced")):
+        for path in (repo_dir / folder).glob(f"{prefix}_*_{season}.csv"):
+            lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+            kept_lines = lines[:1] + [ln for ln in lines[1:] if _normalize_game_id(ln.split(",", 1)[0]) not in game_ids]
+            if len(kept_lines) < len(lines):
+                path.write_text("".join(kept_lines), encoding="utf-8")
+
+    for path in (repo_dir / "contributions").glob(f"contributions_*_{season}.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        kept_games = [g for g in data.get("games", []) if _normalize_game_id(g.get("game_id")) not in game_ids]
+        if len(kept_games) < len(data.get("games", [])):
+            data["games"] = kept_games
+            path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    print(f"[pbp] Derived data removed for rebuild: {', '.join(sorted(game_ids))}")
+
+
 def _fetch_single_game_pbp(
     game_id: str,
     playbyplayv3_module: Any,
@@ -2131,17 +2208,23 @@ def _update_pbp_for_season_type(
     if max_games is not None and max_games > 0:
         missing_game_ids = missing_game_ids[:max_games]
 
-    # Games stored from the CDN fallback are re-fetched from PlayByPlayV3 only,
-    # and their rows are replaced when that succeeds.
+    # Games stored from the CDN fallback, or stored while the NBA feed had gaps, are
+    # re-fetched from PlayByPlayV3 only. Their rows are replaced when that succeeds.
     repair_game_ids: list[str] = []
+    stored_gaps: Dict[str, str] = {}
     if output_source == "nbastatsv3" and not overwrite_existing and out_path.exists():
         try:
-            stored_cdn_ids = _cdn_format_game_ids(_read_pbp_table(out_path))
+            stored_df = _read_pbp_table(out_path)
+            stored_cdn_ids = _cdn_format_game_ids(stored_df)
+            stored_gaps = _pbp_feed_gaps(stored_df)
         except Exception as e:
-            print(f"[pbp] Warning: could not scan for CDN-format games: {_short_error(e)}")
+            print(f"[pbp] Warning: could not scan stored games for problems: {_short_error(e)}")
             stored_cdn_ids = set()
+            stored_gaps = {}
         candidate_set = set(candidate_game_ids)
-        repair_game_ids = sorted(gid for gid in stored_cdn_ids if gid in candidate_set)
+        repair_game_ids = sorted(gid for gid in stored_cdn_ids | set(stored_gaps) if gid in candidate_set)
+        for gid, reason in sorted(stored_gaps.items()):
+            print(f"[pbp] Stored game {gid} has gaps: {reason}")
         if len(repair_game_ids) > PBP_CDN_REPAIR_MAX_PER_RUN:
             repair_game_ids = repair_game_ids[:PBP_CDN_REPAIR_MAX_PER_RUN]
         if stored_cdn_ids:
@@ -2221,13 +2304,17 @@ def _update_pbp_for_season_type(
                 if pbp_df is not None and not pbp_df.empty:
                     if _cdn_format_game_ids(pbp_df):
                         problem = "response is still CDN format"
+                    elif _pbp_feed_gaps(pbp_df):
+                        problem = "the NBA copy still has gaps: " + "; ".join(_pbp_feed_gaps(pbp_df).values())
                     elif gid in game_meta:
                         problem = _pbp_max_score_mismatch(pbp_df, game_meta[gid]) or ""
                     else:
                         problem = ""
                 if problem:
                     repair_kept += 1
-                    print(f"[pbp]   [{idx}/{total}] {gid} REPAIR SKIPPED ({problem}); CDN rows kept")
+                    if gid in stored_gaps and game_meta.get(gid, {}).get("GAME_DATE", "") >= recent_cutoff:
+                        _record_incomplete_game("pbp", gid, f"gaps in the NBA feed: {problem}")
+                    print(f"[pbp]   [{idx}/{total}] {gid} REPAIR SKIPPED ({problem}); stored rows kept")
                 else:
                     fetched_frames.append(pbp_df)
                     repaired_ids.add(gid)
@@ -2239,6 +2326,12 @@ def _update_pbp_for_season_type(
             mismatch = None
             if pbp_df is not None and not pbp_df.empty and game_meta.get(gid, {}).get("GAME_DATE", "") >= recent_cutoff:
                 mismatch = _pbp_max_score_mismatch(pbp_df, game_meta[gid])
+                gaps = "; ".join(_pbp_feed_gaps(pbp_df).values())
+                if gaps and not mismatch:
+                    # Save it: the website shows the game with a warning (check-game-data).
+                    # Each later run downloads it again until the NBA copy is complete.
+                    _record_incomplete_game("pbp", gid, f"saved with gaps in the NBA feed: {gaps}")
+                    print(f"[pbp]   {gid} has gaps in the NBA feed ({gaps}); saved, and will be downloaded again")
             if mismatch:
                 pending += 1
                 _record_incomplete_game("pbp", gid, mismatch)
@@ -2287,11 +2380,18 @@ def _update_pbp_for_season_type(
     _write_pbp_table(combined, out_path)
 
     _update_pbp_manifest_for_csv(repo_dir, output_source, season, season_type, out_path)
+    if output_source == "nbastatsv3":
+        _drop_derived_game_data(season, repo_dir, season_type, repaired_ids)
+        if repaired_ids:
+            # The NBA often corrects player minutes in the box score at the same time.
+            from admin.download_boxscore_traditional_v3 import refresh_games
+
+            refresh_games(repo_dir, season, sorted(repaired_ids))
 
     print(f"[pbp] Wrote {out_path.name}: rows {existing_rows} -> {len(combined)}")
     print(f"[pbp] Fetch summary: success={ok}, failed={failed}, pending={pending}")
     if repair_set:
-        print(f"[pbp] CDN repair summary: repaired={len(repaired_ids)}, kept_cdn={repair_kept}")
+        print(f"[pbp] Repair summary: repaired={len(repaired_ids)}, kept={repair_kept}")
     return 1 if failed else 0
 
 
@@ -2583,6 +2683,163 @@ def check_pbp_completeness_cmd(
             print(f"[pbp-check] Extra game IDs not shown: {remaining}")
 
     return 0 if summary["complete"] else 1
+
+
+def _minutes_to_seconds(value: Any) -> int:
+    minutes, _, seconds = str(value or "0:00").partition(":")
+    return int(minutes or 0) * 60 + int(seconds or 0)
+
+
+GAME_WARNING_TEXT = {
+    # kind: (text for the website, True when the update keeps looking for a corrected copy)
+    "stats": (
+        "The NBA's play-by-play for this game is incomplete, so quarter, clutch and garbage-time "
+        "numbers may be wrong. Full-game team totals aren't affected.", True),
+    "missing": (
+        "The NBA's play-by-play for this game isn't complete yet, so quarter, clutch and garbage-time "
+        "numbers aren't available. Full-game team totals aren't affected.", True),
+    "official": ("Some player minutes for this game may be wrong.", True),
+    "minutes": (
+        "Player minutes and plus-minus aren't available for {periods}, because the NBA's play-by-play "
+        "doesn't show clearly who was on the court.", False),
+}
+
+
+def _game_warnings_path(repo_dir: Path, season: str) -> Path:
+    return repo_dir / "data_quality" / f"game_warnings_{season}.json"
+
+
+def check_game_data_cmd(
+    season: str,
+    repo_dir: Path,
+    minutes_days: int = 7,
+    state_file: Optional[str] = None,
+    refresh_official: bool = True,
+) -> int:
+    """Find games with wrong or missing data and write the warnings that the website shows.
+
+    1. Every game: the play-by-play has no gaps, and first half + second half equals
+       the full-game box score.
+    2. Games of the last `minutes_days` days, and games that already have a warning:
+       each period adds up to full team minutes, and no player has clearly more minutes
+       in Q1-Q4 than in the official box score. If so, that box score is downloaded again.
+
+    Games stay on the website. A warning goes away when the game passes these checks.
+    Prints one "[data-check] PROBLEM" line per game. With `state_file`, games already
+    reported there are printed as KNOWN. Always returns 0: this is a report.
+    """
+    from services import pbp_boxscore
+
+    def load(scope: str) -> pd.DataFrame:
+        path = repo_dir / "team_game_logs" / f"team_game_logs_{scope}{season}.csv"
+        d = pd.read_csv(path, dtype={"game_id": "string"})
+        d["game_id"] = d["game_id"].map(_normalize_game_id)
+        return d.set_index("game_id")
+
+    warnings_path = _game_warnings_path(repo_dir, season)
+    try:
+        previous = set(json.loads(warnings_path.read_text(encoding="utf-8"))["games"])
+    except (OSError, ValueError, KeyError):
+        previous = set()
+
+    full, h1, h2 = load(""), load("h1_"), load("h2_")
+    # game_id -> (kind, periods for the website text, detail for the report)
+    problems: Dict[str, tuple[str, str, str]] = {}
+
+    start_year = _season_start_year_from_str(season)
+    for season_type in ("regular", "playoffs"):
+        pbp_path = (_pbp_data_subdir(repo_dir, "nbastatsv3", season_type, create=False)
+                    / _pbp_output_filename("nbastatsv3", start_year, season_type))
+        if pbp_path.exists():
+            for gid, reason in _pbp_feed_gaps(_read_pbp_table(pbp_path)).items():
+                if gid in full.index:
+                    problems[gid] = ("stats", "", reason)
+
+    for gid in full.index.difference(h1.index):
+        problems[gid] = ("missing", "", "no period data")
+    stats = [f"{c}_{s}" for c in ("pts", "fgm", "fga", "fg3m", "ftm", "fta", "oreb", "dreb", "ast", "stl", "blk", "tov")
+             for s in ("home", "road")]
+    diff = h1[stats].add(h2[stats], fill_value=0).sub(full[stats]).dropna()
+    for gid, row in diff[diff.abs().sum(axis=1) >= DATA_CHECK_MIN_STAT_DIFF].iterrows():
+        worst = row.abs().sort_values(ascending=False).head(3).index
+        detail = "halves do not add up to the box score: " + ", ".join(f"{c} {int(row[c]):+d}" for c in worst if row[c])
+        problems[gid] = ("stats", "", f"{problems[gid][2]}; {detail}" if gid in problems else detail)
+
+    # The website cannot reach the NBA rotation feed, so test the path that it uses.
+    def _no_rotation(_game_id: str) -> dict:
+        raise RuntimeError("rotation feed not used in the data check")
+
+    def players_over_official(gid: str, played: Dict[int, int]) -> list[str]:
+        box = pbp_boxscore.compute_pbp_traditional_boxscore(season, gid, "game")
+        return [p["player_name"] for p in box["road_players"] + box["home_players"]
+                if played.get(p["player_id"], 0) > _minutes_to_seconds(p["minutes"]) + 60]
+
+    cutoff = (datetime.now() - timedelta(days=minutes_days)).strftime("%Y-%m-%d")
+    recent = set(full.index[full["game_date"].astype(str) >= cutoff])
+    to_check = sorted(((recent | previous) & set(h1.index)) - set(problems))
+    original = pbp_boxscore._fetch_game_rotation
+    pbp_boxscore._fetch_game_rotation = _no_rotation
+    try:
+        for gid in to_check:
+            bad = []
+            played: Dict[int, int] = {}
+            for segment, label in (("q1", "Q1"), ("q2", "Q2"), ("q3", "Q3"), ("q4", "Q4"), ("ot", "overtime")):
+                try:
+                    box = pbp_boxscore.compute_pbp_traditional_boxscore(season, gid, segment)
+                    if str(box["minutes_plus_minus_source"]).startswith("pbp_stats_only"):
+                        bad.append(label)
+                    elif segment != "ot":
+                        for side in ("road_players", "home_players"):
+                            team_seconds = 0
+                            for player in box[side]:
+                                seconds = _minutes_to_seconds(player["minutes"])
+                                team_seconds += seconds
+                                if player["player_id"]:
+                                    played[player["player_id"]] = played.get(player["player_id"], 0) + seconds
+                            if abs(team_seconds - 5 * 720) > 30 and label not in bad:
+                                bad.append(label)
+                except Exception as e:
+                    print(f"[data-check] {gid} {label}: {_short_error(e, 80)}")
+                    bad.append(label)
+            if bad:
+                periods = " and ".join([", ".join(bad[:-1]), bad[-1]]) if len(bad) > 1 else bad[0]
+                problems[gid] = ("minutes", periods, f"no valid player minutes in {periods}")
+                continue
+            try:
+                over = players_over_official(gid, played)
+                if over and refresh_official:
+                    from admin.download_boxscore_traditional_v3 import refresh_games
+
+                    refresh_games(repo_dir, season, [gid])
+                    pbp_boxscore._read_data_csv.cache_clear()
+                    over = players_over_official(gid, played)
+                if over:
+                    problems[gid] = ("official", "", "official minutes are lower than the play-by-play minutes for "
+                                     + ", ".join(over[:4]))
+            except Exception as e:
+                problems[gid] = ("official", "", f"no official player box score ({_short_error(e, 60)})")
+    finally:
+        pbp_boxscore._fetch_game_rotation = original
+
+    games = {}
+    for gid, (kind, periods, _) in sorted(problems.items()):
+        text, under_review = GAME_WARNING_TEXT[kind]
+        games[gid] = {"message": text.format(periods=periods), "under_review": under_review}
+    warnings_path.parent.mkdir(parents=True, exist_ok=True)
+    warnings_path.write_text(json.dumps({"season": season, "games": games}, indent=2) + "\n", encoding="utf-8")
+
+    known: set[str] = set()
+    state_path = Path(state_file) if state_file else None
+    if state_path and state_path.exists():
+        known = set(state_path.read_text(encoding="utf-8").split())
+    for gid, (_, _, detail) in sorted(problems.items()):
+        g = full.loc[gid]
+        label = f"{g['game_date']} {g['team_abbreviation_road']}@{g['team_abbreviation_home']} {gid}"
+        print(f"[data-check] {'KNOWN' if gid in known else 'PROBLEM'} {label}: {detail}")
+    if state_path:
+        state_path.write_text("\n".join(sorted(known | set(problems))) + "\n", encoding="utf-8")
+    print(f"[data-check] {season}: games={len(full)}, minutes checked={len(to_check)}, problems={len(problems)}")
+    return 0
 
 
 def build_pbp_timeline_metrics_cmd(
@@ -2944,6 +3201,7 @@ NBA_DATA_COMMIT_PATHS = (
     "interpretations",
     "models",
     "player_bios",
+    "data_quality",
     "PBPdata/manifest.csv",
     "PBPdata/nbastatsv3",
     "PBPdata/api_pbpv3",
@@ -3727,6 +3985,14 @@ Examples:
         help="Maximum number of missing/extra game IDs to print (default: 20)",
     )
 
+    p_check_game = sub.add_parser(
+        "check-game-data",
+        help="Find games with wrong or missing data, and write the warnings that the website shows",
+    )
+    p_check_game.add_argument("--season", required=True, help="Season like 2026-27")
+    p_check_game.add_argument("--minutes-days", type=int, default=7, help="Check player minutes for games this recent (default: 7)")
+    p_check_game.add_argument("--state-file", default=None, help="Remember reported games here, so that only new ones are PROBLEM")
+
     p_player_shots = sub.add_parser(
         "build-player-shots",
         help="Build one-row-per-shot player shooting datasets from raw PBP",
@@ -4257,6 +4523,9 @@ def main(argv: Optional[list[str]] = None) -> int:
             game_id=args.game_id,
             overwrite=args.overwrite,
         )
+
+    if args.command == "check-game-data":
+        return check_game_data_cmd(args.season, repo_dir, args.minutes_days, args.state_file)
 
     if args.command == "check-pbp-completeness":
         return check_pbp_completeness_cmd(

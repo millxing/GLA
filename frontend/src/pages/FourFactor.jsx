@@ -167,7 +167,9 @@ const formatGameOptionLabel = (game) => {
   const gameTypeTag = gameTypeTagMap[game.game_type]
   const overtimeSuffix = game.is_overtime ? ' (OT)' : ''
   const gameTypeSuffix = gameTypeTag ? ` - ${gameTypeTag}` : ''
-  const incompleteSuffix = game.data_incomplete ? ' (data incomplete)' : ''
+  const incompleteSuffix = game.data_incomplete
+    ? ' (data incomplete)'
+    : (game.data_under_review ? ' (data under review)' : '')
   return `${date}: ${roadTeam} ${roadPts} @ ${homeTeam} ${homePts}${overtimeSuffix}${gameTypeSuffix}${incompleteSuffix}`
 }
 
@@ -1157,6 +1159,9 @@ function FourFactor() {
     [boxScore]
   )
 
+  // The play-by-play did not give a valid lineup for this period: show "-", not 0:00
+  const boxScoreMinutesUnknown = Boolean(boxScore?.minutes_plus_minus_source?.startsWith('pbp_stats_only'))
+
   const renderBoxScoreRow = (player) => (
     <tr key={`${player.team_abbreviation}-${player.player_id ?? player.player_name}`}>
       <th scope="row" className="ga-player-col" title={player.player_name}>
@@ -1165,7 +1170,9 @@ function FourFactor() {
       </th>
       {BOX_SCORE_COLUMNS.map((column) => (
         <td key={column.key} className={column.className || ''}>
-          {formatBoxScoreCell(player, column.key)}
+          {boxScoreMinutesUnknown && (column.key === 'minutes' || column.key === 'plusMinus')
+            ? '-'
+            : formatBoxScoreCell(player, column.key)}
         </td>
       ))}
     </tr>
@@ -1596,6 +1603,15 @@ function FourFactor() {
               <strong>Data incomplete.</strong> NBA.com hasn&apos;t published the advanced box score
               for this game yet, so possession-based stats and the factor analysis aren&apos;t available.
               They&apos;ll appear automatically after the next nightly data update.
+            </div>
+          )}
+
+          {selectedGameInfo?.data_warning && !selectedGameIncomplete && (
+            <div className="ga-notice ga-notice--warning" role="note">
+              <strong>{selectedGameInfo.data_under_review ? 'Data under review.' : 'Data note.'}</strong>{' '}
+              {selectedGameInfo.data_warning}
+              {selectedGameInfo.data_under_review &&
+                " We check for corrected data every day, and this page updates when it's available."}
             </div>
           )}
 

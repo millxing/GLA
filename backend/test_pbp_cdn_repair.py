@@ -162,5 +162,86 @@ class RecentGameFinalCheckTests(unittest.TestCase):
         self.assertNotIn(NEW_GAME, ids)
 
 
+def _full_frame(game_id: str, blank: bool = False, q3_subs: bool = True) -> pd.DataFrame:
+    """Four quarters with one basket, one rebound and one substitution each."""
+    rows = []
+    for period in (1, 2, 3, 4):
+        plays = [("Made Shot", "Smith 2' Layup (2 PTS)"), ("Rebound", "Smith REBOUND (Off:0 Def:1)")]
+        if q3_subs or period != 3:
+            plays.append(("Substitution", "SUB: Jones FOR Smith"))
+        for action, text in plays:
+            n = len(rows) + 1
+            rows.append({
+                "gameId": game_id, "actionNumber": n, "actionId": n, "period": period, "clock": "PT05M00.00S",
+                "teamTricode": "AAA", "actionType": action, "description": "Unknown" if blank else text,
+                "scoreHome": 2 * period, "scoreAway": 0,
+            })
+    return admin_cli._normalize_api_pbpv3_df(pd.DataFrame(rows))
+
+
+class FeedGapTests(unittest.TestCase):
+    """Real cases: 0022600265 and 0022601206 (blank text), 0022600432 (no Q3 substitutions)."""
+
+    def test_finds_blank_text_and_missing_substitutions(self):
+        df = pd.concat([
+            _full_frame("0022600001"),
+            _full_frame("0022600002", blank=True),
+            _full_frame("0022600003", q3_subs=False),
+        ], ignore_index=True)
+        gaps = admin_cli._pbp_feed_gaps(df)
+        self.assertEqual(set(gaps), {"0022600002", "0022600003"})
+        self.assertIn("no description", gaps["0022600002"])
+        self.assertIn("Q3", gaps["0022600003"])
+
+    def _update(self, stored, fetched, game_date):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            out_dir = repo / "PBPdata" / "nbastatsv3" / "regular"
+            out_dir.mkdir(parents=True)
+            admin_cli._write_pbp_table(stored, out_dir / "nbastatsv3_2026.parquet")
+            (repo / "team_game_logs").mkdir()
+            (repo / "contributions").mkdir()
+            log = repo / "team_game_logs" / "team_game_logs_clutch_2026-27.csv"
+            log.write_text("game_id,x\n0022600001,1\n0022600002,2\n")
+            base = repo / "team_game_logs" / "team_game_logs_2026-27.csv"
+            base.write_text("game_id,x\n0022600002,2\n")
+            contrib = repo / "contributions" / "contributions_clutch_2026-27.json"
+            contrib.write_text('{"games": [{"game_id": "0022600001"}, {"game_id": "0022600002"}]}')
+            meta = {g: dict(_meta(8, 0), GAME_DATE=game_date) for g in ("0022600001", "0022600002")}
+            with mock.patch.object(admin_cli, "_build_game_metadata_from_local_gamelog", return_value=meta), \
+                    mock.patch.object(admin_cli, "_fetch_single_game_pbp",
+                                      side_effect=lambda gid, *a, **k: (gid, fetched, "nba_api", "")):
+                admin_cli._update_pbp_for_season_type(
+                    season="2026-27", repo_dir=repo, season_type="regular", backup_existing=False)
+            result = admin_cli._read_pbp_table(out_dir / "nbastatsv3_2026.parquet")
+            return result, log.read_text(), base.read_text(), contrib.read_text()
+
+    def test_stored_game_is_repaired_and_queued_for_rebuild(self):
+        stored = pd.concat([_full_frame("0022600001"), _full_frame("0022600002", blank=True)], ignore_index=True)
+        result, log, base, contrib = self._update(stored, _full_frame("0022600002"), "2026-11-18")
+        self.assertEqual(admin_cli._pbp_feed_gaps(result), {})
+        self.assertEqual(log, "game_id,x\n0022600001,1\n")
+        self.assertIn("0022600002", base)  # the full-game log does not come from PBP
+        self.assertNotIn("0022600002", contrib)
+
+    def test_nothing_changes_while_the_nba_copy_still_has_gaps(self):
+        stored = pd.concat([_full_frame("0022600001"), _full_frame("0022600002", blank=True)], ignore_index=True)
+        result, log, _, contrib = self._update(stored, _full_frame("0022600002", blank=True), "2026-11-18")
+        self.assertIn("0022600002", admin_cli._pbp_feed_gaps(result))
+        self.assertIn("0022600002", log)
+        self.assertIn("0022600002", contrib)
+
+    def test_new_recent_game_with_gaps_is_saved_and_retried(self):
+        today = admin_cli.datetime.now().strftime("%Y-%m-%d")
+        with mock.patch.object(admin_cli, "_record_incomplete_game") as record:
+            result, *_ = self._update(_full_frame("0022600001"), _full_frame("0022600002", blank=True), today)
+            self.assertEqual(set(result.gameId), {"0022600001", "0022600002"})
+            self.assertEqual(record.call_args.args[:2], ("pbp", "0022600002"))
+            # Next run: the NBA copy is still not complete, so the game is retried again.
+            record.reset_mock()
+            self._update(result, _full_frame("0022600002", blank=True), today)
+            self.assertEqual(record.call_args.args[:2], ("pbp", "0022600002"))
+
+
 if __name__ == "__main__":
     unittest.main()

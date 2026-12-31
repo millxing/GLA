@@ -174,6 +174,22 @@ async def load_contributions(season: str, data_scope: str = "all") -> Optional[d
     return await fetch_json(url)
 
 
+async def load_game_warnings(season: str) -> dict:
+    """Games with known data problems: {game_id: {"message", "under_review"}}.
+
+    Written by `check-game-data` in the nightly update. Most seasons have no file.
+    """
+    cache_key = get_cache_key("load_game_warnings", season)
+    cached = get_cached(cache_key)
+    if cached is not None:
+        return cached
+    data = await fetch_json(f"{DATA_BASE_URL}/data_quality/game_warnings_{season}.json")
+    warnings = data.get("games") if isinstance(data, dict) else None
+    warnings = warnings if isinstance(warnings, dict) else {}
+    set_cached(cache_key, warnings)
+    return warnings
+
+
 async def load_advanced_stats(season: str, data_scope: str = "all") -> Optional[pd.DataFrame]:
     """Load box score advanced stats for a season (actual possessions, minutes)."""
     scope = normalize_data_scope(data_scope)
@@ -410,6 +426,8 @@ async def get_games_list(season: str, data_scope: str = "all") -> list:
     if adv_df is not None:
         advanced_ids = set(adv_df["game_id"].apply(_normalize_game_id))
 
+    game_warnings = await load_game_warnings(season)
+
     games_df = df[df["home_away"] == "home"].copy()
     # Filter out rows with missing team data
     games_df = games_df.dropna(subset=["team", "opponent"])
@@ -419,6 +437,7 @@ async def get_games_list(season: str, data_scope: str = "all") -> list:
     for _, row in games_df.iterrows():
         game_id = str(row["game_id"]).zfill(10)
         date_str = row["game_date"].strftime("%Y-%m-%d") if pd.notna(row["game_date"]) else ""
+        warning = game_warnings.get(game_id) or {}
         games.append({
             "game_id": game_id,
             "date": date_str,
@@ -429,6 +448,8 @@ async def get_games_list(season: str, data_scope: str = "all") -> list:
             "road_pts": int(row["opp_pts"]) if pd.notna(row["opp_pts"]) else 0,
             "is_overtime": overtime_lookup.get(game_id, False),
             "data_incomplete": advanced_ids is not None and game_id not in advanced_ids,
+            "data_warning": warning.get("message"),
+            "data_under_review": bool(warning.get("under_review")),
             "label": f"{date_str}: {row['opponent']} @ {row['team']}"
         })
 

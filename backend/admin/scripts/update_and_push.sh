@@ -629,6 +629,32 @@ else
         "$ENV_PYTHON" "$PROJECT_DIR/backend/admin/build_situational_gamelogs.py" --season "$SEASON" --repo-dir "$REPO_DIR" --incremental --scope-state-mode pre
 fi
 
+# Compare the finished data with the official box score. Games with a problem stay on
+# the website with a warning (data_quality/game_warnings_<season>.json, part of the
+# commit below). New problems also go to the report and to a Mac notification.
+if [ "$DRY_RUN" != "1" ]; then
+    CURRENT_STEP="Check game data against the box score for $SEASON"
+    report_line "START" "$CURRENT_STEP"
+    set +e
+    DATA_CHECK_OUTPUT="$("$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" check-game-data --season "$SEASON" --state-file "$UPDATE_STATE_DIR/reported_data_problems_${SEASON}.txt" 2>&1)"
+    DATA_CHECK_EXIT=$?
+    set -e
+    printf "%s\n" "$DATA_CHECK_OUTPUT"
+    if [ "$DATA_CHECK_EXIT" -ne 0 ]; then
+        report_line "WARN" "Game data check could not run (exit=${DATA_CHECK_EXIT})"
+    else
+        report_line "SUCCESS" "$CURRENT_STEP"
+    fi
+    NEW_PROBLEMS="$(printf "%s\n" "$DATA_CHECK_OUTPUT" | grep '^\[data-check\] PROBLEM ' | sed 's/^\[data-check\] PROBLEM //' || true)"
+    if [ -n "$NEW_PROBLEMS" ]; then
+        while IFS= read -r problem_line; do
+            report_line "WARN" "Game data problem: $problem_line"
+        done <<< "$NEW_PROBLEMS"
+        PROBLEM_COUNT="$(printf "%s\n" "$NEW_PROBLEMS" | grep -c .)"
+        osascript -e "display notification \"$PROBLEM_COUNT game(s) have data problems. See reports/update${REPORT_DATE}.txt\" with title \"Extra Pass data check\"" >/dev/null 2>&1 || true
+    fi
+fi
+
 # Commit/push data updates immediately (before interpretations)
 TODAY="$(date +%Y-%m-%d)"
 MSG="Update ${SEASON} data (${TODAY})"
@@ -646,7 +672,8 @@ if [ "$DRY_RUN" != "1" ]; then
         "team_game_logs/team_game_logs_garbage_filtered_${SEASON}.csv" \
         "team_game_logs/team_game_logs_clutch_${SEASON}.csv" \
         "box_score_advanced/box_score_advanced_garbage_filtered_${SEASON}.csv" \
-        "box_score_advanced/box_score_advanced_clutch_${SEASON}.csv"
+        "box_score_advanced/box_score_advanced_clutch_${SEASON}.csv" \
+        "data_quality/game_warnings_${SEASON}.json"
 fi
 
 echo "[run] Regenerating contributions for $SEASON (all scopes)"

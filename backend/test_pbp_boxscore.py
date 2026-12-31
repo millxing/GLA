@@ -607,5 +607,74 @@ class PBPBoxScoreFallbackTest(unittest.TestCase):
         self.assertEqual(home_players[1628973]["plus_minus"], -2)
 
 
+class LineupInferenceTests(unittest.TestCase):
+    """Team 1 plays five starters; the sixth man's text name differs from playerName."""
+
+    TEAM = 1
+
+    def _rows(self, plays):
+        rows = []
+        for n, (clock, player_id, name, action, text, sub_type) in enumerate(plays, start=1):
+            rows.append({
+                "teamId": self.TEAM, "personId": player_id, "playerName": name, "playerNameI": name,
+                "actionType": action, "subType": sub_type, "description": text, "period": 1,
+                "clock": clock, "actionNumber": n, "actionId": n,
+            })
+        return pd.DataFrame(rows)
+
+    def _lineup(self, plays):
+        df = self._rows(plays)
+        display, tokens = pbp_boxscore._build_name_registry(df, [self.TEAM])
+        return pbp_boxscore._infer_period_start_lineup(df, self.TEAM, display, tokens)
+
+    STARTERS = [("PT11M00.00S", i, name, "Missed Shot", f"MISS {text} 5' Layup", "") for i, name, text in [
+        (11, "Williams", "J. Williams"), (12, "Dort", "Dort"), (13, "Holmgren", "Holmgren"), (14, "Joe", "Joe"), (15, "Wallace", "Wallace"),
+    ]]
+
+    def test_teammates_with_the_same_last_name(self):
+        # Real case: K. Williams and J. Williams of OKC. K. Williams never goes out.
+        lineup = self._lineup(self.STARTERS + [
+            ("PT06M00.00S", 12, "Dort", "Substitution", "SUB: K. Williams FOR Dort", ""),
+            ("PT05M00.00S", 16, "Williams", "Rebound", "K. Williams REBOUND (Off:0 Def:1)", ""),
+            ("PT04M00.00S", 11, "Williams", "Made Shot", "J. Williams 5' Layup (2 PTS)", ""),
+        ])
+        self.assertEqual(lineup, {"1:11", "1:12", "1:13", "1:14", "1:15"})
+
+    def test_jones_is_not_jones_jr(self):
+        # Real case 0022600461: Tyus Jones came in, Derrick Jones Jr. had left earlier.
+        df = self._rows([
+            ("PT09M00.00S", 21, "Jones Jr.", "Rebound", "Jones Jr. REBOUND (Off:0 Def:1)", ""),
+            ("PT02M37.00S", 22, "Jokic", "Substitution", "SUB: Jones FOR Jokic", ""),
+        ])
+        display, tokens = pbp_boxscore._build_name_registry(df, [self.TEAM])
+        self.assertFalse(tokens[self.TEAM].get("jones"))
+        official = pd.DataFrame({
+            "game_id": ["0022600461"] * 2, "team_id": [1, 1], "person_id": [21, 23],
+            "first_name": ["Derrick", "Tyus"], "family_name": ["Jones Jr.", "Jones"],
+        })
+        with mock.patch.object(pbp_boxscore, "_load_data_csv", return_value=official):
+            pbp_boxscore._add_official_name_aliases("2026-27", "0022600461", df, [self.TEAM], display, tokens)
+        self.assertEqual(tokens[self.TEAM]["jones"], {"1:23"})
+
+    def test_bench_technical_foul_does_not_prove_court_time(self):
+        lineup = self._lineup(self.STARTERS + [
+            ("PT06M00.00S", 17, "Slawson", "Foul", "Slawson T.FOUL (P0.T1)", "Technical"),
+        ])
+        self.assertNotIn("1:17", lineup)
+
+    def test_one_play_logged_after_the_substitution_is_tolerated(self):
+        lineup = self._lineup(self.STARTERS + [
+            ("PT06M00.00S", 12, "Dort", "Substitution", "SUB: Caruso FOR Dort", ""),
+            ("PT06M00.00S", 12, "Dort", "Rebound", "Dort REBOUND (Off:0 Def:1)", ""),
+        ])
+        self.assertEqual(lineup, {"1:11", "1:12", "1:13", "1:14", "1:15"})
+
+    def test_a_missing_substitution_is_still_an_error(self):
+        # Three plays by a sixth player with no substitution: do not guess.
+        with self.assertRaises(ValueError):
+            self._lineup(self.STARTERS * 3 + [
+                ("PT05M00.00S", 18, "Caruso", "Rebound", "Caruso REBOUND (Off:0 Def:1)", "")] * 3)
+
+
 if __name__ == "__main__":
     unittest.main()
