@@ -613,33 +613,30 @@ def decompose_game(
 
     for coef_key, col_name, display_name in FACTOR_INFO:
         coef = model_coefficients.get(coef_key, 0.0)
-        home_val = _num_or_zero(home_row.get(col_name, 0))
-        road_val = _num_or_zero(road_row.get(col_name, 0))
         avg_val = league_avgs.get(col_name, 0.0)
 
-        # Contributions (0-1 scale, no division by 100 needed)
-        home_contrib = coef * (home_val - avg_val)
-        road_contrib = -(coef * (road_val - avg_val))  # negated for display
+        for side, row, sign in (("road", road_row, -1), ("home", home_row, 1)):
+            value = pd.to_numeric(row.get(col_name), errors="coerce")
+            if pd.isna(value):
+                # No chances (for example 0 shots in the clutch). 0 of 0 is not 0%,
+                # so the factor has no value and no effect.
+                factors[side].append({
+                    "factor": display_name,
+                    "contribution": 0.0,
+                    "value": None,
+                    "vs_avg": None,
+                })
+                continue
 
-        # Display values (convert 0-1 → 0-100 percentage)
-        home_display = round(home_val * 100, 1)
-        road_display = round(road_val * 100, 1)
-        avg_display = avg_val * 100
-        home_vs_avg = round(home_display - avg_display, 1)
-        road_vs_avg = round(road_display - avg_display, 1)
-
-        factors["road"].append({
-            "factor": display_name,
-            "contribution": round(road_contrib, 1),
-            "value": road_display,
-            "vs_avg": road_vs_avg,
-        })
-        factors["home"].append({
-            "factor": display_name,
-            "contribution": round(home_contrib, 1),
-            "value": home_display,
-            "vs_avg": home_vs_avg,
-        })
+            # Contributions: 0-1 scale, no division by 100 needed. Road is negated for display.
+            # Display values: 0-1 → 0-100 percentage.
+            display = round(float(value) * 100, 1)
+            factors[side].append({
+                "factor": display_name,
+                "contribution": round(sign * coef * (float(value) - avg_val), 1),
+                "value": display,
+                "vs_avg": round(display - avg_val * 100, 1),
+            })
 
     # ---- Ratings ----
     home_off = _num_or_zero(home_row.get("OFF_RATING", 0))

@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent / "admin"))
 from generate_contributions import (  # noqa: E402
     BASELINE_PRIOR_TEAM_GAMES,
     compute_baseline_averages,
+    decompose_game,
 )
 
 
@@ -56,6 +57,26 @@ class BaselineBlendTests(unittest.TestCase):
         last["PACE"] = pd.NA
         training = pd.concat([last, rows("2026-27", 10, 0.26, pace=101.0)])
         self.assertAlmostEqual(compute_baseline_averages(training, "2026-27")["PACE"], 101.0)
+
+
+class NoChancesTests(unittest.TestCase):
+    def test_zero_of_zero_has_no_value_and_no_effect(self):
+        ratings = {"OFF_RATING": 100.0, "DEF_RATING": 100.0, "NET_RATING": 0.0, "PACE": 100.0}
+        home = pd.Series({"EFG_PCT": pd.NA, "BH": 0.9, "OREB_PCT": float("nan"), "FT_RATE": 0.0, **ratings})
+        road = pd.Series({"EFG_PCT": 0.6, "BH": 0.8, "OREB_PCT": 0.3, "FT_RATE": 0.2, **ratings})
+        game = decompose_game(
+            game_id="0022600001", home_row=home, road_row=road,
+            model_coefficients={"shooting": 100, "ball_handling": 100, "orebounding": 50, "free_throws": 25},
+            league_avgs={"EFG_PCT": 0.5, "BH": 0.85, "OREB_PCT": 0.25, "FT_RATE": 0.4, "OFF_RATING": 100.0},
+            game_info={}, linescore_row=None, advanced_row=None,
+        )
+        shooting, handling, rebounding, free_throws = game["factors"]["home"]
+        self.assertEqual((shooting["value"], shooting["contribution"]), (None, 0.0))
+        self.assertEqual((rebounding["value"], rebounding["contribution"]), (None, 0.0))
+        self.assertEqual(handling["contribution"], 5.0)
+        # A real 0 (shots taken, no free throws made) still counts.
+        self.assertEqual((free_throws["value"], free_throws["contribution"]), (0.0, -10.0))
+        self.assertEqual(game["factors"]["road"][0]["contribution"], -10.0)
 
 
 if __name__ == "__main__":

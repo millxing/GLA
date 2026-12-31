@@ -55,8 +55,8 @@ class DecompositionResponse(BaseModel):
     actual_rating_diff: float  # Actual net rating differential (home - road)
     predicted_rating_diff: float  # Model's predicted rating differential
     factor_type: str
-    home_factors: Dict[str, float]
-    road_factors: Dict[str, float]
+    home_factors: Dict[str, Optional[float]]  # None = no chances (e.g. no shots in the clutch)
+    road_factors: Dict[str, Optional[float]]
     contributions: Dict[str, float]
     intercept: float
     home_ratings: Dict[str, float]
@@ -474,8 +474,8 @@ class InterpretationRequest(BaseModel):
     actual_rating_diff: float
     factor_type: str
     model_id: Optional[str] = None
-    home_factors: Optional[Dict[str, float]] = None
-    road_factors: Optional[Dict[str, float]] = None
+    home_factors: Optional[Dict[str, Optional[float]]] = None
+    road_factors: Optional[Dict[str, Optional[float]]] = None
     home_ratings: Optional[Dict[str, float]] = None
     road_ratings: Optional[Dict[str, float]] = None
     league_averages: Optional[Dict[str, float]] = None

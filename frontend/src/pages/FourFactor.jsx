@@ -185,6 +185,11 @@ function normalizeQueryToken(value) {
     .replace(/^_+|_+$/g, '')
 }
 
+function formatFactorValue(value) {
+  if (value === null || value === undefined) return '-'
+  return typeof value === 'number' ? value.toFixed(1) : value
+}
+
 function readSearchParam(searchParams, ...keys) {
   for (const key of keys) {
     const value = searchParams.get(key)
@@ -892,24 +897,24 @@ function FourFactor() {
       const statKey = { shooting: 'efg', ball_handling: 'ball_handling', orebounding: 'oreb', free_throws: 'ft_rate' }[factorKey]
       const factorValue = decomposition[`${side}_factors`]?.[statKey]
       const leagueAvg = decomposition.league_averages[statKey]
-      if (factorValue === undefined || leagueAvg === undefined) return ''
+      if (factorValue == null || leagueAvg === undefined) return ''
       return factorValue >= leagueAvg ? 'Good' : 'Bad'
     }
 
     const getFactorValue = (factor) => {
       const valueMap = {
-        'shooting': `${decomposition.road_factors.efg.toFixed(1)} vs ${decomposition.home_factors.efg.toFixed(1)}`,
-        'ball_handling': `${decomposition.road_factors.ball_handling.toFixed(1)} vs ${decomposition.home_factors.ball_handling.toFixed(1)}`,
-        'orebounding': `${decomposition.road_factors.oreb.toFixed(1)} vs ${decomposition.home_factors.oreb.toFixed(1)}`,
-        'free_throws': `${decomposition.road_factors.ft_rate.toFixed(1)} vs ${decomposition.home_factors.ft_rate.toFixed(1)}`,
-        'home_shooting': decomposition.home_factors.efg.toFixed(1),
-        'road_shooting': decomposition.road_factors.efg.toFixed(1),
-        'home_ball_handling': decomposition.home_factors.ball_handling.toFixed(1),
-        'road_ball_handling': decomposition.road_factors.ball_handling.toFixed(1),
-        'home_orebounding': decomposition.home_factors.oreb.toFixed(1),
-        'road_orebounding': decomposition.road_factors.oreb.toFixed(1),
-        'home_free_throws': decomposition.home_factors.ft_rate.toFixed(1),
-        'road_free_throws': decomposition.road_factors.ft_rate.toFixed(1),
+        'shooting': `${formatFactorValue(decomposition.road_factors.efg)} vs ${formatFactorValue(decomposition.home_factors.efg)}`,
+        'ball_handling': `${formatFactorValue(decomposition.road_factors.ball_handling)} vs ${formatFactorValue(decomposition.home_factors.ball_handling)}`,
+        'orebounding': `${formatFactorValue(decomposition.road_factors.oreb)} vs ${formatFactorValue(decomposition.home_factors.oreb)}`,
+        'free_throws': `${formatFactorValue(decomposition.road_factors.ft_rate)} vs ${formatFactorValue(decomposition.home_factors.ft_rate)}`,
+        'home_shooting': formatFactorValue(decomposition.home_factors.efg),
+        'road_shooting': formatFactorValue(decomposition.road_factors.efg),
+        'home_ball_handling': formatFactorValue(decomposition.home_factors.ball_handling),
+        'road_ball_handling': formatFactorValue(decomposition.road_factors.ball_handling),
+        'home_orebounding': formatFactorValue(decomposition.home_factors.oreb),
+        'road_orebounding': formatFactorValue(decomposition.road_factors.oreb),
+        'home_free_throws': formatFactorValue(decomposition.home_factors.ft_rate),
+        'road_free_throws': formatFactorValue(decomposition.road_factors.ft_rate),
       }
       return valueMap[factor] || null
     }
@@ -1001,11 +1006,6 @@ function FourFactor() {
 
     return { domain: [tickMin, tickMax], ticks }
   }, [contributionChartData, isCompactChart])
-
-  const formatFactorValue = (value) => {
-    if (value === null || value === undefined) return '-'
-    return typeof value === 'number' ? value.toFixed(1) : value
-  }
 
   // Determine background color class based on comparison to league average
   // Green (positive) if above average, red (negative) if below
@@ -1978,7 +1978,7 @@ function FourFactor() {
                               N is the number of team-games played so far this season (each game counts as two). Last season carries most of the weight in the first few weeks, when this season's numbers are still jumpy. The two are about even after 150 games, around November 10, and last season is down to about 11% by the end of the regular season.
                             </p>
                             <p>
-                              Each season's average is the average of single-game values, so it can differ slightly from League Summary, which uses season totals. The "Excl. garbage time" and "Clutch time" views are compared with these same full-game averages. Seasons before 2026-27 use the average of up to seven previous seasons plus that season's earlier games.
+                              Each season's average is the average of single-game values, so it can differ slightly from League Summary, which uses season totals. The "Excl. garbage time" and "Clutch time" views are compared with these same full-game averages. A dash means a team had no chances for that factor, for example no shots in clutch time, so it has no effect. Seasons before 2026-27 use the average of up to seven previous seasons plus that season's earlier games.
                             </p>
                           </div>
                         </div>
