@@ -72,13 +72,13 @@ const DATA_SCOPE_OPTIONS = [
 ]
 const VALID_DATA_SCOPE_OPTIONS = new Set(DATA_SCOPE_OPTIONS.map((option) => option.value))
 const VALID_ANALYSIS_VIEWS = new Set(['boxscore', 'factor', 'timeline'])
+const DEFAULT_ANALYSIS_VIEW = 'factor'
 const HIDDEN_SAVE_OPTION_MS = 8000
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ]
 const ANALYSIS_VIEW_OPTIONS = [
-  { value: 'boxscore', label: 'Box Score' },
   {
     value: 'factor',
     label: (
@@ -88,6 +88,7 @@ const ANALYSIS_VIEW_OPTIONS = [
       </>
     ),
   },
+  { value: 'boxscore', label: 'Box Score' },
   { value: 'timeline', label: 'Timeline' },
 ]
 const SCOPE_SHORT_LABELS = {
@@ -311,7 +312,7 @@ function FourFactor() {
   const [selectedGame, setSelectedGame] = useState('')
   const [pendingNavigationSelection, setPendingNavigationSelection] = useState(null)
   const factorType = 'eight_factors'
-  const [analysisView, setAnalysisView] = useState('boxscore')
+  const [analysisView, setAnalysisView] = useState(DEFAULT_ANALYSIS_VIEW)
   const [decomposition, setDecomposition] = useState(null)
   const [boxScore, setBoxScore] = useState(null)
   const [boxScoreLoading, setBoxScoreLoading] = useState(false)
@@ -475,7 +476,7 @@ function FourFactor() {
     if (navSeason) nextParams.set('season', navSeason)
     nextParams.set('game', navGameId)
     nextParams.set('scope', 'all')
-    nextParams.set('view', 'boxscore')
+    nextParams.set('view', DEFAULT_ANALYSIS_VIEW)
     setSearchParams(nextParams, { replace: true })
     setPendingNavigationSelection({
       season: navSeason,
@@ -486,7 +487,7 @@ function FourFactor() {
       homeAway: typeof navState.homeAway === 'string' ? navState.homeAway : '',
     })
     setSelectedDataScope('all')
-    setAnalysisView('boxscore')
+    setAnalysisView(DEFAULT_ANALYSIS_VIEW)
   }, [location.key, location.state, setSearchParams])
 
   useEffect(() => {
@@ -835,7 +836,7 @@ function FourFactor() {
 
   useEffect(() => {
     if (!selectedGame) return
-    const nextView = urlSelections.analysisView || 'boxscore'
+    const nextView = urlSelections.analysisView || DEFAULT_ANALYSIS_VIEW
     if (analysisView !== nextView) {
       setAnalysisView(nextView)
     }
@@ -1903,7 +1904,7 @@ function FourFactor() {
                       onClick={() => setGlossaryExpanded(!glossaryExpanded)}
                       aria-expanded={glossaryExpanded}
                     >
-                      <span>Glossary</span>
+                      <span>Glossary and Methodology</span>
                       <span className="ga-glossary-icon" aria-hidden="true">{glossaryExpanded ? '−' : '+'}</span>
                     </button>
 
@@ -1958,10 +1959,26 @@ function FourFactor() {
                               <strong>Four Factors Mode:</strong> Uses differentials (Home − Road) for each factor.
                             </p>
                             <p>
-                              <strong>Eight Factors Mode:</strong> Analyzes home and road team factors separately, measuring each from the league average. Starting in 2026-27, that average is a blend of last season and this season's games before this one, so it is steady early in the season and still keeps up with changes in the league. Earlier seasons use the average of up to seven previous seasons plus that season's earlier games.
+                              <strong>Eight Factors Mode:</strong> Analyzes home and road team factors separately, measuring each from the league average.
                             </p>
                             <p className="ga-model-formula">
                               Formula: <code>Predicted Rating Diff = Intercept + Σ(Coefficient × Factor Differential)</code>
+                            </p>
+                          </div>
+
+                          <div className="ga-glossary-group ga-glossary-group--full">
+                            <h3>How the League Averages Work</h3>
+                            <p>
+                              The league averages on this page (Lg Avg) use only games played before the date of this game. Starting in 2026-27, each one is a blend of this season so far and all of last season, including the playoffs:
+                            </p>
+                            <p className="ga-model-formula">
+                              Formula: <code>Lg Avg = (N × This Season + 300 × Last Season) / (N + 300)</code>
+                            </p>
+                            <p>
+                              N is the number of team-games played so far this season (each game counts as two). Last season carries most of the weight in the first few weeks, when this season's numbers are still jumpy. The two are about even after 150 games, around November 10, and last season is down to about 11% by the end of the regular season.
+                            </p>
+                            <p>
+                              Each season's average is the average of single-game values, so it can differ slightly from League Summary, which uses season totals. The "Excl. garbage time" and "Clutch time" views are compared with these same full-game averages. Seasons before 2026-27 use the average of up to seven previous seasons plus that season's earlier games.
                             </p>
                           </div>
                         </div>
