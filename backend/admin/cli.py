@@ -46,7 +46,7 @@ from typing import Any, Callable, Dict, Optional, TypeVar
 import pandas as pd
 
 # Data pulls
-from nba_api.stats.endpoints import leaguegamelog, boxscoresummaryv3, boxscoreadvancedv3, scoreboardv3
+from nba_api.stats.endpoints import leaguegamelog, boxscoresummaryv3, boxscoreadvancedv3, scheduleleaguev2, scoreboardv3
 
 # Import calculation functions for interpretation generation
 import sys
@@ -2346,8 +2346,8 @@ def _update_pbp_for_season_type(
                 print(f"[pbp]   [{idx}/{total}] {gid} FAIL ({err_msg})")
 
     if not fetched_frames:
-        print(f"[pbp] No new rows fetched for {season} ({season_type})")
-        return 1 if failed else 0
+        print(f"[pbp] No new rows fetched for {season} ({season_type}); failed={failed}")
+        return 0
 
     new_df = pd.concat(fetched_frames, ignore_index=True)
 
@@ -2392,7 +2392,9 @@ def _update_pbp_for_season_type(
     print(f"[pbp] Fetch summary: success={ok}, failed={failed}, pending={pending}")
     if repair_set:
         print(f"[pbp] Repair summary: repaired={len(repaired_ids)}, kept={repair_kept}")
-    return 1 if failed else 0
+    # A failed game does not fail the step: it is recorded for a retry, and the later
+    # steps must still run for all other games.
+    return 0
 
 
 def update_pbp_raw(
@@ -2699,10 +2701,90 @@ GAME_WARNING_TEXT = {
         "The NBA's play-by-play for this game isn't complete yet, so quarter, clutch and garbage-time "
         "numbers aren't available. Full-game team totals aren't affected.", True),
     "official": ("Some player minutes for this game may be wrong.", True),
+    "score": (
+        "The final score we have for this game doesn't match the NBA's schedule, so its numbers "
+        "may be wrong.", False),  # the update does not change stored rows, so this needs a repair by hand
     "minutes": (
         "Player minutes and plus-minus aren't available for {periods}, because the NBA's play-by-play "
         "doesn't show clearly who was on the court.", False),
 }
+
+
+# Schedule games that belong in team_game_logs, by game ID prefix (not preseason or All-Star).
+SCHEDULE_GAME_TYPES = {"002": "regular_season", "004": "playoffs", "005": "play_in", "006": "nba_cup_final"}
+# A missing game this recent makes the scheduler run the update again soon. For an
+# older one, the daily run is enough.
+MISSING_GAME_RETRY_DAYS = 3
+
+
+def _fetch_schedule_games(season: str, attempts: int = 3) -> Optional[Dict[str, Dict[str, Any]]]:
+    """Return {game_id: info} for all games on the NBA schedule, or None if it can't be read."""
+    def _do_fetch() -> pd.DataFrame:
+        return scheduleleaguev2.ScheduleLeagueV2(season=season, league_id="00", timeout=30).get_data_frames()[0]
+
+    for attempt in range(1, attempts + 1):
+        try:
+            df = _call_with_timeout(_do_fetch, timeout=60)
+            games: Dict[str, Dict[str, Any]] = {}
+            for row in df.to_dict("records"):
+                gid = _normalize_game_id(row.get("gameId"))
+                if not gid or gid[:3] not in SCHEDULE_GAME_TYPES:
+                    continue
+                games[gid] = {
+                    "game_id": gid,
+                    "date": pd.to_datetime(row["gameDate"]).strftime("%Y-%m-%d"),
+                    "home_team": str(row["homeTeam_teamTricode"] or ""),
+                    "road_team": str(row["awayTeam_teamTricode"] or ""),
+                    "home_pts": int(row["homeTeam_score"] or 0),
+                    "road_pts": int(row["awayTeam_score"] or 0),
+                    "game_type": SCHEDULE_GAME_TYPES[gid[:3]],
+                    "is_overtime": "OT" in str(row["gameStatusText"] or ""),
+                    "status": int(row["gameStatus"] or 0),
+                    "status_text": str(row["gameStatusText"] or "").strip(),
+                    "if_necessary": str(row.get("ifNecessary")).lower() == "true",
+                }
+            if games:
+                return games
+            error: Any = "empty schedule"
+        except Exception as e:
+            error = _short_error(e, 80)
+        print(f"[data-check] Schedule attempt {attempt}/{attempts} failed: {error}")
+        if attempt < attempts:
+            time.sleep(5 * attempt)
+    return None
+
+
+def _compare_with_schedule(
+    schedule: Dict[str, Dict[str, Any]], full: pd.DataFrame, today: str
+) -> tuple[list[Dict[str, Any]], list[Dict[str, Any]], Dict[str, str]]:
+    """Compare the game log (indexed by game_id) with the NBA schedule, for games before `today`.
+
+    Returns (final games that are not in the log, games that should be over but are not
+    marked final, {game_id: score difference}). Today's games can still be in progress.
+    """
+    missing, not_final, wrong_score = [], [], {}
+    for gid, game in sorted(schedule.items()):
+        if game["date"] >= today:
+            continue
+        if gid not in full.index:
+            if game["status"] == SCOREBOARD_FINAL_STATUS:
+                missing.append(game)
+            elif not game["if_necessary"]:
+                not_final.append(game)
+        elif game["status"] == SCOREBOARD_FINAL_STATUS:
+            # By team, because the schedule can swap home and road (NBA Cup final).
+            row = full.loc[gid]
+            ours = {row["team_abbreviation_home"]: row["pts_home"], row["team_abbreviation_road"]: row["pts_road"]}
+            nba = {game["home_team"]: game["home_pts"], game["road_team"]: game["road_pts"]}
+            if ours != nba:
+                wrong_score[gid] = "score is " + ", ".join(f"{t} {p:g}" for t, p in ours.items()) + (
+                    "; the NBA schedule has " + ", ".join(f"{t} {p}" for t, p in nba.items()))
+    return missing, not_final, wrong_score
+
+
+def _game_label(full: pd.DataFrame, gid: str) -> str:
+    g = full.loc[gid]
+    return f"{g['game_date']} {g['team_abbreviation_road']}@{g['team_abbreviation_home']} {gid}"
 
 
 def _game_warnings_path(repo_dir: Path, season: str) -> Path:
@@ -2718,6 +2800,8 @@ def check_game_data_cmd(
 ) -> int:
     """Find games with wrong or missing data and write the warnings that the website shows.
 
+    0. The NBA schedule: every final game is in the game log, with the same score. A
+       missing game is written to "missing_games", so that the website still lists it.
     1. Every game: the play-by-play has no gaps, and first half + second half equals
        the full-game box score.
     2. Games of the last `minutes_days` days, and games that already have a warning:
@@ -2725,8 +2809,9 @@ def check_game_data_cmd(
        in Q1-Q4 than in the official box score. If so, that box score is downloaded again.
 
     Games stay on the website. A warning goes away when the game passes these checks.
-    Prints one "[data-check] PROBLEM" line per game. With `state_file`, games already
-    reported there are printed as KNOWN. Always returns 0: this is a report.
+    Prints one "[data-check] MISSING" or "[data-check] PROBLEM" line per game. With
+    `state_file`, games already reported there are printed as KNOWN, and a reported game
+    that is now fine is printed once as FIXED. Always returns 0: this is a report.
     """
     from services import pbp_boxscore
 
@@ -2738,13 +2823,27 @@ def check_game_data_cmd(
 
     warnings_path = _game_warnings_path(repo_dir, season)
     try:
-        previous = set(json.loads(warnings_path.read_text(encoding="utf-8"))["games"])
+        previous_file = json.loads(warnings_path.read_text(encoding="utf-8"))
+        previous = set(previous_file["games"])
     except (OSError, ValueError, KeyError):
-        previous = set()
+        previous_file, previous = {}, set()
 
     full, h1, h2 = load(""), load("h1_"), load("h2_")
     # game_id -> (kind, periods for the website text, detail for the report)
     problems: Dict[str, tuple[str, str, str]] = {}
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    schedule = _fetch_schedule_games(season)
+    if schedule is None:
+        print("[data-check] SCHEDULE_FAILED could not read the NBA schedule, so missing games were not checked")
+        missing = [g for g in previous_file.get("missing_games", []) if g["game_id"] not in full.index]
+        not_final, wrong_score = [], {}
+    else:
+        missing, not_final, wrong_score = _compare_with_schedule(schedule, full, today)
+    retry_from = (datetime.now() - timedelta(days=MISSING_GAME_RETRY_DAYS)).strftime("%Y-%m-%d")
+    for game in missing + not_final:
+        if game["date"] >= retry_from:
+            _record_incomplete_game("schedule", game["game_id"], "on the NBA schedule, but not in the game log")
 
     start_year = _season_start_year_from_str(season)
     for season_type in ("regular", "playoffs"):
@@ -2764,6 +2863,9 @@ def check_game_data_cmd(
         worst = row.abs().sort_values(ascending=False).head(3).index
         detail = "halves do not add up to the box score: " + ", ".join(f"{c} {int(row[c]):+d}" for c in worst if row[c])
         problems[gid] = ("stats", "", f"{problems[gid][2]}; {detail}" if gid in problems else detail)
+
+    for gid, detail in wrong_score.items():
+        problems[gid] = ("score", "", detail)
 
     # The website cannot reach the NBA rotation feed, so test the path that it uses.
     def _no_rotation(_game_id: str) -> dict:
@@ -2826,19 +2928,44 @@ def check_game_data_cmd(
         text, under_review = GAME_WARNING_TEXT[kind]
         games[gid] = {"message": text.format(periods=periods), "under_review": under_review}
     warnings_path.parent.mkdir(parents=True, exist_ok=True)
-    warnings_path.write_text(json.dumps({"season": season, "games": games}, indent=2) + "\n", encoding="utf-8")
+    site_fields = ("game_id", "date", "home_team", "road_team", "home_pts", "road_pts", "game_type", "is_overtime")
+    missing_games = [{k: g[k] for k in site_fields} for g in missing]
+    warnings_path.write_text(
+        json.dumps({"season": season, "games": games, "missing_games": missing_games}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # State file: one line per reported game, "<game_id>" or "missing:<game_id>".
+    found: Dict[str, tuple[str, str]] = {}
+    for game in missing:
+        found[f"missing:{game['game_id']}"] = (
+            "MISSING", f"{game['date']} {game['road_team']}@{game['home_team']} {game['game_id']}: "
+            f"final ({game['road_pts']}-{game['home_pts']}), but not in our data")
+    for game in not_final:
+        found[f"missing:{game['game_id']}"] = (
+            "MISSING", f"{game['date']} {game['road_team']}@{game['home_team']} {game['game_id']}: "
+            f"was scheduled, but the NBA has not marked it final ({game['status_text'] or 'no status'}); "
+            "it may be postponed")
+    for gid, (_, _, detail) in sorted(problems.items()):
+        found[gid] = ("PROBLEM", f"{_game_label(full, gid)}: {detail}")
 
     known: set[str] = set()
     state_path = Path(state_file) if state_file else None
     if state_path and state_path.exists():
         known = set(state_path.read_text(encoding="utf-8").split())
-    for gid, (_, _, detail) in sorted(problems.items()):
-        g = full.loc[gid]
-        label = f"{g['game_date']} {g['team_abbreviation_road']}@{g['team_abbreviation_home']} {gid}"
-        print(f"[data-check] {'KNOWN' if gid in known else 'PROBLEM'} {label}: {detail}")
+    for key, (status, text) in found.items():
+        print(f"[data-check] {'KNOWN' if key in known else status} {text}")
+    still_open = set(found)
+    for key in sorted(known - still_open):
+        gid = key.split(":")[-1]
+        if gid in full.index:
+            print(f"[data-check] FIXED {_game_label(full, gid)}")
+        elif schedule is None:
+            still_open.add(key)  # not checked in this run
     if state_path:
-        state_path.write_text("\n".join(sorted(known | set(problems))) + "\n", encoding="utf-8")
-    print(f"[data-check] {season}: games={len(full)}, minutes checked={len(to_check)}, problems={len(problems)}")
+        state_path.write_text("".join(f"{key}\n" for key in sorted(still_open)), encoding="utf-8")
+    print(f"[data-check] {season}: games={len(full)}, minutes checked={len(to_check)}, "
+          f"problems={len(problems)}, missing={len(missing) + len(not_final)}")
     return 0
 
 

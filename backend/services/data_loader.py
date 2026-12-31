@@ -174,8 +174,16 @@ async def load_contributions(season: str, data_scope: str = "all") -> Optional[d
     return await fetch_json(url)
 
 
+MISSING_GAME_MESSAGE = (
+    "The NBA's data for this game isn't complete yet, so there's no analysis. "
+    "We keep checking, and this page updates when it's available."
+)
+
+
 async def load_game_warnings(season: str) -> dict:
-    """Games with known data problems: {game_id: {"message", "under_review"}}.
+    """Known data problems: {"games": {game_id: {"message", "under_review"}}, "missing_games": [...]}.
+
+    "missing_games" are final games that are not in the game log yet.
 
     Written by `check-game-data` in the nightly update. Most seasons have no file.
     """
@@ -184,8 +192,8 @@ async def load_game_warnings(season: str) -> dict:
     if cached is not None:
         return cached
     data = await fetch_json(f"{DATA_BASE_URL}/data_quality/game_warnings_{season}.json")
-    warnings = data.get("games") if isinstance(data, dict) else None
-    warnings = warnings if isinstance(warnings, dict) else {}
+    data = data if isinstance(data, dict) else {}
+    warnings = {"games": data.get("games") or {}, "missing_games": data.get("missing_games") or []}
     set_cached(cache_key, warnings)
     return warnings
 
@@ -437,7 +445,9 @@ async def get_games_list(season: str, data_scope: str = "all") -> list:
     for _, row in games_df.iterrows():
         game_id = str(row["game_id"]).zfill(10)
         date_str = row["game_date"].strftime("%Y-%m-%d") if pd.notna(row["game_date"]) else ""
-        warning = game_warnings.get(game_id) or {}
+        # The page shows its own message for a game without the advanced box score.
+        incomplete = advanced_ids is not None and game_id not in advanced_ids
+        warning = {} if incomplete else game_warnings["games"].get(game_id) or {}
         games.append({
             "game_id": game_id,
             "date": date_str,
@@ -447,11 +457,28 @@ async def get_games_list(season: str, data_scope: str = "all") -> list:
             "home_pts": int(row["pts"]) if pd.notna(row["pts"]) else 0,
             "road_pts": int(row["opp_pts"]) if pd.notna(row["opp_pts"]) else 0,
             "is_overtime": overtime_lookup.get(game_id, False),
-            "data_incomplete": advanced_ids is not None and game_id not in advanced_ids,
+            "data_incomplete": incomplete,
             "data_warning": warning.get("message"),
             "data_under_review": bool(warning.get("under_review")),
             "label": f"{date_str}: {row['opponent']} @ {row['team']}"
         })
+
+    # Final games that are not in our data yet: list them with the score and a message,
+    # so that a game is never just missing. The other scopes list only games with data.
+    if scope == "all":
+        listed = {game["game_id"] for game in games}
+        missing = [game for game in game_warnings["missing_games"] if game["game_id"] not in listed]
+        for game in missing:
+            games.append({
+                **game,
+                "data_incomplete": True,
+                "data_missing": True,
+                "data_warning": MISSING_GAME_MESSAGE,
+                "data_under_review": True,
+                "label": f"{game['date']}: {game['road_team']} @ {game['home_team']}",
+            })
+        if missing:
+            games.sort(key=lambda game: game["date"], reverse=True)
 
     return games
 

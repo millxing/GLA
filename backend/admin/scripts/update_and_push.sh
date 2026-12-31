@@ -59,12 +59,18 @@ report_line() {
     printf "%s | %s | %s\n" "$(date '+%Y-%m-%d %H:%M:%S')" "$status" "$details" >> "$REPORT_FILE"
 }
 
+notify() {
+    osascript -e 'on run argv' -e 'display notification (item 2 of argv) with title (item 1 of argv)' -e 'end run' \
+        "$1" "$2" >/dev/null 2>&1 || true
+}
+
 on_error() {
     local exit_code="$?"
     report_line "FAILED" "${CURRENT_STEP} failed (exit=${exit_code})"
     exit "$exit_code"
 }
 
+# This trap also fires after "set +e". For a command that may fail, use: command || VAR=$?
 trap on_error ERR
 
 # The ERR trap is not inherited by shell functions (and set -E misfires inside
@@ -361,9 +367,10 @@ run_build_states() {
             set -e
 
             if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
-                rm -f "$missing_ids_file"
-                echo "[error] build-pbp-game-states failed for phase=$phase game_id=$gid (exit $rc)"
-                exit "$rc"
+                # One bad game must not stop the update for the other games.
+                echo "[error] build-pbp-game-states failed for phase=$phase game_id=$gid (exit $rc); continuing"
+                report_line "WARN" "Game timeline could not be built for $gid (exit=$rc); continuing with the other games"
+                printf "game_states\t%s\tbuild failed (exit=%s)\n" "$gid" "$rc" >> "$INCOMPLETE_GAMES_FILE"
             fi
             if [ "$rc" -eq 2 ]; then
                 echo "[warn] build-pbp-game-states completed with validation mismatches for phase=$phase game_id=$gid"
@@ -515,9 +522,18 @@ if [ "$ENABLE_BOX_SCORE_TRADITIONAL_V3" = "1" ]; then
         echo "[dry-run] Skipping BoxScoreTraditionalV3 update"
         report_line "SKIPPED" "BoxScoreTraditionalV3 update skipped due to dry run"
     else
-        run_step \
-            "Update BoxScoreTraditionalV3 (players/teams/starter_bench) for $SEASON" \
-            "$ENV_PYTHON" "$PROJECT_DIR/backend/admin/download_boxscore_traditional_v3.py" --season "$SEASON" --repo-dir "$REPO_DIR" --include-today
+        # Exit code 1 or 2: some games failed. The others are saved, and the next run
+        # downloads the failed ones, so the rest of the update must go on.
+        CURRENT_STEP="Update BoxScoreTraditionalV3 (players/teams/starter_bench) for $SEASON"
+        report_line "START" "$CURRENT_STEP"
+        BOX_EXIT=0
+        "$ENV_PYTHON" "$PROJECT_DIR/backend/admin/download_boxscore_traditional_v3.py" --season "$SEASON" --repo-dir "$REPO_DIR" --include-today || BOX_EXIT=$?
+        if [ "$BOX_EXIT" -eq 0 ]; then
+            report_line "SUCCESS" "$CURRENT_STEP"
+        else
+            report_line "WARN" "Some player box scores could not be downloaded (exit=$BOX_EXIT); continuing with the other games"
+            printf "box_score\tplayer-box-scores\tdownload failed (exit=%s)\n" "$BOX_EXIT" >> "$INCOMPLETE_GAMES_FILE"
+        fi
     fi
 else
     echo "[run] BoxScoreTraditionalV3 update disabled; skipping"
@@ -528,7 +544,6 @@ echo "[run] Updating raw PBP for $SEASON (regular + playoffs)"
 CURRENT_STEP="Update raw PBP (regular + playoffs) for $SEASON"
 report_line "START" "$CURRENT_STEP"
 PBP_EXIT=0
-set +e
 "$ENV_PYTHON" -m backend.admin.cli \
     --repo-dir "$REPO_DIR" \
     update-pbp-raw \
@@ -536,9 +551,7 @@ set +e
     --phase both \
     --target-source "$PBP_TARGET_SOURCE" \
     --no-backup \
-    $([ "$DRY_RUN" = "1" ] && echo "--dry-run")
-PBP_EXIT=$?
-set -e
+    $([ "$DRY_RUN" = "1" ] && echo "--dry-run") || PBP_EXIT=$?
 if [ "$PBP_EXIT" -eq 0 ]; then
     report_line "SUCCESS" "$CURRENT_STEP"
 else
@@ -631,28 +644,41 @@ fi
 
 # Compare the finished data with the official box score. Games with a problem stay on
 # the website with a warning (data_quality/game_warnings_<season>.json, part of the
-# commit below). New problems also go to the report and to a Mac notification.
+# commit below). It also compares our games with the NBA schedule: a final game that is
+# not in our data is listed on the website without an analysis. New problems, missing
+# games and fixed games also go to the report and to a Mac notification.
 if [ "$DRY_RUN" != "1" ]; then
     CURRENT_STEP="Check game data against the box score for $SEASON"
     report_line "START" "$CURRENT_STEP"
-    set +e
-    DATA_CHECK_OUTPUT="$("$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" check-game-data --season "$SEASON" --state-file "$UPDATE_STATE_DIR/reported_data_problems_${SEASON}.txt" 2>&1)"
-    DATA_CHECK_EXIT=$?
-    set -e
+    DATA_CHECK_EXIT=0
+    DATA_CHECK_OUTPUT="$("$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" check-game-data --season "$SEASON" --state-file "$UPDATE_STATE_DIR/reported_data_problems_${SEASON}.txt" 2>&1)" || DATA_CHECK_EXIT=$?
     printf "%s\n" "$DATA_CHECK_OUTPUT"
     if [ "$DATA_CHECK_EXIT" -ne 0 ]; then
         report_line "WARN" "Game data check could not run (exit=${DATA_CHECK_EXIT})"
+        notify "Extra Pass: data check failed" "Missing games were not checked. See reports/update${REPORT_DATE}.txt"
     else
         report_line "SUCCESS" "$CURRENT_STEP"
     fi
-    NEW_PROBLEMS="$(printf "%s\n" "$DATA_CHECK_OUTPUT" | grep '^\[data-check\] PROBLEM ' | sed 's/^\[data-check\] PROBLEM //' || true)"
-    if [ -n "$NEW_PROBLEMS" ]; then
-        while IFS= read -r problem_line; do
-            report_line "WARN" "Game data problem: $problem_line"
-        done <<< "$NEW_PROBLEMS"
-        PROBLEM_COUNT="$(printf "%s\n" "$NEW_PROBLEMS" | grep -c .)"
-        osascript -e "display notification \"$PROBLEM_COUNT game(s) have data problems. See reports/update${REPORT_DATE}.txt\" with title \"Extra Pass data check\"" >/dev/null 2>&1 || true
+    if printf "%s\n" "$DATA_CHECK_OUTPUT" | grep -q '^\[data-check\] SCHEDULE_FAILED '; then
+        report_line "WARN" "Could not read the NBA schedule, so missing games were not checked"
+        notify "Extra Pass: schedule check failed" "Missing games were not checked. See reports/update${REPORT_DATE}.txt"
     fi
+    # Report lines and one notification for each kind of result (KNOWN lines are skipped).
+    report_check_results() {
+        local kind="$1" status="$2" label="$3" title="$4"
+        local lines line count
+        lines="$(printf "%s\n" "$DATA_CHECK_OUTPUT" | sed -n "s/^\[data-check\] ${kind} //p")"
+        [ -n "$lines" ] || return 0
+        while IFS= read -r line; do
+            report_line "$status" "$label: $line"
+        done <<< "$lines"
+        count="$(printf "%s\n" "$lines" | grep -c .)"
+        # For example "2026-12-30 HOU@GSW, 2026-12-30 LAL@SAC"
+        notify "$title ($count)" "$(printf "%s\n" "$lines" | awk '{printf "%s%s %s", (NR > 1 ? ", " : ""), $1, $2}')"
+    }
+    report_check_results MISSING WARN "Game missing from our data" "Extra Pass: games missing"
+    report_check_results PROBLEM WARN "Game data problem" "Extra Pass: data problems"
+    report_check_results FIXED INFO "Game fixed" "Extra Pass: games fixed"
 fi
 
 # Commit/push data updates immediately (before interpretations)
@@ -730,10 +756,8 @@ if [ "$ENABLE_INTERPRETATIONS" = "1" ]; then
     INTERP_MSG="Update ${SEASON} interpretations (${TODAY})"
     CURRENT_STEP="Commit and push interpretation updates to GitHub (message: $INTERP_MSG)"
     report_line "START" "$CURRENT_STEP"
-    set +e
-    "$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" commit-and-push --message "$INTERP_MSG" $([ "$DRY_RUN" = "1" ] && echo "--dry-run")
-    INTERP_COMMIT_EXIT=$?
-    set -e
+    INTERP_COMMIT_EXIT=0
+    "$ENV_PYTHON" -m backend.admin.cli --repo-dir "$REPO_DIR" commit-and-push --message "$INTERP_MSG" $([ "$DRY_RUN" = "1" ] && echo "--dry-run") || INTERP_COMMIT_EXIT=$?
     if [ "$INTERP_COMMIT_EXIT" -eq 0 ]; then
         report_line "SUCCESS" "$CURRENT_STEP"
         if [ "$DRY_RUN" != "1" ]; then

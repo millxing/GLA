@@ -549,6 +549,8 @@ function FourFactor() {
     return games.find((game) => normalizeGameId(game.game_id) === gameId) || null
   }, [games, selectedGame])
   const selectedGameIncomplete = Boolean(selectedGameInfo?.data_incomplete)
+  // Only the final score is known: show the scoreboard and the message, and no results
+  const selectedGameMissing = Boolean(selectedGameInfo?.data_missing)
 
   useEffect(() => {
     if (!pendingNavigationSelection || games.length === 0) return
@@ -623,7 +625,9 @@ function FourFactor() {
         const matchedGame = filteredGames.find((game) => normalizeGameId(game.game_id) === normalizeGameId(prev))
         if (matchedGame) return matchedGame.game_id
       }
-      return filteredGames.length > 0 ? filteredGames[0].game_id : ''
+      // Start on the newest game that has an analysis
+      const defaultGame = filteredGames.find((game) => !game.data_incomplete) || filteredGames[0]
+      return defaultGame ? defaultGame.game_id : ''
     })
   }, [selectedMonth, filteredGames, pendingNavigationSelection, urlSelections.gameId])
 
@@ -1327,7 +1331,7 @@ function FourFactor() {
       : analysisView === 'boxscore' ? (boxScoreLoading || boxScoreIsStale)
         : (timelineLoading || timelineIsStale)
   )
-  const showResults = Boolean(selectedGame || hasContent)
+  const showResults = !selectedGameMissing && Boolean(selectedGame || hasContent)
 
   // While a new season/month resolves, the selects keep showing the previous choice
   // instead of flashing "Select month…/Select game…" over the still-visible old game.
@@ -1600,9 +1604,9 @@ function FourFactor() {
         <div className="ga-results">
           {selectedGameIncomplete && !loading && (
             <div className="ga-notice ga-notice--warning">
-              <strong>Data incomplete.</strong> NBA.com hasn&apos;t published the advanced box score
-              for this game yet, so possession-based stats and the factor analysis aren&apos;t available.
-              They&apos;ll appear automatically after the next nightly data update.
+              <strong>Data incomplete.</strong>{' '}
+              {selectedGameInfo.data_warning ||
+                "NBA.com hasn't published the advanced box score for this game yet, so possession-based stats and the factor analysis aren't available. They'll appear automatically after the next nightly data update."}
             </div>
           )}
 
@@ -1615,7 +1619,7 @@ function FourFactor() {
             </div>
           )}
 
-          {error && !(selectedGameIncomplete && error === 'Game not found in contributions') && (
+          {error && !selectedGameMissing && !(selectedGameIncomplete && error === 'Game not found in contributions') && (
             <div className="error">{error}</div>
           )}
 

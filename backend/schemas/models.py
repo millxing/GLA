@@ -14,6 +14,7 @@ class GameItem(BaseModel):
     road_pts: int
     is_overtime: bool = False
     data_incomplete: bool = False
+    data_missing: bool = False  # Final game that isn't in our data yet: only the score is known
     data_warning: Optional[str] = None  # Shown on the game page when the source data has a known problem
     data_under_review: bool = False  # True when a corrected copy is looked for every night
     label: str

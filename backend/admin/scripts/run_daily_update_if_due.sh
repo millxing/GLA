@@ -18,6 +18,9 @@ LOCK_PID_FILE="$LOCK_DIR/pid"
 UPDATE_STATE_DIR="${GLA_UPDATE_STATE_DIR:-$HOME/Library/Application Support/GLA/nba-data-update}"
 RETRY_MARKER="$UPDATE_STATE_DIR/retry_needed"
 MAX_AUTO_RUNS_PER_DAY="${MAX_AUTO_RUNS_PER_DAY:-48}"
+# When the updater keeps failing, no data check runs, so tell the user (once a day,
+# from this automatic run on; one or two failures are often only a network problem).
+NOTIFY_AFTER_AUTO_RUNS="${NOTIFY_AFTER_AUTO_RUNS:-3}"
 
 now_hour="$(date +%H)"
 today="$(date +%Y%m%d)"
@@ -25,6 +28,11 @@ report_file="$REPORTS_DIR/update${today}.txt"
 
 log_line() {
     (printf "%s | %s\n" "$(date '+%Y-%m-%d %H:%M:%S')" "$1" >> "$LOG_FILE") 2>/dev/null || true
+}
+
+notify() {
+    osascript -e 'on run argv' -e 'display notification (item 2 of argv) with title (item 1 of argv)' -e 'end run' \
+        "$1" "$2" >/dev/null 2>&1 || true
 }
 
 mkdir -p "$REPORTS_DIR"
@@ -72,6 +80,7 @@ if [ "${FORCE_RUN:-0}" != "1" ]; then
     if [ "$runs" -ge "$MAX_AUTO_RUNS_PER_DAY" ]; then
         if [ ! -f "${runs_file}.stopped" ]; then
             : > "${runs_file}.stopped"
+            notify "Extra Pass: updates stopped for today" "$runs runs, still not complete. The next try is at 6:00 tomorrow."
             log_line "WARNING: stopped automatic runs for $today after $runs runs ($reason). The 6:00 run tomorrow tries again; FORCE_RUN=1 runs now."
             printf "%s | WARN | Stopped automatic runs after %s runs today (%s). The 6:00 run tomorrow tries again.\n" \
                 "$(date '+%Y-%m-%d %H:%M:%S')" "$runs" "$reason" >> "$report_file" 2>/dev/null || true
@@ -83,4 +92,12 @@ if [ "${FORCE_RUN:-0}" != "1" ]; then
     log_line "Starting updater ($reason; automatic run $runs of max $MAX_AUTO_RUNS_PER_DAY today)"
 fi
 
-/bin/bash "$UPDATER"
+exit_code=0
+/bin/bash "$UPDATER" || exit_code=$?
+if [ "$exit_code" -ne 0 ] && [ "${FORCE_RUN:-0}" != "1" ] && [ "$runs" -ge "$NOTIFY_AFTER_AUTO_RUNS" ] \
+    && [ ! -f "${runs_file}.failure_notice" ]; then
+    : > "${runs_file}.failure_notice"
+    log_line "WARNING: the updater failed (exit=$exit_code, automatic run $runs today)"
+    notify "Extra Pass: update keeps failing" "The website may be missing games. See reports/update${today}.txt"
+fi
+exit "$exit_code"

@@ -64,7 +64,7 @@ class IncompleteGamesFileTests(unittest.TestCase):
 
     def test_failed_pbp_fetch_is_recorded(self):
         rc = self._run_pbp(None, fetch_error="timeout\nafter 12s")
-        self.assertEqual(rc, 1)
+        self.assertEqual(rc, 0)  # one failed game must not stop the steps for other games
         lines = self._lines()
         self.assertEqual(lines, [["pbp", NEW_GAME, "fetch failed: timeout after 12s"]])
 
