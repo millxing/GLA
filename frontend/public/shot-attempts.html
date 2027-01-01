@@ -55,6 +55,7 @@ tfoot .t{padding-left:6px}
 #tip .k{font-weight:700}#tip .up{color:#6ee79a}#tip .dn{color:#ff9d9d}
 summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0;width:fit-content}summary:focus-visible{outline:2px solid var(--focus)}
 details{margin-bottom:10px}dl{margin:6px 0 10px}dt{font-weight:600;color:var(--ink);margin-top:10px}dd{margin:0}dd .k{font-weight:600}dd .up{color:#15803d}dd .dn{color:#b91c1c}
+.link{padding:0;color:#1d4ed8;text-decoration:underline}
 .notes p{margin:0 0 8px}.notes b{color:var(--ink)}
 @media(max-width:1240px){.wrap{overflow:auto;max-height:84vh;max-height:84dvh;border-block:1px solid var(--line)}table{min-width:1210px}}
 @media(max-width:600px){main{padding:22px 16px 36px}td,.t button{font-size:15px}.seg{width:100%}.seg button{flex:1;padding:9px 6px}}
@@ -76,7 +77,7 @@ details{margin-bottom:10px}dl{margin:6px 0 10px}dt{font-weight:600;color:var(--i
   <details><summary>What each column means</summary><dl id="means"></dl><p>A team can also be green or red on attempts because of extra shots from offensive rebounds and turnovers, not just style.</p></details>
   <p><b>Green is good on both sides.</b> On defense, green means opponents got fewer points from attempts or accuracy than average. In the points view, each row adds up to Net, apart from rounding. The totals have their own color scales: Off and Def share one, and Net has another.</p>
   <p><b>A red attempts cell is often just style.</b> Teams that take more 3s usually take fewer 2s. Accuracy is the better guide to shooting quality, though opponents' accuracy on 3s and free throws can include a lot of luck.</p>
-  <p><b>Accuracy is measured in points gained, not percentage.</b> A team that takes more 3s can rank ahead of a team with a slightly better 3P%, because its edge pays off on more shots. To compare percentages, switch to Actual stats.</p>
+  <p><b>Accuracy is measured in points gained, not percentage.</b> A team that takes more 3s can rank ahead of a team with a slightly better 3P%, because its edge pays off on more shots. To compare percentages, click <button id="to-raw" class="link">Show actual stats</button>. For current numbers or other dates, see <a href="https://nbaextrapass.xyz/league-summary?view=shooting&amp;season=2026-27&amp;scope=all&amp;range=season">League Summary: Shooting</a>.</p>
   <p>More NBA team and game analysis at <a href="https://nbaextrapass.xyz/">nbaextrapass.xyz</a>.</p>
 </div>
 </main>
@@ -194,6 +195,7 @@ $('thead').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse'
 $('thead').addEventListener('focusin', e => { if (e.target.matches('[data-s]:focus-visible')) explain(e.target.dataset.s); });
 $('thead').addEventListener('focusout', hide);
 $('#means').innerHTML = COLS.map(c => { const [up, down] = MEANS[c.id]; return `<dt>${long(c)}</dt><dd>${down ? `<span class="k up">Green:</span> ${up} <span class="k dn">Red:</span> ${down}` : up}</dd>`; }).join('');
+$('#to-raw').onclick = () => { mode = 'raw'; draw(); $('.bar').scrollIntoView(); $('#m-raw').focus({preventScroll: true}); };
 $('#m-pts').onclick = () => { mode = 'pts'; draw(); };
 $('#m-raw').onclick = () => { mode = 'raw'; draw(); };
 draw();
