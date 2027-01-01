@@ -78,6 +78,7 @@ Frontend (`frontend/src/`):
 - `App.jsx` – React Router routes: `/`, `four-factor` (GA), `league-summary`, `trends`, `contribution-analysis`, `blog`, `blog/:slug`
 - `api.js` – API client functions
 - `pages/` – page components; `components/` – shared UI (`Layout.jsx`, `GameTimeline.jsx`, ...)
+- `../public/shot-attempts.html` – standalone page (https://nbaextrapass.xyz/shot-attempts.html), not part of the React app. It is a fixed snapshot (data through 2026-12-31) and does not update nightly. To update it, run `drafts/point_differential/make_table.py <date> --html` and copy the output over this file (the script is only on this Mac and in Dropbox).
 - `hooks/usePersistedState.js` – state saved in localStorage
 - Charts use Recharts.
 
@@ -97,6 +98,9 @@ Data flow:
 - `admin/cli.py` pipeline and model coefficients: 0–1 proportions (eFG% = 0.545).
 - `services/calculations.py` and the GA page: 0–100 percentages (eFG% = 54.5).
 - Model coefficients are trained on 0–1 differentials. Multiply by 100 for display.
+
+**Shooting efficiency**
+- Report shooting efficiency as eFG% only, for teams and players. Never use true shooting (TS%), in analysis, reports, drafts or the app. (User rule, 2026-12-30.)
 
 **Game IDs**
 - Game IDs are 10-digit zero-padded strings, for example `"0022400062"`.
@@ -128,7 +132,9 @@ Data flow:
   - **Small difference left:** in 53 older standard-format 2025-26 games, steal and block rows have `actionType` = null instead of `''`. Filter with `actionType.isna() | (actionType == '')`.
   - **Score check note:** the last scored row of a PBP game can show an old score, because corrected events are sometimes appended with stale scores. To check a game, compare the highest scores (`_pbp_max_score_mismatch`), not the last row. Example: on 2026-12-11 the feed for `0022601227` was complete (93-110) but ended with a Q3 "Instant Replay" row with the score 51-78. The recent-game check then used the last row, so the game was held back. Since 2026-12-11 all checks use the highest scores.
   - `PBPdata/api_pbpv3/regular/api_pbpv3_2025.csv` still has 796 CDN-format games. It is only a fallback source.
-- **PBP shot coordinates are not consistent across seasons (found 2026-12-12).** In `PBPdata/nbastatsv3/regular`, the distances of above-the-break threes (from `xLegacy`, `yLegacy`) are about 0.25 ft longer in 2017-18 through 2025-26 than in the seasons before. In 2026-27 they are about 0.25 ft shorter again. The shift is the same at every percentile (1st percentile: 23.92 ft in 2016-17, 24.15 to 24.22 ft in 2017-18 to 2025-26, 24.04 ft in 2026-27), so it is most probably a measurement change, not a change in play (inference, not confirmed by the NBA). `shotDistance` is the rounded coordinate distance, so it has the same breaks. Effect: a share with a fixed distance limit jumps at the breaks. Example: non-corner threes from 27+ ft are 13.4% of threes in 2016-17, 19.4% in 2017-18, 25.8% in 2025-26 and 20.7% in 2026-27. Compare distance shares only inside one period (before 2017-18, 2017-18 to 2025-26, 2026-27). Also, corner threes shorter than about 23.5 ft have `shotDistance` = 0 (11% to 16% of threes); use the coordinates for them. The corner share (`|xLegacy| >= 218` and `yLegacy <= 95`) changes by less than 0.5 points when the limit moves, so it is safe.
+- **Shot distance breaks in regular-season PBP (checked 2026-12-26).** Use `hypot(xLegacy, yLegacy) / 10` in feet before grouping attempts. Keep the recorded shot value for twos vs. threes, falling back to the description when the value is missing or 0. Some descriptions omit 3PT (112 threes in games 0022600265 and 0022601206). Nonzero `shotDistance` on threes rounds to whole feet. Some corner threes have distance 0 despite usable coordinates (3,884 of 34,416 total threes through 2026-12-25).
+  - Share of all threes at least 27 feet away in 2016-17, 2017-18, 2025-26 and 2026-27 through Dec 25 (only the last season is partial) was 8.5%, 12.5%, 17.4% and 13.5% by coordinates, versus 13.4%, 19.4%, 25.8% and 19.9% by rounded distance. Median non-corner distances were 25.36, 25.70, 26.03 and 25.74 feet. Median absolute lateral position on corner threes moved the other way (23.3, 22.9, 23.0 and 23.4 feet). Corner definition is `abs(xLegacy) >= 218 and yLegacy <= 95`. Treat 2017-18 and 2026-27 as possible measurement changes. The cause is unconfirmed. Avoid a uniform correction.
+  - **Near-rim data** also have breaks. Exactly (0, 0) accounted for 31.9% of twos in 2009-10, 0% in 2010-11, 0.06% in 2019-20 and 4.38% in 2020-21. Avoid comparing narrow rim bands across these breaks or assuming all zeros are missing.
 - **xRAPM (player ratings; not on the website or in the nightly update).** Status on 2026-12-07:
   - The scoring bugs (threes counted as 2, possessions given to the fouling team, half-scale units) and the lineup bugs were fixed in code on 2026-11-08. See `XRAPM_SCORING_REPAIR_REPORT.md` and `reports/XRAPM_LINEUP_REPAIR_20261108.md`.
   - `backend/admin/xrapm/`, its tests and `research/xrapm_v2/` are committed (2026-12-10, `1eeedbf6`).
