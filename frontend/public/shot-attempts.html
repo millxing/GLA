@@ -43,8 +43,8 @@ thead .t{z-index:4}
 tr.s .t button{text-align:left;padding-left:6px}
 .t button{width:100%;text-align:left;font-weight:500;padding:5px 6px;white-space:nowrap;font-size:16px}
 .net{font-weight:700}
-tbody tr:hover .t,tbody tr:hover .r,tbody tr:hover .sum{background:var(--hover)}
-tr.pick .t,tr.pick .r,tr.pick .sum,tbody tr.pick:hover .t,tbody tr.pick:hover .r,tbody tr.pick:hover .sum{background:var(--pick)}
+tbody tr:hover .t,tbody tr:hover .r{background:var(--hover)}
+tr.pick .t,tr.pick .r,tbody tr.pick:hover .t,tbody tr.pick:hover .r{background:var(--pick)}
 tr.pick .t button{font-weight:700}
 tbody td[data-c]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 tfoot td{box-shadow:inset 0 2px var(--ink);font-weight:600;font-size:15px;color:var(--ink2)}
@@ -74,7 +74,7 @@ details{margin-bottom:10px}dl{margin:6px 0 10px}dt{font-weight:600;color:var(--i
 <div class="wrap"><table><colgroup></colgroup><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
 <div class="notes">
   <details><summary>What each column means</summary><dl id="means"></dl><p>A team can also be green or red on attempts because of extra shots from offensive rebounds and turnovers, not just style.</p></details>
-  <p><b>Green is good on both sides.</b> On defense, green means opponents got fewer points from attempts or accuracy than average. In the points view, each row adds up to Net, apart from rounding.</p>
+  <p><b>Green is good on both sides.</b> On defense, green means opponents got fewer points from attempts or accuracy than average. In the points view, each row adds up to Net, apart from rounding. The totals have their own color scales: Off and Def share one, and Net has another.</p>
   <p><b>A red attempts cell is often just style.</b> Teams that take more 3s usually take fewer 2s. Accuracy is the better guide to shooting quality, though opponents' accuracy on 3s and free throws can include a lot of luck.</p>
   <p><b>Accuracy is measured in points gained, not percentage.</b> A team that takes more 3s can rank ahead of a team with a slightly better 3P%, because its edge pays off on more shots. To compare percentages, switch to Actual stats.</p>
   <p>More NBA team and game analysis at <a href="https://nbaextrapass.xyz/">nbaextrapass.xyz</a>.</p>
@@ -106,7 +106,10 @@ const MEANS = {
   def: ['Points allowed per 100 possessions. Adds up the six defense columns.'],
   net: ['Point differential per 100 possessions: offense plus defense.'],
 };
-const MAX = Math.max(...D.teams.flatMap(t => COLS.filter(c => !c.total).map(c => Math.abs(t.pts[c.id]))));
+// Three color scales: the 12 parts share one, Off and Def share one, Net has its own.
+const scale = c => c.id === 'net' ? 'net' : c.total ? 'total' : 'part';
+const MAX = {};
+for (const c of COLS) for (const t of D.teams) MAX[scale(c)] = Math.max(MAX[scale(c)] || 0, Math.abs(t.pts[c.id]));
 let mode = 'pts', sort = {id: 'net', best: true}, picked = new Set();
 const $ = s => document.querySelector(s);
 const signed = v => { const r = Math.abs(v).toFixed(1); return r === '0.0' ? '0.0' : (v > 0 ? '+' : '\u2212') + r; };
@@ -116,7 +119,7 @@ const good = (t, c) => mode === 'pts' || c.id === 'net' ? t.pts[c.id] : (c.side 
 const rank = (t, c) => 1 + D.teams.filter(u => good(u, c) > good(t, c) + 1e-9).length;
 const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const col = id => COLS.find(c => c.id === id);
-const shade = v => { if (Math.abs(v) < 0.05) return ''; const a = (0.05 + 0.5 * Math.abs(v) / MAX).toFixed(3); return `background-color:rgba(${v > 0 ? '22,163,74' : '220,38,38'},${a})`; };
+const shade = (v, c) => { if (Math.abs(v) < 0.05) return ''; const a = (0.05 + 0.5 * Math.abs(v) / MAX[scale(c)]).toFixed(3); return `background-color:rgba(${v > 0 ? '22,163,74' : '220,38,38'},${a})`; };
 const long = c => c.total ? {off: 'Total offense', def: 'Total defense', net: 'Net'}[c.id] : `${c.side === 'off' ? 'Offense' : 'Defense'}, ${KIND[c.k][0].toLowerCase()}, ${c.m === 'vol' ? 'attempts' : 'accuracy'}`;
 
 function head() {
@@ -137,7 +140,7 @@ function body() {
   const c = col(sort.id), dir = sort.best ? 1 : -1;
   const rows = [...D.teams].sort((a, b) => c ? dir * (good(b, c) - good(a, c)) || b.pts.net - a.pts.net : dir * a.name.localeCompare(b.name));
   $('tbody').innerHTML = rows.map(t => `<tr data-t="${t.id}"${picked.has(t.id) ? ' class="pick"' : ''}><td class="r">${rank(t, c || col('net'))}</td><td class="t"><button aria-pressed="${picked.has(t.id)}">${t.name}</button></td>${COLS.map(c =>
-    `<td data-c="${c.id}" class="${c.cls}" style="${c.total ? '' : shade(t.pts[c.id])}">${show(c, mode === 'pts' ? t.pts[c.id] : t.raw[c.id])}</td>`).join('')}</tr>`).join('');
+    `<td data-c="${c.id}" class="${c.cls}" style="${shade(t.pts[c.id], c)}">${show(c, mode === 'pts' ? t.pts[c.id] : t.raw[c.id])}</td>`).join('')}</tr>`).join('');
   $('tfoot').innerHTML = mode === 'pts' ? '' : `<tr><td class="r"></td><td class="t">League avg</td>${COLS.map(c => `<td class="${c.cls}">${show(c, D.league[c.id])}</td>`).join('')}</tr>`;
 }
 const wide = c => (c.total ? 62 : 72) + (c.cls.includes('side') ? 26 : c.cls === 'pair' ? 10 : 0);
