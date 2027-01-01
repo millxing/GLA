@@ -49,9 +49,12 @@ tr.pick .t button{font-weight:700}
 tbody td[data-c]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 tfoot td{box-shadow:inset 0 2px var(--ink);font-weight:600;font-size:15px;color:var(--ink2)}
 tfoot .t{padding-left:6px}
-#tip{position:fixed;z-index:10;max-width:270px;background:var(--ink);color:#fff;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.42;pointer-events:none;visibility:hidden}
+#tip{position:fixed;z-index:10;max-width:300px;background:var(--ink);color:#fff;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.42;pointer-events:none;visibility:hidden}
 #tip b{display:block}
 .notes{max-width:78ch;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink2)}
+#tip .k{font-weight:700}#tip .up{color:#6ee79a}#tip .dn{color:#ff9d9d}
+summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0;width:fit-content}summary:focus-visible{outline:2px solid var(--focus)}
+details{margin-bottom:10px}dl{margin:6px 0 10px}dt{font-weight:600;color:var(--ink);margin-top:10px}dd{margin:0}dd .k{font-weight:600}dd .up{color:#15803d}dd .dn{color:#b91c1c}
 .notes p{margin:0 0 8px}.notes b{color:var(--ink)}
 @media(max-width:1240px){.wrap{overflow:auto;max-height:84vh;max-height:84dvh;border-block:1px solid var(--line)}table{min-width:1210px}}
 @media(max-width:600px){main{padding:22px 16px 36px}td,.t button{font-size:15px}.seg{width:100%}.seg button{flex:1;padding:9px 6px}}
@@ -66,10 +69,11 @@ tfoot .t{padding-left:6px}
   <div class="seg" role="group" aria-label="Values shown">
     <button id="m-pts" aria-pressed="true">Points vs. average</button><button id="m-raw" aria-pressed="false">Actual stats</button>
   </div>
-  <p class="hint">Click a column to sort, again to reverse. Click a team to highlight it. Hover over or tap a number for details.</p>
+  <p class="hint">Click a column to sort, again to reverse. Click a team to highlight it. Hover over a heading to see what it means. Hover over or tap a number for details.</p>
 </div>
 <div class="wrap"><table><colgroup></colgroup><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
 <div class="notes">
+  <details><summary>What each column means</summary><dl id="means"></dl><p>A team can also be green or red on attempts because of extra shots from offensive rebounds and turnovers, not just style.</p></details>
   <p><b>Green is good on both sides.</b> On defense, green means opponents got fewer points from attempts or accuracy than average. In the points view, each row adds up to Net, apart from rounding.</p>
   <p><b>A red attempts cell is often just style.</b> Teams that take more 3s usually take fewer 2s. Accuracy is the better guide to shooting quality, though opponents' accuracy on 3s and free throws can include a lot of luck.</p>
   <p>More NBA team and game analysis at <a href="https://nbaextrapass.xyz/">nbaextrapass.xyz</a>.</p>
@@ -84,6 +88,23 @@ for (const side of ['off', 'def']) for (const k of ['p2', 'p3', 'ft']) for (cons
   COLS.push({id: `${k}_${side}_${m}`, side, k, m, cls: m === 'acc' ? '' : k === 'p2' ? 'side' : 'pair'});
 for (const [id, label] of [['off', 'Off'], ['def', 'Def'], ['net', 'Net']])
   COLS.push({id, label, total: true, cls: 'sum' + (id === 'off' ? ' side' : '') + (id === 'net' ? ' net' : '')});
+const MEANS = {
+  p2_off_vol: ['Takes more 2s than average.', 'Takes fewer 2s. Often just means they take 3s instead.'],
+  p2_off_acc: ['Makes a better percentage of 2s than average. Shot location matters too: layups go in more often than midrange shots.', 'Makes a worse percentage of 2s.'],
+  p3_off_vol: ['Takes more 3s than average.', 'Takes fewer 3s. Often means they play inside more.'],
+  p3_off_acc: ['Makes a better percentage of 3s than average.', 'Makes a worse percentage of 3s.'],
+  ft_off_vol: ['Gets to the line more than average, usually by attacking the basket and drawing fouls.', 'Gets to the line less.'],
+  ft_off_acc: ['Makes a better percentage of free throws than average.', 'Makes a worse percentage, leaving free points at the line.'],
+  p2_def_vol: ['Opponents take fewer 2s than average.', 'Opponents take more 2s. Not always bad: they may be settling for midrange shots.'],
+  p2_def_acc: ['Opponents miss more of their 2s than average, often a sign of good rim protection or tough shots.', 'Opponents make a better percentage of 2s.'],
+  p3_def_vol: ['Opponents take fewer 3s than average.', 'Opponents take more 3s. Can be a choice, such as protecting the paint.'],
+  p3_def_acc: ['Opponents make a lower percentage of 3s than average. Good defense helps, but luck plays a big part.', 'Opponents make a higher percentage of 3s.'],
+  ft_def_vol: ['Sends opponents to the line less than average, usually by fouling less.', 'Gives away more free throws.'],
+  ft_def_acc: ['Opponents make a lower percentage of free throws than average. Almost all luck: nobody guards a free throw.', 'Opponents make a higher percentage of free throws.'],
+  off: ['Points scored per 100 possessions. Adds up the six offense columns.'],
+  def: ['Points allowed per 100 possessions. Adds up the six defense columns.'],
+  net: ['Point differential per 100 possessions: offense plus defense.'],
+};
 const MAX = Math.max(...D.teams.flatMap(t => COLS.filter(c => !c.total).map(c => Math.abs(t.pts[c.id]))));
 let mode = 'pts', sort = {id: 'net', best: true}, picked = new Set();
 const $ = s => document.querySelector(s);
@@ -95,7 +116,7 @@ const rank = (t, c) => 1 + D.teams.filter(u => good(u, c) > good(t, c) + 1e-9).l
 const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const col = id => COLS.find(c => c.id === id);
 const shade = v => { if (Math.abs(v) < 0.05) return ''; const a = (0.05 + 0.5 * Math.abs(v) / MAX).toFixed(3); return `background-color:rgba(${v > 0 ? '22,163,74' : '220,38,38'},${a})`; };
-const long = c => c.total ? {off: 'Total offense', def: 'Total defense', net: 'Net'}[c.id] : `${c.side === 'off' ? 'Offense' : 'Defense'}, ${KIND[c.k][0]}, ${c.m === 'vol' ? 'attempts' : 'accuracy'}`;
+const long = c => c.total ? {off: 'Total offense', def: 'Total defense', net: 'Net'}[c.id] : `${c.side === 'off' ? 'Offense' : 'Defense'}, ${KIND[c.k][0].toLowerCase()}, ${c.m === 'vol' ? 'attempts' : 'accuracy'}`;
 
 function head() {
   const btn = (id, text, name) => `<button data-s="${id}" aria-label="Sort by ${name}">${text}<span class="ar" aria-hidden="true">${sort.id === id ? (sort.best ? '\u25BC' : '\u25B2') : ''}</span></button>`;
@@ -134,7 +155,16 @@ function tell(td) {
   else if (c.m === 'vol') line = `${c.side === 'off' ? 'Takes' : 'Opponents take'} ${raw.toFixed(1)} ${KIND[c.k][2]} per 100 (average ${lg.toFixed(1)})`;
   else line = `${c.side === 'off' ? 'Shoots' : 'Opponents shoot'} ${raw.toFixed(1)}% on ${KIND[c.k][0].toLowerCase()} (average ${lg.toFixed(1)}%)`;
   tip.innerHTML = `<b>${t.name}: ${long(c)}</b>${line}<br>${signed(t.pts[c.id])} points vs. average<br>Ranks ${nth(rank(t, c))} of ${D.teams.length}`;
-  const b = td.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  place(td);
+}
+function explain(id) {
+  const c = col(id); if (!c) return hide();
+  const [up, down] = MEANS[id];
+  tip.innerHTML = `<b>${long(c)}</b>${down ? `<span class="k up">Green:</span> ${up}<br><span class="k dn">Red:</span> ${down}` : up}`;
+  place($(`[data-s="${id}"]`));
+}
+function place(el) {
+  const b = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
   tip.style.top = (b.top - h - 8 < 8 ? b.bottom + 8 : b.top - h - 8) + 'px';
   tip.style.visibility = 'visible';
@@ -155,6 +185,11 @@ $('tbody').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse'
 document.addEventListener('pointerdown', e => { if (!e.target.closest('[data-c]')) hide(); });
 addEventListener('scroll', hide, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+$('thead').addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('[data-s]'); b ? explain(b.dataset.s) : hide(); });
+$('thead').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+$('thead').addEventListener('focusin', e => { if (e.target.matches('[data-s]:focus-visible')) explain(e.target.dataset.s); });
+$('thead').addEventListener('focusout', hide);
+$('#means').innerHTML = COLS.map(c => { const [up, down] = MEANS[c.id]; return `<dt>${long(c)}</dt><dd>${down ? `<span class="k up">Green:</span> ${up} <span class="k dn">Red:</span> ${down}` : up}</dd>`; }).join('');
 $('#m-pts').onclick = () => { mode = 'pts'; draw(); };
 $('#m-raw').onclick = () => { mode = 'raw'; draw(); };
 draw();
