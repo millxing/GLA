@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Outlet, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import './Layout.css'
 
@@ -18,6 +18,7 @@ function Layout() {
   const isHome = location.pathname === '/'
 
   const navigationType = useNavigationType()
+  const previousPath = useRef(null)
 
   // Close the mobile menu whenever the route changes
   useEffect(() => {
@@ -35,6 +36,28 @@ function Layout() {
     if (location.pathname.startsWith('/blog/')) return
     const item = NAV_ITEMS.find((nav) => nav.to === location.pathname)
     document.title = item ? `${item.label} · ${SITE_NAME}` : SITE_NAME
+  }, [location.pathname])
+
+  // Override the site's shared canonical URL and group filter changes under one page.
+  useEffect(() => {
+    const path = location.pathname
+    if (previousPath.current === path) return
+    const referrer = previousPath.current ? window.location.origin + previousPath.current : document.referrer
+    previousPath.current = path
+    const title = document.title
+    const count = () => {
+      try {
+        window.goatcounter?.count?.({ path, title, referrer })
+      } catch {
+        // Blocked analytics or browser storage must not interrupt navigation.
+      }
+    }
+    if (window.goatcounter?.count) {
+      count()
+    } else if (document.readyState !== 'complete') {
+      // Only queue while the async script can still load (it may be blocked).
+      document.querySelector('script[data-goatcounter]')?.addEventListener('load', count, { once: true })
+    }
   }, [location.pathname])
 
   useEffect(() => {

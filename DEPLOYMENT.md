@@ -162,6 +162,15 @@ The Vite dev server proxies `/api` requests to the backend.
 
 6. Click "Create Static Site".
 
+## Page analytics
+
+[GoatCounter](https://nbaextrapass.goatcounter.com/) counts visits by page path.
+The React app loads the script in `frontend/index.html` with automatic counting disabled.
+`Layout.jsx` sends the initial page and each pathname change, keeping filter changes
+on the same page. The standalone `frontend/public/shot-attempts.html` uses its own
+automatic count. Keep that script in the table template when regenerating the page.
+GoatCounter skips localhost by default.
+
 ## Verification Steps
 
 1. **Check Backend Health**:
