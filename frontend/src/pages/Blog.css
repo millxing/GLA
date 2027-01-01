@@ -1,7 +1,7 @@
 /* ── Blog: index (/blog) and single post (/blog/:slug) ── */
 
 .blog-page {
-  max-width: 860px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .blog-page .blog-article {
-  padding: 40px 48px 48px;
+  padding: 40px clamp(48px, 7vw, 72px) 48px;
 }
 
 .blog-page .blog-article-header {
@@ -127,7 +127,6 @@
 }
 
 .blog-page .blog-article-summary {
-  max-width: 68ch;
   font-size: var(--text-lg);
   line-height: 1.5;
   color: var(--color-text-secondary);
@@ -137,19 +136,9 @@
 .blog-page .blog-post-body {
   display: grid;
   gap: 18px;
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 18px;
+  line-height: 1.7;
   color: var(--color-text);
-}
-
-.blog-page .blog-post-body > p,
-.blog-page .blog-post-body > ul,
-.blog-page .blog-post-body > ol,
-.blog-page .blog-post-body > blockquote,
-.blog-page .blog-post-body > h1,
-.blog-page .blog-post-body > h2,
-.blog-page .blog-post-body > h3 {
-  max-width: 68ch;
 }
 
 .blog-page .blog-post-body h1,
@@ -313,6 +302,7 @@
 
   .blog-page .blog-post-body {
     font-size: var(--text-md);
+    line-height: 1.65;
   }
 
   .blog-page .blog-media-grid {
