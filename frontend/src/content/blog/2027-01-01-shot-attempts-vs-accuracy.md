@@ -16,7 +16,7 @@ Then I thought it would be interesting to break down each category into offense 
 
 Then I thought, why not break down each of those six categories into attempts and accuracy, giving us 12 categories?
 
-Here's an [interactive table](/shot-attempts.html) with the data through Dec. 31. You can sort by any column and toggle between points relative to league average and actual stats.
+Here's an [interactive table](/shot-attempts.html) with the data through Dec. 31. You can sort by any column and toggle between points relative to league average and actual stats. For current numbers, see the [version that updates daily](/league-summary?season=2026-27&scope=all&range=season&view=attempts_accuracy).
 
 ![Table of all 30 NBA teams showing points per 100 possessions gained or lost from attempts and accuracy on 2s, 3s and free throws, on offense and defense, compared with league average.](/images/shot-attempts-vs-accuracy-20261231.png)
 

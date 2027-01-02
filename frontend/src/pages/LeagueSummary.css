@@ -230,6 +230,69 @@
   box-shadow: inset 0 0 0 1px var(--color-focus);
 }
 
+/* Attempts vs. Accuracy: an Offense / Defense row above the group row */
+.ls-page .ls-section-row th {
+  top: 0;
+  height: 26px;
+  text-align: center;
+  color: var(--color-text);
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+.ls-page .ls-table--sections .ls-group-row th {
+  top: 26px;
+}
+
+.ls-page .ls-table--sections .ls-col-row th {
+  top: 52px;
+}
+
+.ls-page .ls-table .ls-section-start {
+  border-left: 2px solid var(--color-border-strong);
+}
+
+.ls-page .ls-aa-blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-background-alt);
+}
+
+.ls-page .ls-aa-notes {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.ls-page .ls-aa-notes strong,
+.ls-page .ls-aa-notes dt,
+.ls-page .ls-aa-notes summary {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ls-page .ls-aa-notes summary {
+  width: fit-content;
+  min-height: 32px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.ls-page .ls-aa-notes dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px var(--spacing-lg);
+  margin: var(--spacing-sm) 0 12px;
+}
+
 /* League average row: sticky footer of the scroller so it is always visible */
 .ls-page .ls-table tfoot td,
 .ls-page .ls-table tfoot th {

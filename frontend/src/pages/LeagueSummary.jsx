@@ -6,11 +6,30 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import SegmentedControl from '../components/SegmentedControl'
 import SmallSampleNote from '../components/SmallSampleNote'
 import useMediaQuery from '../hooks/useMediaQuery'
+import {
+  AA_ACTUAL,
+  AA_COLUMN_MEANINGS,
+  AA_DATA_SCOPES,
+  AA_MIN_GAMES,
+  AA_POINTS,
+  AA_SHORT_RANGES,
+  AA_TOTAL_KEYS,
+  formatAttemptsAccuracy,
+  getAttemptsAccuracyAverages,
+  getAttemptsAccuracyCellTooltip,
+  getAttemptsAccuracyColumns,
+  getAttemptsAccuracyHeaderTooltip,
+  getAttemptsAccuracyScales,
+  getAttemptsAccuracyTint,
+  getAttemptsAccuracyTrendStat,
+  withAttemptsAccuracyValues,
+} from './attemptsAccuracy'
 import './LeagueSummary.css'
 
 const VIEW_FOUR_FACTORS = 'four_factors'
 const VIEW_SHOOTING = 'shooting'
 const VIEW_SOS_ADJUSTMENTS = 'sos_adjustments'
+const VIEW_ATTEMPTS_ACCURACY = 'attempts_accuracy'
 
 // BH = Ball Handling = 100 - TOV% (higher is better)
 // isOpp indicates opponent stats (for gradient reversal)
@@ -129,6 +148,7 @@ const SCHEDULE_COLUMN_KEYS = new Set(['sos', 'off_sos', 'def_sos'])
 // Column groups drive the grouped header row and the group divider borders.
 function getColumnGroup(column) {
   const { key } = column
+  if (column.aa) return column.aa.group
   if (key === 'team') return { id: 'team', label: '' }
   if (RECORD_COLUMN_KEYS.has(key)) return { id: 'record', label: 'Record' }
   if (SAMPLE_COLUMN_KEYS.has(key)) return { id: 'sample', label: '' }
@@ -143,16 +163,17 @@ function getColumnGroup(column) {
 // On narrow screens the Ratings group moves next to Team so NRtg is visible without scrolling.
 function orderColumnsForDisplay(columns, compact) {
   if (!compact) return columns
-  const ratings = columns.filter((column) => RATING_COLUMN_KEYS.has(column.key))
-  const rest = columns.filter((column) => column.key !== 'team' && !RATING_COLUMN_KEYS.has(column.key))
+  const isRating = (column) => RATING_COLUMN_KEYS.has(column.key) || AA_TOTAL_KEYS.has(column.key)
+  const ratings = columns.filter(isRating)
+  const rest = columns.filter((column) => column.key !== 'team' && !isRating(column))
   const team = columns.filter((column) => column.key === 'team')
   return [...team, ...ratings, ...rest]
 }
 
-function buildColumnGroups(columns) {
+function buildColumnGroups(columns, getGroup = getColumnGroup) {
   const groups = []
   columns.forEach((column) => {
-    const group = getColumnGroup(column)
+    const group = getGroup(column)
     const last = groups[groups.length - 1]
     if (last && last.id === group.id) {
       last.span += 1
@@ -162,6 +183,16 @@ function buildColumnGroups(columns) {
   })
   return groups
 }
+
+// On narrow screens the Offense / Defense row could scroll out of view, so each group names its side.
+function getCompactColumnGroup(column) {
+  const group = getColumnGroup(column)
+  const side = column.aa?.section.label
+  return side ? { ...group, label: `${group.label}, ${side.toLowerCase()}` } : group
+}
+
+// Offense / Defense row above the groups, only in the Attempts vs. Accuracy view.
+const getColumnSection = (column) => column.aa?.section || { id: column.key, label: '' }
 
 // Color scale direction per column: 1 = higher is better, -1 = lower is better, 0 = no tint.
 // Volume/context columns (GP, sample size, pace, 3PA rate, schedule strength) are descriptive,
@@ -205,12 +236,13 @@ function formatDateRange(start, end) {
 const TABLE_VIEW_TITLES = {
   [VIEW_FOUR_FACTORS]: 'Four Factors',
   [VIEW_SHOOTING]: 'Shooting',
+  [VIEW_ATTEMPTS_ACCURACY]: 'Attempts vs. Accuracy',
   [VIEW_SOS_ADJUSTMENTS]: 'Strength of Schedule',
 }
 
 const TABLE_COLUMN_WIDTHS = {
-  regular: { rank: 44, team: 64, stat: 64, timePct: 84 },
-  compact: { rank: 36, team: 54, stat: 58, timePct: 76 },
+  regular: { rank: 44, team: 64, stat: 64, timePct: 84, attempts: 76 },
+  compact: { rank: 36, team: 54, stat: 58, timePct: 76, attempts: 74 },
 }
 
 const ALL_LEAGUE_SUMMARY_COLUMNS = [
@@ -220,6 +252,7 @@ const ALL_LEAGUE_SUMMARY_COLUMNS = [
   ...SOS_SCOPED_COLUMNS,
   ...SHOOTING_COLUMNS,
   ...SHOOTING_SCOPED_COLUMNS,
+  ...getAttemptsAccuracyColumns(AA_POINTS),
 ]
 
 const COLUMN_CONFIG_BY_KEY = new Map(
@@ -296,7 +329,7 @@ const TRENDS_STAT_LABELS = {
 
 const resolveTrendStatForColumn = (columnKey) => {
   if (TRENDS_DIRECT_STAT_COLUMNS.has(columnKey)) return columnKey
-  return TRENDS_FALLBACK_BY_COLUMN[columnKey] || 'net_rating'
+  return TRENDS_FALLBACK_BY_COLUMN[columnKey] || getAttemptsAccuracyTrendStat(columnKey) || 'net_rating'
 }
 
 const TABLE_VIEWPORT_BOTTOM_GUTTER = 24
@@ -415,7 +448,7 @@ const DATA_SCOPE_OPTIONS = [
 const DERIVED_SCOPE_VALUES = new Set(['garbage_time', 'non_clutch_time'])
 const VALID_DATE_RANGE_VALUES = new Set(DATE_RANGE_OPTIONS.map((option) => option.value))
 const VALID_DATA_SCOPE_VALUES = new Set(DATA_SCOPE_OPTIONS.map((option) => option.value))
-const VALID_TABLE_VIEW_VALUES = new Set([VIEW_FOUR_FACTORS, VIEW_SHOOTING, VIEW_SOS_ADJUSTMENTS])
+const VALID_TABLE_VIEW_VALUES = new Set([VIEW_FOUR_FACTORS, VIEW_SHOOTING, VIEW_ATTEMPTS_ACCURACY, VIEW_SOS_ADJUSTMENTS])
 
 const SORT_COLUMN_ALIASES = {
   ortg: 'off_rating',
@@ -814,14 +847,15 @@ function normalizeSortColumnParam(value) {
 }
 
 function getDefaultSortForView(view) {
+  if (view === VIEW_ATTEMPTS_ACCURACY) return { column: 'aa_net', direction: 'desc' }
   return view === VIEW_SOS_ADJUSTMENTS
     ? { column: 'adj_net_rating', direction: 'desc' }
     : { column: 'net_rating', direction: 'desc' }
 }
 
-function getDefaultSortDirectionForColumn(columnKey) {
+function getDefaultSortDirectionForColumn(columnKey, columns = []) {
   if (columnKey === 'team') return 'asc'
-  const column = COLUMN_CONFIG_BY_KEY.get(columnKey)
+  const column = columns.find(({ key }) => key === columnKey) || COLUMN_CONFIG_BY_KEY.get(columnKey)
   if (column?.higherBetter === false) return 'asc'
   return 'desc'
 }
@@ -848,18 +882,24 @@ function LeagueSummary() {
   const [tableView, setTableView] = usePersistedState('leaguesummary_view', VIEW_FOUR_FACTORS)
   const [glossaryExpanded, setGlossaryExpanded] = useState(false)
   const [colorScaleOn, setColorScaleOn] = usePersistedState('leaguesummary_colorscale', false)
+  // Colors are how the Attempts vs. Accuracy view is read, so it has its own setting, on by default.
+  const [aaColorScaleOn, setAaColorScaleOn] = usePersistedState('leaguesummary_aa_colorscale', true)
+  const [aaMode, setAaMode] = usePersistedState('leaguesummary_aa_values', AA_POINTS)
   const [topContributors, setTopContributors] = useState(null)
   const [contributorsLoading, setContributorsLoading] = useState(false)
   const [topContributorsNote, setTopContributorsNote] = useState('')
   const [hoverTooltip, setHoverTooltip] = useState(null)
   const [tableMaxHeight, setTableMaxHeight] = useState(null)
   const [loadedDataKey, setLoadedDataKey] = useState('')
+  const [loadedSelection, setLoadedSelection] = useState({ dataScope: 'all', isFullSeason: true })
   const isCompact = useMediaQuery('(max-width: 768px)')
   const isNarrow = useMediaQuery('(max-width: 600px)')
   const [chartRef, chartSize] = useElementSize()
   const hasUserInteractedRef = useRef(false)
   const tableContainerRef = useRef(null)
   const isCustomDateRangeVisible = dateRangePreset === 'custom'
+  const isAttemptsView = tableView === VIEW_ATTEMPTS_ACCURACY
+  const isColorScaleOn = isAttemptsView ? aaColorScaleOn : colorScaleOn
   const urlSelections = useMemo(() => {
     const season = readSearchParam(searchParams, 'season').trim()
     return {
@@ -867,6 +907,7 @@ function LeagueSummary() {
       dataScope: normalizeDataScopeParam(readSearchParam(searchParams, 'scope', 'data_scope', 'dataScope')),
       dateRange: normalizeDateRangeParam(readSearchParam(searchParams, 'range', 'date_range', 'dateRange')),
       tableView: normalizeTableViewParam(readSearchParam(searchParams, 'view', 'table_view', 'tableView')),
+      aaMode: { points: AA_POINTS, actual: AA_ACTUAL }[normalizeQueryToken(searchParams.get('values'))] || '',
       sortColumn: normalizeSortColumnParam(readSearchParam(searchParams, 'sort', 'sort_by', 'sortBy')),
       sortDirection: normalizeSortDirectionParam(readSearchParam(searchParams, 'direction', 'sort_direction', 'sortDirection')),
       customStartDate: normalizeDateInputValue(readSearchParam(searchParams, 'start', 'start_date', 'startDate')),
@@ -924,6 +965,13 @@ function LeagueSummary() {
 
   useEffect(() => {
     if (hasUserInteractedRef.current) return
+    if (urlSelections.aaMode && urlSelections.aaMode !== aaMode) {
+      setAaMode(urlSelections.aaMode)
+    }
+  }, [aaMode, setAaMode, urlSelections.aaMode])
+
+  useEffect(() => {
+    if (hasUserInteractedRef.current) return
     if (urlSelections.dateRange !== 'custom') return
     if (urlSelections.customStartDate && urlSelections.customStartDate !== customStartDate) {
       setCustomStartDate(urlSelections.customStartDate)
@@ -939,6 +987,7 @@ function LeagueSummary() {
       dataScope: selectedDataScope,
       dateRange: dateRangePreset,
       tableView,
+      aaMode,
       sortColumn,
       sortDirection,
       customStartDate,
@@ -955,6 +1004,7 @@ function LeagueSummary() {
       if (nextState.customEndDate) nextParams.set('end', nextState.customEndDate)
     }
     if (nextState.tableView) nextParams.set('view', nextState.tableView)
+    if (nextState.tableView === VIEW_ATTEMPTS_ACCURACY) nextParams.set('values', nextState.aaMode)
     if (nextState.sortColumn) nextParams.set('sort', nextState.sortColumn)
     if (nextState.sortDirection) nextParams.set('direction', nextState.sortDirection)
     return nextParams
@@ -996,6 +1046,23 @@ function LeagueSummary() {
   const handleTableViewChange = (value) => {
     updateUrlFromUserChange({ tableView: value })
     setTableView(value)
+  }
+
+  const handleAaModeChange = (value) => {
+    // Actual stats rank a defense by "less is better", so flip the direction to keep the order.
+    const nextDirection = /^aa_(.*_)?def(_|$)/.test(sortColumn)
+      ? (sortDirection === 'asc' ? 'desc' : 'asc')
+      : sortDirection
+    updateUrlFromUserChange({ aaMode: value, sortDirection: nextDirection })
+    setAaMode(value)
+    setSortDirection(nextDirection)
+  }
+
+  const handleShowFullSeason = () => {
+    const nextScope = AA_DATA_SCOPES.has(selectedDataScope) ? selectedDataScope : 'all'
+    updateUrlFromUserChange({ dataScope: nextScope, dateRange: 'season' })
+    setSelectedDataScope(nextScope)
+    setDateRangePreset('season')
   }
 
   // Reset date preset when season changes
@@ -1198,11 +1265,13 @@ function LeagueSummary() {
     sortColumn,
     sortDirection,
     tableView,
+    aaMode,
   ])
 
   // Identifies the data the current filters ask for; while it differs from the loaded
   // data's key the previous table stays on screen, dimmed.
   const requestKey = [selectedSeason, selectedDataScope, startDate, endDate, lastNGames, excludePlayoffs].join('|')
+  const isFullSeason = !lastNGames && startDate === seasonBounds.first && endDate === seasonBounds.last
   const isRefreshing = Boolean(data) && !error && (loading || loadedDataKey !== requestKey)
 
   // Load data with calculated date range
@@ -1225,6 +1294,7 @@ function LeagueSummary() {
         if (isCurrent) {
           setData(res)
           setLoadedDataKey(requestKey)
+          setLoadedSelection({ dataScope: selectedDataScope, isFullSeason })
           setError(null)
         }
       } catch (err) {
@@ -1290,8 +1360,22 @@ function LeagueSummary() {
     if (tableView === VIEW_SHOOTING) {
       return isScopedSummary ? SHOOTING_SCOPED_COLUMNS : SHOOTING_COLUMNS
     }
+    if (tableView === VIEW_ATTEMPTS_ACCURACY) return getAttemptsAccuracyColumns(aaMode)
     return isScopedSummary ? FOUR_FACTOR_SCOPED_COLUMNS : FOUR_FACTOR_COLUMNS
-  }, [tableView, isScopedSummary])
+  }, [tableView, isScopedSummary, aaMode])
+
+  // The Attempts vs. Accuracy view needs full games and at least AA_MIN_GAMES per team. The full
+  // season is always allowed (with a note early in the season).
+  const aaFewestGames = useMemo(
+    () => (data?.teams?.length ? Math.min(...data.teams.map((team) => team.games)) : 0),
+    [data]
+  )
+  const isLoadedDataAllowed = AA_DATA_SCOPES.has(loadedSelection.dataScope)
+    && (loadedSelection.isFullSeason || aaFewestGames >= AA_MIN_GAMES)
+  const isAaSelectionBlocked = !AA_DATA_SCOPES.has(selectedDataScope) || AA_SHORT_RANGES.has(dateRangePreset)
+  const isAaBlocked = isAttemptsView && (isAaSelectionBlocked || (!isRefreshing && !isLoadedDataAllowed))
+  // The loaded data belongs to a selection this view does not show, and allowed data is on the way.
+  const isAaWaiting = isAttemptsView && !isAaBlocked && !isLoadedDataAllowed
 
   useEffect(() => {
     if (hasUserInteractedRef.current) return
@@ -1300,7 +1384,8 @@ function LeagueSummary() {
     if (urlSelections.sortColumn !== sortColumn) {
       setSortColumn(urlSelections.sortColumn)
     }
-    const nextDirection = urlSelections.sortDirection || getDefaultSortDirectionForColumn(urlSelections.sortColumn)
+    const nextDirection = urlSelections.sortDirection
+      || getDefaultSortDirectionForColumn(urlSelections.sortColumn, activeColumns)
     if (nextDirection !== sortDirection) {
       setSortDirection(nextDirection)
     }
@@ -1317,8 +1402,9 @@ function LeagueSummary() {
 
   const sortedTeams = useMemo(() => {
     if (!data?.teams) return []
-    if (!activeColumns.some(col => col.key === sortColumn)) return [...data.teams]
-    const sorted = [...data.teams].sort((a, b) => {
+    const teams = isAttemptsView ? withAttemptsAccuracyValues(data.teams, aaMode) : data.teams
+    if (!activeColumns.some(col => col.key === sortColumn)) return [...teams]
+    const sorted = [...teams].sort((a, b) => {
       const aVal = a[sortColumn]
       const bVal = b[sortColumn]
       if (typeof aVal === 'string') {
@@ -1327,7 +1413,9 @@ function LeagueSummary() {
       return sortDirection === 'asc' ? aVal - bVal : bVal - aVal
     })
     return sorted
-  }, [data, sortColumn, sortDirection, activeColumns])
+  }, [data, sortColumn, sortDirection, activeColumns, isAttemptsView, aaMode])
+
+  const aaScales = useMemo(() => getAttemptsAccuracyScales(data?.teams || []), [data])
 
   // Mean / SD per tinted column, for the optional color scale.
   const columnTintStats = useMemo(() => {
@@ -1346,9 +1434,11 @@ function LeagueSummary() {
   }, [data, activeColumns])
 
   // Restrained diverging tint by z-score, mixed toward the tint tokens and capped.
-  const getCellTint = (columnKey, value) => {
-    if (!colorScaleOn || typeof value !== 'number') return undefined
-    const stats = columnTintStats.get(columnKey)
+  const getCellTint = (team, column) => {
+    const value = team[column.key]
+    if (!isColorScaleOn || typeof value !== 'number') return undefined
+    if (column.aa) return getAttemptsAccuracyTint(team, column.aa, aaScales)
+    const stats = columnTintStats.get(column.key)
     if (!stats) return undefined
     const z = ((value - stats.mean) / stats.sd) * stats.direction
     const magnitude = Math.min(Math.abs(z), TINT_Z_CAP)
@@ -1379,7 +1469,7 @@ function LeagueSummary() {
       updateUrlFromUserChange({ sortColumn: column, sortDirection: nextDirection })
       setSortDirection(nextDirection)
     } else {
-      const nextDirection = getDefaultSortDirectionForColumn(column)
+      const nextDirection = getDefaultSortDirectionForColumn(column, activeColumns)
       updateUrlFromUserChange({ sortColumn: column, sortDirection: nextDirection })
       setSortColumn(column)
       setSortDirection(nextDirection)
@@ -1391,7 +1481,19 @@ function LeagueSummary() {
     [activeColumns, isCompact]
   )
 
-  const columnGroups = useMemo(() => buildColumnGroups(displayColumns), [displayColumns])
+  const columnGroups = useMemo(
+    () => buildColumnGroups(displayColumns, isCompact ? getCompactColumnGroup : getColumnGroup),
+    [displayColumns, isCompact]
+  )
+  const columnSections = useMemo(
+    () => (isAttemptsView ? buildColumnGroups(displayColumns, getColumnSection) : []),
+    [displayColumns, isAttemptsView]
+  )
+  const hasSectionRow = isAttemptsView && !isCompact
+  const sectionStartKeys = useMemo(
+    () => new Set(columnSections.slice(2).map((section) => section.startKey)),
+    [columnSections]
+  )
 
   // Group dividers start at every group after the first stat group (Team has its own sticky edge).
   const groupStartKeys = useMemo(
@@ -1399,10 +1501,16 @@ function LeagueSummary() {
     [columnGroups]
   )
 
+  const getDividerClass = (columnKey) => [
+    groupStartKeys.has(columnKey) ? 'ls-group-start' : '',
+    sectionStartKeys.has(columnKey) ? 'ls-section-start' : '',
+  ].filter(Boolean).join(' ')
+
   const columnWidths = isCompact ? TABLE_COLUMN_WIDTHS.compact : TABLE_COLUMN_WIDTHS.regular
   const getColumnWidth = (columnKey) => {
     if (columnKey === 'team') return columnWidths.team
     if (columnKey === 'scope_time_pct') return columnWidths.timePct
+    if (columnKey.startsWith('aa_') && !AA_TOTAL_KEYS.has(columnKey)) return columnWidths.attempts
     return columnWidths.stat
   }
   const tableMinWidth = displayColumns.reduce(
@@ -1540,6 +1648,10 @@ function LeagueSummary() {
   // Compute league averages for the new columns
   const leagueAverages = useMemo(() => {
     if (!data?.teams || data.teams.length === 0) return null
+    if (isAttemptsView) {
+      const averages = getAttemptsAccuracyAverages(data.attempts_accuracy_league, aaMode)
+      return averages && { team: 'Average', ...averages }
+    }
     const avg = { team: 'Average' }
     activeColumns.forEach(col => {
       if (col.key === 'team') return
@@ -1556,14 +1668,16 @@ function LeagueSummary() {
       }
     })
     return avg
-  }, [data, activeColumns])
+  }, [data, activeColumns, isAttemptsView, aaMode])
 
   // Export to XLSX
   const handleExport = () => {
     if (!sortedTeams.length) return
 
     // Build CSV content (XLSX-compatible)
-    const headers = ['Rank', ...activeColumns.map(col => col.labelLine2 ? `${col.labelLine2} ${col.label}` : col.label)]
+    const headers = ['Rank', ...activeColumns.map(col => (
+      col.aa ? `${col.aa.name}`.replaceAll(',', '') : col.labelLine2 ? `${col.labelLine2} ${col.label}` : col.label
+    ))]
     const rows = sortedTeams.map((team, index) => {
       return [
         index + 1,
@@ -1599,7 +1713,9 @@ function LeagueSummary() {
         ? 'sos_adjusted'
         : tableView === VIEW_SHOOTING
           ? 'shooting'
-          : 'four_factors'
+          : isAttemptsView
+            ? `attempts_accuracy_${aaMode}`
+            : 'four_factors'
     const rangeSuffix = lastNGames ? `last_${lastNGames}_games` : `${startDate}_${endDate}`
     a.download = `league_summary_${viewSuffix}_${selectedSeason}_${rangeSuffix}.csv`
     document.body.appendChild(a)
@@ -1824,6 +1940,11 @@ function LeagueSummary() {
     { value: VIEW_FOUR_FACTORS, label: 'Four Factors' },
     { value: VIEW_SHOOTING, label: 'Shooting' },
     {
+      value: VIEW_ATTEMPTS_ACCURACY,
+      label: isNarrow ? 'Att. vs. Acc.' : 'Attempts vs. Accuracy',
+      title: 'Attempts vs. Accuracy',
+    },
+    {
       value: VIEW_SOS_ADJUSTMENTS,
       label: isCustomDateRangeVisible || isNarrow ? 'SOS' : 'Strength of Schedule',
       title: 'Strength of Schedule',
@@ -1870,7 +1991,13 @@ function LeagueSummary() {
               onChange={(e) => handleDataScopeChange(e.target.value)}
             >
               {DATA_SCOPE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option
+                  key={opt.value}
+                  value={opt.value}
+                  disabled={isAttemptsView && !AA_DATA_SCOPES.has(opt.value)}
+                >
+                  {opt.label}
+                </option>
               ))}
             </select>
           </div>
@@ -1884,7 +2011,13 @@ function LeagueSummary() {
               onChange={(e) => handleDateRangeChange(e.target.value)}
             >
               {DATE_RANGE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option
+                  key={opt.value}
+                  value={opt.value}
+                  disabled={isAttemptsView && AA_SHORT_RANGES.has(opt.value)}
+                >
+                  {opt.label}
+                </option>
               ))}
             </select>
           </div>
@@ -1961,12 +2094,25 @@ function LeagueSummary() {
                 </span>
               </div>
               <div className="ls-table-actions">
+                {isAttemptsView && (
+                  <SegmentedControl
+                    label="Values shown"
+                    options={[
+                      { value: AA_POINTS, label: 'Points vs. average' },
+                      { value: AA_ACTUAL, label: 'Actual stats' },
+                    ]}
+                    value={aaMode}
+                    onChange={handleAaModeChange}
+                  />
+                )}
                 <button
                   type="button"
                   className="btn btn-secondary ls-scale-toggle"
-                  aria-pressed={colorScaleOn}
-                  title="Tint each stat column from worse (red) to better (green) than the league"
-                  onClick={() => setColorScaleOn((on) => !on)}
+                  aria-pressed={isColorScaleOn}
+                  title={isAttemptsView
+                    ? 'Color each number by points gained (green) or lost (red)'
+                    : 'Tint each stat column from worse (red) to better (green) than the league'}
+                  onClick={() => (isAttemptsView ? setAaColorScaleOn : setColorScaleOn)((on) => !on)}
                 >
                   <span className="ls-scale-swatch" aria-hidden="true"></span>
                   Color scale
@@ -1975,7 +2121,7 @@ function LeagueSummary() {
                   type="button"
                   className="btn btn-secondary"
                   onClick={handleExport}
-                  disabled={!sortedTeams.length}
+                  disabled={!sortedTeams.length || isAaBlocked || isAaWaiting}
                 >
                   <DownloadIcon />
                   Export CSV
@@ -1983,155 +2129,235 @@ function LeagueSummary() {
               </div>
             </div>
 
-            <div
-              ref={tableContainerRef}
-              className="table-scroll ls-table-scroll"
-              role="region"
-              aria-label="League summary table"
-              tabIndex={0}
-              style={tableMaxHeight ? { '--ls-table-max-height': `${tableMaxHeight}px` } : undefined}
-            >
-              <table
-                className="ls-table"
-                style={{ minWidth: `${tableMinWidth}px`, '--ls-rank-width': `${columnWidths.rank}px` }}
+            {isAaBlocked ? (
+              <div className="ls-aa-blocked" role="status">
+                <p>
+                  This view needs at least {AA_MIN_GAMES} games for every team and full-game data.
+                  Smaller samples are mostly noise.
+                </p>
+                <button type="button" className="btn btn-secondary" onClick={handleShowFullSeason}>
+                  Show full season
+                </button>
+              </div>
+            ) : isAaWaiting ? (
+              <div className="loading">
+                <div className="loading-spinner"></div>
+                Loading league data...
+              </div>
+            ) : (
+              <div
+                ref={tableContainerRef}
+                className="table-scroll ls-table-scroll"
+                role="region"
+                aria-label="League summary table"
+                tabIndex={0}
+                style={tableMaxHeight ? { '--ls-table-max-height': `${tableMaxHeight}px` } : undefined}
               >
-                <colgroup>
-                  <col style={{ width: `${columnWidths.rank}px` }} />
-                  {displayColumns.map((col) => (
-                    <col key={col.key} style={{ width: `${getColumnWidth(col.key)}px` }} />
-                  ))}
-                </colgroup>
-                <thead>
-                  <tr className="ls-group-row">
-                    {columnGroups.map((group, index) => (
-                      <th
-                        key={`${group.id}-${group.startKey}`}
-                        scope="colgroup"
-                        colSpan={index === 0 ? group.span + 1 : group.span}
-                        className={[
-                          index === 0 ? 'ls-sticky ls-sticky--corner' : '',
-                          groupStartKeys.has(group.startKey) ? 'ls-group-start' : '',
-                        ].filter(Boolean).join(' ') || undefined}
-                      >
-                        {group.label}
-                      </th>
+                <table
+                  className={`ls-table${hasSectionRow ? ' ls-table--sections' : ''}`}
+                  style={{ minWidth: `${tableMinWidth}px`, '--ls-rank-width': `${columnWidths.rank}px` }}
+                >
+                  <colgroup>
+                    <col style={{ width: `${columnWidths.rank}px` }} />
+                    {displayColumns.map((col) => (
+                      <col key={col.key} style={{ width: `${getColumnWidth(col.key)}px` }} />
                     ))}
-                  </tr>
-                  <tr className="ls-col-row">
-                    <th
-                      scope="col"
-                      className="ls-rank ls-sticky"
-                      onMouseEnter={(event) => showHoverTooltip(event, { lines: [getHeaderTooltip('rank')] })}
-                      onMouseLeave={hideHoverTooltip}
-                    >
-                      Rank
-                    </th>
-                    {displayColumns.map((col) => {
-                      const isSorted = sortColumn === col.key
-                      const isOpponent = col.labelLine2 === 'Opp'
-                      const tooltip = { lines: [getHeaderTooltip(col.key, isOpponent)] }
-                      const classes = [
-                        col.key === 'team' ? 'ls-team ls-sticky' : 'ls-num',
-                        isSorted ? 'is-sorted' : '',
-                        groupStartKeys.has(col.key) ? 'ls-group-start' : '',
-                      ].filter(Boolean).join(' ')
-
-                      return (
-                        <th
-                          key={col.key}
-                          scope="col"
-                          className={classes}
-                          aria-sort={isSorted ? getSortLabel(sortDirection) : undefined}
-                          onMouseEnter={(event) => showHoverTooltip(event, tooltip)}
-                          onMouseLeave={hideHoverTooltip}
-                        >
-                          <button
-                            type="button"
-                            className="th-sort"
-                            onClick={() => handleSort(col.key)}
-                            onFocus={(event) => showHoverTooltip(event, tooltip)}
-                            onBlur={hideHoverTooltip}
+                  </colgroup>
+                  <thead>
+                    {hasSectionRow && (
+                      <tr className="ls-section-row">
+                        {columnSections.map((section, index) => (
+                          <th
+                            key={section.startKey}
+                            scope="colgroup"
+                            colSpan={index === 0 ? section.span + 1 : section.span}
+                            className={[
+                              index === 0 ? 'ls-sticky ls-sticky--corner' : '',
+                              getDividerClass(section.startKey),
+                            ].filter(Boolean).join(' ') || undefined}
                           >
-                            {isOpponent && <span className="sr-only">Opponent </span>}
-                            {col.label}
-                            <span className="ls-sort-icon" aria-hidden="true">
-                              {isSorted ? (sortDirection === 'asc' ? '↑' : '↓') : ''}
-                            </span>
-                          </button>
+                            {section.label}
+                          </th>
+                        ))}
+                      </tr>
+                    )}
+                    <tr className="ls-group-row">
+                      {columnGroups.map((group, index) => (
+                        <th
+                          key={`${group.id}-${group.startKey}`}
+                          scope="colgroup"
+                          colSpan={index === 0 ? group.span + 1 : group.span}
+                          className={[
+                            index === 0 ? 'ls-sticky ls-sticky--corner' : '',
+                            getDividerClass(group.startKey),
+                          ].filter(Boolean).join(' ') || undefined}
+                        >
+                          {group.label}
                         </th>
-                      )
-                    })}
-                  </tr>
-                </thead>
-                <tbody>
-                  {sortedTeams.map((team, index) => (
-                    <tr key={team.team}>
-                      <td
-                        className="ls-rank ls-sticky ls-cell-link"
-                        title={`Click to open Statistical Trends: ${team.team} Net Rating`}
-                        onClick={() => handleOpenTrendFromCell(team.team, 'net_rating')}
+                      ))}
+                    </tr>
+                    <tr className="ls-col-row">
+                      <th
+                        scope="col"
+                        className="ls-rank ls-sticky"
+                        onMouseEnter={(event) => showHoverTooltip(event, { lines: [getHeaderTooltip('rank')] })}
+                        onMouseLeave={hideHoverTooltip}
                       >
-                        {getRank(team, index)}
-                      </td>
+                        Rank
+                      </th>
                       {displayColumns.map((col) => {
-                        if (col.key === 'team') {
-                          return (
-                            <th key={col.key} scope="row" className="ls-team ls-sticky">
-                              <button
-                                type="button"
-                                className="ls-team-link"
-                                title={`Open Statistical Trends: ${team.team} Net Rating`}
-                                onClick={() => handleOpenTrendFromCell(team.team, col.key)}
-                              >
-                                {team.team}
-                              </button>
-                            </th>
-                          )
-                        }
-
-                        const trendStat = resolveTrendStatForColumn(col.key)
-                        const trendLabel = TRENDS_STAT_LABELS[trendStat] || 'Net Rating'
-                        const fromLabel = col.labelLine2 ? `${col.labelLine2} ${col.label}` : col.label
-                        const title = TRENDS_DIRECT_STAT_COLUMNS.has(col.key)
-                          ? `Click to open Statistical Trends: ${team.team} ${fromLabel}`
-                          : `Click to open Statistical Trends: ${team.team} ${trendLabel} (from ${fromLabel})`
+                        const isSorted = sortColumn === col.key
+                        const isOpponent = col.labelLine2 === 'Opp'
+                        const tooltip = col.aa
+                          ? getAttemptsAccuracyHeaderTooltip(col.aa)
+                          : { lines: [getHeaderTooltip(col.key, isOpponent)] }
+                        const classes = [
+                          col.key === 'team' ? 'ls-team ls-sticky' : 'ls-num',
+                          isSorted ? 'is-sorted' : '',
+                          getDividerClass(col.key),
+                        ].filter(Boolean).join(' ')
 
                         return (
-                          <td
+                          <th
                             key={col.key}
-                            className={`ls-num ls-cell-link${groupStartKeys.has(col.key) ? ' ls-group-start' : ''}`}
-                            style={{ backgroundColor: getCellTint(col.key, team[col.key]) }}
-                            title={title}
-                            onClick={() => handleOpenTrendFromCell(team.team, col.key)}
+                            scope="col"
+                            className={classes}
+                            aria-sort={isSorted ? getSortLabel(sortDirection) : undefined}
+                            onMouseEnter={(event) => showHoverTooltip(event, tooltip)}
+                            onMouseLeave={hideHoverTooltip}
                           >
-                            {formatValue(team[col.key], col.key)}
-                          </td>
+                            <button
+                              type="button"
+                              className="th-sort"
+                              onClick={() => handleSort(col.key)}
+                              onFocus={(event) => showHoverTooltip(event, tooltip)}
+                              onBlur={hideHoverTooltip}
+                            >
+                              {isOpponent && <span className="sr-only">Opponent </span>}
+                              {col.aa?.kind && <span className="sr-only">{col.aa.name}, </span>}
+                              {col.label}
+                              <span className="ls-sort-icon" aria-hidden="true">
+                                {isSorted ? (sortDirection === 'asc' ? '↑' : '↓') : ''}
+                              </span>
+                            </button>
+                          </th>
                         )
                       })}
                     </tr>
-                  ))}
-                </tbody>
-                {leagueAverages && (
-                  <tfoot>
-                    <tr className="ls-avg-row">
-                      <td className="ls-rank ls-sticky"></td>
-                      {displayColumns.map((col) => (
-                        col.key === 'team' ? (
-                          <th key={col.key} scope="row" className="ls-team ls-sticky" title="League average">Avg</th>
-                        ) : (
-                          <td
-                            key={col.key}
-                            className={`ls-num${groupStartKeys.has(col.key) ? ' ls-group-start' : ''}`}
-                          >
-                            {formatValue(leagueAverages[col.key], col.key)}
-                          </td>
-                        )
-                      ))}
-                    </tr>
-                  </tfoot>
+                  </thead>
+                  <tbody>
+                    {sortedTeams.map((team, index) => (
+                      <tr key={team.team}>
+                        <td
+                          className="ls-rank ls-sticky ls-cell-link"
+                          title={`Click to open Statistical Trends: ${team.team} Net Rating`}
+                          onClick={() => handleOpenTrendFromCell(team.team, 'net_rating')}
+                        >
+                          {getRank(team, index)}
+                        </td>
+                        {displayColumns.map((col) => {
+                          if (col.key === 'team') {
+                            return (
+                              <th key={col.key} scope="row" className="ls-team ls-sticky">
+                                <button
+                                  type="button"
+                                  className="ls-team-link"
+                                  title={`Open Statistical Trends: ${team.team} Net Rating`}
+                                  onClick={() => handleOpenTrendFromCell(team.team, col.key)}
+                                >
+                                  {team.team}
+                                </button>
+                              </th>
+                            )
+                          }
+
+                          const trendStat = resolveTrendStatForColumn(col.key)
+                          const trendLabel = TRENDS_STAT_LABELS[trendStat] || 'Net Rating'
+                          const fromLabel = col.labelLine2 ? `${col.labelLine2} ${col.label}` : col.label
+                          const title = TRENDS_DIRECT_STAT_COLUMNS.has(col.key)
+                            ? `Click to open Statistical Trends: ${team.team} ${fromLabel}`
+                            : `Click to open Statistical Trends: ${team.team} ${trendLabel} (from ${fromLabel})`
+
+                          return (
+                            <td
+                              key={col.key}
+                              className={`ls-num ls-cell-link ${getDividerClass(col.key)}`}
+                              style={{ backgroundColor: getCellTint(team, col) }}
+                              title={col.aa ? undefined : title}
+                              onMouseEnter={col.aa ? (event) => showHoverTooltip(event, getAttemptsAccuracyCellTooltip(
+                                team, col.aa, sortedTeams, data.attempts_accuracy_league, trendLabel
+                              )) : undefined}
+                              onMouseLeave={col.aa ? hideHoverTooltip : undefined}
+                              onClick={() => handleOpenTrendFromCell(team.team, col.key)}
+                            >
+                              {col.aa
+                                ? formatAttemptsAccuracy(team[col.key], col.aa, aaMode)
+                                : formatValue(team[col.key], col.key)}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                  {leagueAverages && (
+                    <tfoot>
+                      <tr className="ls-avg-row">
+                        <td className="ls-rank ls-sticky"></td>
+                        {displayColumns.map((col) => (
+                          col.key === 'team' ? (
+                            <th key={col.key} scope="row" className="ls-team ls-sticky" title="League average">Avg</th>
+                          ) : (
+                            <td
+                              key={col.key}
+                              className={`ls-num ${getDividerClass(col.key)}`}
+                            >
+                              {col.aa
+                                ? formatAttemptsAccuracy(leagueAverages[col.key], col.aa, aaMode)
+                                : formatValue(leagueAverages[col.key], col.key)}
+                            </td>
+                          )
+                        ))}
+                      </tr>
+                    </tfoot>
+                  )}
+                </table>
+              </div>
+            )}
+
+            {isAttemptsView && !isAaBlocked && !isAaWaiting && (
+              <div className="ls-aa-notes">
+                {aaFewestGames < AA_MIN_GAMES && (
+                  <p>
+                    <strong>Small sample:</strong> some teams have played only {aaFewestGames}{' '}
+                    {aaFewestGames === 1 ? 'game' : 'games'}, so treat these numbers as rough.
+                  </p>
                 )}
-              </table>
-            </div>
+                <p>
+                  {aaMode === AA_POINTS
+                    ? 'Points per 100 possessions compared with league average. Each row adds up to Net, apart from rounding. '
+                    : 'Attempts and points per 100 possessions, and shooting percentages. Colors still show points gained or lost. '}
+                  <strong>Green is good on both sides:</strong> on defense, it means opponents got fewer points than average.
+                </p>
+                <details>
+                  <summary>What each column means</summary>
+                  <dl>
+                    {AA_COLUMN_MEANINGS.map(({ key, name, green, red, note }) => (
+                      <div key={key}>
+                        <dt>{name}</dt>
+                        <dd>
+                          <span className="text-positive">Green:</span> {green}{' '}
+                          <span className="text-negative">Red:</span> {red} {note}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p>
+                    A red attempts number is often just style: teams that take more 3s usually take fewer 2s.
+                    Extra shots from offensive rebounds and turnovers count as attempts too.
+                  </p>
+                </details>
+              </div>
+            )}
           </section>
 
           {!!efficiencyChartData.length && (

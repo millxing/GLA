@@ -373,10 +373,13 @@ class TeamStats(BaseModel):
     adj_def_rating: float
     scope_games: Optional[int] = None
     scope_time_pct: Optional[float] = None
+    # {"points": {...}, "actual": {...}}, see compute_attempts_accuracy
+    attempts_accuracy: Optional[Dict[str, Dict[str, float]]] = None
 
 class LeagueSummaryResponse(BaseModel):
     teams: List[TeamStats]
     league_averages: Dict[str, float]
+    attempts_accuracy_league: Optional[Dict[str, float]] = None
     first_game_date: Optional[str] = None
     last_game_date: Optional[str] = None
 

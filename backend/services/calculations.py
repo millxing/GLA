@@ -1,5 +1,5 @@
 import pandas as pd
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Tuple
 
 FACTOR_NAME_MAP = {
     "efg": "eFG%",
@@ -472,6 +472,76 @@ def _weighted_mean(series: pd.Series, weights: pd.Series) -> float:
     if not valid.any():
         return 0.0
     return float((values[valid] * weight_values[valid]).sum() / weight_values[valid].sum())
+
+
+ATTEMPTS_ACCURACY_KINDS = (
+    # key, points per make, attempts column(s), makes column(s)
+    ("p2", 2, lambda d, p: d[f"{p}fga"] - d[f"{p}fg3a"], lambda d, p: d[f"{p}fgm"] - d[f"{p}fg3m"]),
+    ("p3", 3, lambda d, p: d[f"{p}fg3a"], lambda d, p: d[f"{p}fg3m"]),
+    ("ft", 1, lambda d, p: d[f"{p}fta"], lambda d, p: d[f"{p}ftm"]),
+)
+
+
+def compute_attempts_accuracy(team_stats: pd.DataFrame) -> Tuple[Dict[str, Dict[str, Dict[str, float]]], Dict[str, float]]:
+    """Split each team's net rating into attempts and accuracy on 2s, 3s and free throws.
+
+    ``team_stats`` is the output of ``compute_league_aggregates`` (summed totals per team).
+    Per 100 possessions, compared with the league average of the selected games:
+      attempts = (attempts - league attempts) x league points per attempt
+      accuracy = attempts x (points per attempt - league points per attempt)
+    Signs are flipped on defense, so a positive value is always good for the team. The 12
+    parts add up to the net rating. Opponents use the same league average and their own
+    possessions, as in def_rating.
+
+    Returns ({team: {"points": {...}, "actual": {...}}}, league "actual" values). Values are
+    not rounded to 1 decimal, so that the parts add up.
+    """
+    if team_stats.empty:
+        return {}, {}
+
+    def divide(numerator: pd.Series, denominator: pd.Series) -> pd.Series:
+        denominator = pd.to_numeric(denominator, errors="coerce").astype(float)
+        return (numerator.astype(float) / denominator.where(denominator > 0)).fillna(0.0)
+
+    possessions = {"": _resolve_team_possessions(team_stats), "opp_": _resolve_opp_possessions(team_stats)}
+    league_possessions = float(possessions[""].sum())
+    points = pd.DataFrame(0.0, index=team_stats.index, columns=["off", "def", "net"])
+    actual = pd.DataFrame(0.0, index=team_stats.index, columns=["off", "def", "net"])
+    league = {"off": 0.0, "def": 0.0, "net": 0.0}
+
+    for kind, worth, get_attempts, get_makes in ATTEMPTS_ACCURACY_KINDS:
+        league_attempts_total = float(get_attempts(team_stats, "").sum())
+        league_makes_total = float(get_makes(team_stats, "").sum())
+        league_attempts = _safe_average(league_attempts_total * 100.0, league_possessions)
+        league_pct = _safe_average(league_makes_total * 100.0, league_attempts_total)
+        league_ppa = worth * league_pct / 100.0
+
+        for side, prefix, sign in (("off", "", 1.0), ("def", "opp_", -1.0)):
+            attempts = divide(get_attempts(team_stats, prefix) * 100.0, possessions[prefix])
+            makes = divide(get_makes(team_stats, prefix) * 100.0, possessions[prefix])
+            points[f"{kind}_{side}_att"] = sign * (attempts - league_attempts) * league_ppa
+            points[f"{kind}_{side}_acc"] = sign * (worth * makes - attempts * league_ppa)
+            points[side] += points[f"{kind}_{side}_att"] + points[f"{kind}_{side}_acc"]
+            actual[f"{kind}_{side}_att"] = attempts
+            actual[f"{kind}_{side}_acc"] = divide(
+                get_makes(team_stats, prefix) * 100.0, get_attempts(team_stats, prefix)
+            )
+            actual[side] += worth * makes
+            league[f"{kind}_{side}_att"] = league_attempts
+            league[f"{kind}_{side}_acc"] = league_pct
+            league[side] += league_attempts * league_ppa
+
+    points["net"] = points["off"] + points["def"]
+    actual["net"] = actual["off"] - actual["def"]
+
+    by_team = {
+        team: {
+            "points": {key: round(float(value), 6) for key, value in points.loc[index].items()},
+            "actual": {key: round(float(value), 6) for key, value in actual.loc[index].items()},
+        }
+        for index, team in team_stats["team"].items()
+    }
+    return by_team, {key: round(float(value), 6) for key, value in league.items()}
 
 
 def compute_league_summary_averages(

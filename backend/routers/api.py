@@ -39,6 +39,7 @@ from services.data_loader import (
     normalize_data_scope,
 )
 from services.calculations import (
+    compute_attempts_accuracy,
     compute_league_aggregates,
     compute_league_summary_averages,
     compute_scope_time_metrics,
@@ -2116,6 +2117,8 @@ async def get_league_summary(
         if not scope_metrics_df.empty:
             team_stats_df = team_stats_df.merge(scope_metrics_df, on="team", how="left")
 
+    attempts_accuracy, attempts_accuracy_league = compute_attempts_accuracy(team_stats_df)
+
     teams = []
     for _, row in team_stats_df.iterrows():
         scope_games_num = _safe_numeric(row.get("scope_games"))
@@ -2160,6 +2163,7 @@ async def get_league_summary(
             adj_def_rating=float(row["adj_def_rating"]),
             scope_games=int(round(scope_games_num)) if scope_games_num is not None else None,
             scope_time_pct=float(scope_time_pct_num) if scope_time_pct_num is not None else None,
+            attempts_accuracy=attempts_accuracy.get(row["team"]),
         ))
 
     league_averages = compute_league_summary_averages(
@@ -2175,6 +2179,7 @@ async def get_league_summary(
     return LeagueSummaryResponse(
         teams=teams,
         league_averages=league_averages,
+        attempts_accuracy_league=attempts_accuracy_league,
         first_game_date=first_game_date,
         last_game_date=last_game_date,
     )

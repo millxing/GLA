@@ -78,7 +78,8 @@ Frontend (`frontend/src/`):
 - `App.jsx` – React Router routes: `/`, `four-factor` (GA), `league-summary`, `trends`, `contribution-analysis`, `blog`, `blog/:slug`
 - `api.js` – API client functions
 - `pages/` – page components; `components/` – shared UI (`Layout.jsx`, `GameTimeline.jsx`, ...)
-- `../public/shot-attempts.html` – standalone page (https://nbaextrapass.xyz/shot-attempts.html), not part of the React app. It is a fixed snapshot (data through 2026-12-31) and does not update nightly. To update it, run `drafts/point_differential/make_table.py <date> --html` and copy the output over this file (the script is only on this Mac and in Dropbox).
+- `../public/shot-attempts.html` – standalone page (https://nbaextrapass.xyz/shot-attempts.html), not part of the React app. It is a fixed snapshot (data through 2026-12-31) and does not update nightly. Keep it at that date: the 2027-01-01 blog post and the Reddit post quote its numbers. The live version is the League Summary view "Attempts vs. Accuracy" (see below). To update it, run `drafts/point_differential/make_table.py <date> --html` and copy the output over this file (the script is only on this Mac and in Dropbox).
+- `pages/attemptsAccuracy.js` – the League Summary view "Attempts vs. Accuracy" (`/league-summary?view=attempts_accuracy`), the live version of `shot-attempts.html`. The math is in `compute_attempts_accuracy` (`services/calculations.py`; tests in `test_attempts_accuracy.py`). User rule: this view allows only "All data" and "Excl. garbage time", and at least 20 games for every team (smaller samples are mostly noise). The full season is always allowed, with a small-sample note. Its Net is not rounded before subtracting, so it can differ by 0.1 from NRtg in the other views (rounded ORtg minus rounded DRtg).
 - `hooks/usePersistedState.js` – state saved in localStorage
 - Charts use Recharts.
 
