@@ -23,6 +23,10 @@ GITHUB_RAW_BASE_URL="${GITHUB_RAW_BASE_URL:-https://raw.githubusercontent.com/mi
 RENDER_API_BASE_URL="${RENDER_API_BASE_URL:-https://extrapass-api.onrender.com}"
 REMOTE_PUBLISH_WAIT_TIMEOUT_SECONDS="${REMOTE_PUBLISH_WAIT_TIMEOUT_SECONDS:-180}"
 REMOTE_PUBLISH_WAIT_INTERVAL_SECONDS="${REMOTE_PUBLISH_WAIT_INTERVAL_SECONDS:-5}"
+# GitHub raw can serve an old copy of a file for up to 5 minutes (max-age=300), and
+# each region has its own copies. Our own check can see the new file while the
+# website's server still gets the old one. See confirm_live_site.
+GITHUB_RAW_MAX_AGE_SECONDS="${GITHUB_RAW_MAX_AGE_SECONDS:-310}"
 MIN_PBP_STATE_FREE_GB="${MIN_PBP_STATE_FREE_GB:-8}"
 # Scheduled run hour (keep in sync with run_daily_update_if_due.sh). A run that
 # starts after midnight but before this hour is an "early" run: it must not mark
@@ -46,6 +50,7 @@ REPORT_DATE="$(date +%Y%m%d)"
 REPORT_FILE="$REPORTS_DIR/update${REPORT_DATE}.txt"
 CURRENT_STEP="startup"
 PBP_EXIT=0
+LAST_PUBLISH_EPOCH=""
 
 if [ "$DRY_RUN" != "1" ]; then
     mkdir -p "$UPDATE_STATE_DIR"
@@ -268,11 +273,62 @@ refresh_render_cache_after_publish() {
     shift
 
     if wait_for_github_raw_match "$label" "$@"; then
+        LAST_PUBLISH_EPOCH="$(date +%s)"
         clear_render_api_cache "$label" || true
     else
         echo "[warn] Skipping Render cache clear because GitHub raw is not updated yet for $label"
         report_line "WARN" "Render API cache clear skipped because GitHub raw was not yet updated ($label)"
     fi
+}
+
+# Print the games that are in the local game log but not on the live website.
+# Exit code: 0 = none missing, 1 = some missing, 2 = the website could not be read.
+list_games_not_on_site() {
+    "$ENV_PYTHON" - "$REPO_DIR/team_game_logs/team_game_logs_${SEASON}.csv" \
+        "${RENDER_API_BASE_URL%/}/api/games?season=${SEASON}" <<'PY'
+import csv
+import json
+import sys
+import urllib.request
+
+log_path, url = sys.argv[1:3]
+with open(log_path, newline="", encoding="utf-8") as f:
+    expected = {row["game_id"].split(".")[0].zfill(10) for row in csv.DictReader(f)}
+try:
+    with urllib.request.urlopen(url, timeout=90) as response:
+        games = json.load(response)["games"]
+except Exception as exc:
+    print(f"could not read the website: {exc}")
+    sys.exit(2)
+live = {str(g["game_id"]).zfill(10) for g in games if not g.get("data_missing")}
+missing = sorted(expected - live)
+print(" ".join(missing))
+sys.exit(1 if missing else 0)
+PY
+}
+
+# Wait until no old GitHub copy can be left, clear the website cache one last time,
+# then check that the website shows every game. Returns 1 if it does not.
+confirm_live_site() {
+    local wait_seconds details rc=0
+
+    if [ -n "$LAST_PUBLISH_EPOCH" ]; then
+        wait_seconds=$(( LAST_PUBLISH_EPOCH + GITHUB_RAW_MAX_AGE_SECONDS - $(date +%s) ))
+        if [ "$wait_seconds" -gt 0 ]; then
+            report_line "INFO" "Waiting ${wait_seconds}s for old GitHub copies to expire before the last cache clear"
+            sleep "$wait_seconds"
+        fi
+    fi
+    clear_render_api_cache "final, after old GitHub copies expired" || true
+
+    report_line "START" "Check that the website shows all games for $SEASON"
+    details="$(list_games_not_on_site)" || rc=$?
+    if [ "$rc" -eq 0 ]; then
+        report_line "SUCCESS" "Check that the website shows all games for $SEASON"
+        return 0
+    fi
+    report_line "WARN" "The website does not show all games for $SEASON: $details"
+    return 1
 }
 
 if [ ! -x "$ENV_PYTHON" ]; then
@@ -776,15 +832,27 @@ else
     report_line "SKIPPED" "Commit and push interpretation updates skipped (ENABLE_INTERPRETATIONS=$ENABLE_INTERPRETATIONS)"
 fi
 
+SITE_EXIT=0
+if [ "$DRY_RUN" != "1" ]; then
+    CURRENT_STEP="Check that the website shows all games for $SEASON"
+    confirm_live_site || SITE_EXIT=$?
+    SITE_NOTICE="$UPDATE_STATE_DIR/site_notice_${REPORT_DATE}"
+    if [ "$SITE_EXIT" -ne 0 ] && [ ! -f "$SITE_NOTICE" ]; then
+        find "$UPDATE_STATE_DIR" -maxdepth 1 -name 'site_notice_*' -delete 2>/dev/null || true
+        : > "$SITE_NOTICE"
+        notify "Extra Pass: website is not up to date" "The data is saved, but the website does not show all games. See reports/update${REPORT_DATE}.txt"
+    fi
+fi
+
 # Tell the scheduler whether to run again soon (see the CONFIG section).
 if [ "$DRY_RUN" != "1" ]; then
     INCOMPLETE_IDS=""
     if [ -s "$INCOMPLETE_GAMES_FILE" ]; then
         INCOMPLETE_IDS="$(cut -f2 "$INCOMPLETE_GAMES_FILE" | sort -u | tr '\n' ' ' | sed 's/ *$//')"
     fi
-    if [ -n "$INCOMPLETE_IDS" ] || [ "$PBP_EXIT" -ne 0 ]; then
+    if [ -n "$INCOMPLETE_IDS" ] || [ "$PBP_EXIT" -ne 0 ] || [ "$SITE_EXIT" -ne 0 ]; then
         printf "%s\n" "$REPORT_DATE" > "$RETRY_MARKER"
-        report_line "WARN" "Data not complete yet (games: ${INCOMPLETE_IDS:-none listed}; raw PBP exit=${PBP_EXIT}). Automatic retry about every ${RETRY_INTERVAL_MINUTES} minutes until complete. Details: $INCOMPLETE_GAMES_FILE"
+        report_line "WARN" "Data not complete yet (games: ${INCOMPLETE_IDS:-none listed}; raw PBP exit=${PBP_EXIT}; website check exit=${SITE_EXIT}). Automatic retry about every ${RETRY_INTERVAL_MINUTES} minutes until complete. Details: $INCOMPLETE_GAMES_FILE"
     else
         rm -f "$RETRY_MARKER"
     fi
