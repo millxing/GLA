@@ -79,7 +79,7 @@ Frontend (`frontend/src/`):
 - `api.js` – API client functions
 - `pages/` – page components; `components/` – shared UI (`Layout.jsx`, `GameTimeline.jsx`, ...)
 - `../public/shot-attempts.html` – standalone page (https://nbaextrapass.xyz/shot-attempts.html), not part of the React app. It is a fixed snapshot (data through 2026-12-31) and does not update nightly. Keep it at that date: the 2027-01-01 blog post and the Reddit post quote its numbers. The live version is the League Summary view "Attempts vs. Accuracy" (see below). To update it, run `drafts/point_differential/make_table.py <date> --html` and copy the output over this file (the script is only on this Mac and in Dropbox).
-- `pages/attemptsAccuracy.js` – the League Summary view "Attempts vs. Accuracy" (`/league-summary?view=attempts_accuracy`), the live version of `shot-attempts.html`. The math is in `compute_attempts_accuracy` (`services/calculations.py`; tests in `test_attempts_accuracy.py`). User rule: this view allows only "All data" and "Excl. garbage time", and at least 20 games for every team (smaller samples are mostly noise). The full season is always allowed, with a small-sample note. Its Net is not rounded before subtracting, so it can differ by 0.1 from NRtg in the other views (rounded ORtg minus rounded DRtg).
+- `pages/attemptsAccuracy.js` – the League Summary view "Attempts vs. Accuracy" (`/league-summary?view=attempts_accuracy`), the live version of `shot-attempts.html`. The math is in `compute_attempts_accuracy` (`services/calculations.py`; tests in `test_attempts_accuracy.py`). User rule: this view allows only "All data" and "Excl. garbage time", and at least 20 games for every team (smaller samples are mostly noise). The full season is always allowed, with a small-sample note.
 - `hooks/usePersistedState.js` – state saved in localStorage
 - Charts use Recharts.
 
@@ -99,6 +99,9 @@ Data flow:
 - `admin/cli.py` pipeline and model coefficients: 0–1 proportions (eFG% = 0.545).
 - `services/calculations.py` and the GA page: 0–100 percentages (eFG% = 54.5).
 - Model coefficients are trained on 0–1 differentials. Multiply by 100 for display.
+
+**Net rating**
+- Net rating = unrounded ORtg − unrounded DRtg, then rounded (since 2027-01-01, LS and CA). Shown values can look off by 0.1 (116.0 − 113.1 = 3.0). Do not subtract rounded ratings: that made NRtg wrong by 0.1 for some teams.
 
 **Shooting efficiency**
 - Report shooting efficiency as eFG% only, for teams and players. Never use true shooting (TS%), in analysis, reports, drafts or the app. (User rule, 2026-12-30.)

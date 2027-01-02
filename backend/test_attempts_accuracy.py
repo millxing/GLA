@@ -10,7 +10,12 @@ BACKEND_DIR = Path(__file__).resolve().parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from services.calculations import compute_attempts_accuracy, compute_league_aggregates
+from services.calculations import (
+    _compute_team_period_stats,
+    compute_attempts_accuracy,
+    compute_league_aggregates,
+    compute_league_summary_averages,
+)
 
 PARTS = [f"{k}_{s}_{m}" for s in ("off", "def") for k in ("p2", "p3", "ft") for m in ("att", "acc")]
 
@@ -83,6 +88,20 @@ class AttemptsAccuracyTests(unittest.TestCase):
         values = list(league.values()) + [v for t in teams.values() for group in t.values() for v in group.values()]
         self.assertTrue(all(math.isfinite(value) for value in values))
         self.assertEqual(compute_attempts_accuracy(pd.DataFrame()), ({}, {}))
+
+    def test_net_rating_is_rounded_after_subtracting(self):
+        # 108/97 = 111.34 (shown 111.3), 100/96 = 104.17 (shown 104.2)
+        box_a, box_b = _box(45, 90, 10, 30, 8, 10, 97), _box(40, 90, 10, 30, 10, 12, 96)
+        frame = _frame([("2026-10-20", "AAA", box_a, "BBB", box_b)])
+        stats = compute_league_aggregates(frame, None, None).set_index("team")
+        self.assertAlmostEqual(stats.loc["AAA", "off_rating"], 111.3)
+        self.assertAlmostEqual(stats.loc["AAA", "def_rating"], 104.2)
+        self.assertAlmostEqual(stats.loc["AAA", "net_rating"], 7.2)  # 7.18, not 7.1
+        self.assertAlmostEqual(stats.loc["BBB", "net_rating"], -7.2)
+        period = _compute_team_period_stats(frame[frame["team"] == "AAA"])
+        self.assertAlmostEqual(period["net_rating"], 7.2)
+        league = compute_league_summary_averages(frame, stats.reset_index(), None, None)
+        self.assertAlmostEqual(league["net_rating"], 0.0)
 
 
 if __name__ == "__main__":

@@ -360,13 +360,12 @@ def compute_league_aggregates(
 
     team_stats["ft_rate"] = (team_stats["ftm"] / team_stats["fga"] * 100).round(1)
 
-    team_stats["off_rating"] = (
-        team_stats["pts"] / team_stats["possessions"].replace(0, pd.NA) * 100
-    ).fillna(0).round(1)
-    team_stats["def_rating"] = (
-        team_stats["opp_pts"] / team_stats["opp_possessions"].replace(0, pd.NA) * 100
-    ).fillna(0).round(1)
-    team_stats["net_rating"] = (team_stats["off_rating"] - team_stats["def_rating"]).round(1)
+    off_rating = (team_stats["pts"] / team_stats["possessions"].replace(0, pd.NA) * 100).fillna(0)
+    def_rating = (team_stats["opp_pts"] / team_stats["opp_possessions"].replace(0, pd.NA) * 100).fillna(0)
+    team_stats["off_rating"] = off_rating.round(1)
+    team_stats["def_rating"] = def_rating.round(1)
+    # Subtract first, then round: rounded ratings can give a net rating that is off by 0.1.
+    team_stats["net_rating"] = (off_rating - def_rating).round(1)
 
     team_stats["ppg"] = (team_stats["pts"] / team_stats["games"]).round(1)
     team_stats["opp_ppg"] = (team_stats["opp_pts"] / team_stats["games"]).round(1)
@@ -634,7 +633,11 @@ def compute_league_summary_averages(
         ), 1),
         "opp_ft_rate": round(_safe_percentage(totals.get("opp_ftm", 0.0), totals.get("opp_fga", 0.0)), 1),
     }
-    league_averages["net_rating"] = round(league_averages["off_rating"] - league_averages["def_rating"], 1)
+    league_averages["net_rating"] = round(
+        _safe_percentage(totals.get("pts", 0.0), total_poss)
+        - _safe_percentage(totals.get("opp_pts", 0.0), total_opp_poss),
+        1,
+    )
 
     if {"actual_minutes", "opp_actual_minutes"}.issubset(filtered_df.columns):
         team_minutes = float(pd.to_numeric(filtered_df["actual_minutes"], errors="coerce").fillna(0.0).sum())
@@ -1294,18 +1297,10 @@ def _compute_team_period_stats(team_df: pd.DataFrame) -> Dict[str, float]:
         stats["opp_ft_rate"] = 0
 
     # Ratings using actual possessions
-    if poss > 0:
-        stats["off_rating"] = round(totals["pts"] / poss * 100, 1)
-    else:
-        stats["off_rating"] = 0
-
-    if opp_poss > 0:
-        stats["def_rating"] = round(totals["opp_pts"] / opp_poss * 100, 1)
-    else:
-        stats["def_rating"] = 0
-
-    # Calculate net_rating from rounded values to match league_aggregates
-    stats["net_rating"] = round(stats["off_rating"] - stats["def_rating"], 1)
+    stats["off_rating"] = totals["pts"] / poss * 100 if poss > 0 else 0
+    stats["def_rating"] = totals["opp_pts"] / opp_poss * 100 if opp_poss > 0 else 0
+    # Not rounded before subtracting, the same as compute_league_aggregates
+    stats["net_rating"] = stats["off_rating"] - stats["def_rating"]
 
     return {k: round(v, 1) for k, v in stats.items()}
 
